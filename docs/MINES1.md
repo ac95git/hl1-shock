@@ -293,7 +293,7 @@ asked for, reads the export back and compiles. Mark a session done here when it 
 
 | # | Session | Andrei builds | The agent does | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Clear-out | Delete what was cut or moves out: workshop, toilet, cabin, the two north tier-2 rooms, bricked mouth and lamp, ladder and gate, lift 2, meal corner, duct, the hall's car, track and benches | Lists every brush and entity to delete; checks nothing else went | Only staying rooms in the export; compiles without a leak |
+| 1 | Clear-out — **done 2026-10-02**: kept the bricked mouth as the water station's placeholder; `lift2_call_hi` left by choice (Andrei may keep a lift by the stairs); the duct's hole in the hall ceiling waits for session 5. Also started 2 (south-wall rooms), 3 (dry entities moved) and 8 (old way and magazine widened) | Delete what was cut or moves out: workshop, toilet, cabin, the two north tier-2 rooms, bricked mouth and lamp, ladder and gate, lift 2, meal corner, duct, the hall's car, track and benches | Lists every brush and entity to delete; checks nothing else went | Only staying rooms in the export; compiles without a leak |
 | 2 | Tier 2 reshaped | Ceiling down over the east side; the three south-wall shells with windows north | Positions and sizes against the plan | Tier 2 ends at its new edge; three empty rooms on the south wall |
 | 3 | The dry, part 1 (item 1) | Shell and layout beside the lab; lockers, empty suit holders | Moves the locker, pickaxe, `player_weaponstrip`, hand-in, Record, `dry_greet_trig`, `dry_guard` | Suit and pick from the dry; hand-in at the end |
 | 4 | The dry, part 2 | Toilets, showers, benches, lights | Read-back, compile | Reads as a locker room |
@@ -311,6 +311,7 @@ asked for, reads the export back and compiles. Mark a session done here when it 
 | 16–17 | Rock sculpting (item 8) | Break up flat walls, the cage landing first, then the yard | Picks the walls by how visible they are | No long flat face in view from the main path |
 | 18 | Cage polish (item 10), lower priority | | | |
 | 19+ | Rails and turntable redesign (item 11), lower priority | | | |
+| Last, 2 h | Scripted sequences: the rails, the hoist, the security guard opening the way to `shaft1` | Marks and triggers where each one starts | The `scripted_sequence`s, relays and timing for each | Each plays from its trigger, end to end |
 
 A walk of the whole cold open after sessions 6, 11 and 15. Not scheduled until decided: the fan room
 and ventilation, where train control sits on the floor, the medic, the lamp helmet, lift 2's place.
