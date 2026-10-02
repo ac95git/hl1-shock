@@ -286,6 +286,36 @@ the decisions are in the Fix column of the rooms table below, and drawn over the
 The tier-2 south-wall rooms are drawn where they would go, into the rock behind the wall. Cut rooms are
 left off the plans, walls and all.
 
+#### The sessions — scheduled 2026-10-02, not started
+
+One hour each, timed, no cards. Andrei builds in J.A.C.K.; the agent writes the steps and the entities
+asked for, reads the export back and compiles. Mark a session done here when it is.
+
+| # | Session | Andrei builds | The agent does | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | Clear-out | Delete what was cut or moves out: workshop, toilet, cabin, the two north tier-2 rooms, bricked mouth and lamp, ladder and gate, lift 2, meal corner, duct, the hall's car, track and benches | Lists every brush and entity to delete; checks nothing else went | Only staying rooms in the export; compiles without a leak |
+| 2 | Tier 2 reshaped | Ceiling down over the east side; the three south-wall shells with windows north | Positions and sizes against the plan | Tier 2 ends at its new edge; three empty rooms on the south wall |
+| 3 | The dry, part 1 (item 1) | Shell and layout beside the lab; lockers, empty suit holders | Moves the locker, pickaxe, `player_weaponstrip`, hand-in, Record, `dry_greet_trig`, `dry_guard` | Suit and pick from the dry; hand-in at the end |
+| 4 | The dry, part 2 | Toilets, showers, benches, lights | Read-back, compile | Reads as a locker room |
+| 5 | The lab and the hoist | Door opened, hoist and pipe moved in, bench, tiny conveyor, belt in from processing; lab floor (item 7) | The chain: container `func_station`, reaction lines, button, container ride, shutter, push, hand-in unlock | The Heart goes in and up, end to end |
+| 6 | Air doors and guard post | Two heavy doors with collars; the booth, counter, window | Outer door only once the inner has shut (fire on close, a master); decontamination entities out; the guard's line after the suit | Through to `shaft1` with the suit, turned back without |
+| 7 | Lamp room, bin, processing door (items 4, 5) | Lamp room and tag board; bin on legs; locked steel door | The door's locked sound; the belt | Board seen from the cage; ore tips into the bin |
+| 8 | Old way and magazine | Timber sets, buried rails, the wagon on its side; planks; magazine contents, St Barbara | Planks as a wood `func_breakable` targeting `old_gate`; `gate_button` out | Planks break with the pick from behind only |
+| 9 | Haulage and wagons (item 9) | Mesh gate on rails, main line to the portal and down the drift, lamps, the parked empty wagons | Path chain only if needed | Wagons seen through the gate |
+| 10 | Garage and the drill (item 2) | Three bays, charger moved, repair pit, the jumbo; a gate per road | Read-back, compile | Each road ends in its bay |
+| 11 | Bit shop, electrical, air main | Bit shop, lift to the garage, electrical polish, air main to the drill's hose reel | The lift (Toggle 32) and its two call buttons | Down to the garage and back up |
+| 12 | Water (item 3) | Grates and channels, the pump with Valve's mechanism, rising main, water station, tanks as fire point | Finds Valve's pump in the stock maps | One pipe from sump to roof |
+| 13 | Medical bay and stairwell (item 6) | Couches, charger, drug cage, eyewash; stairwell doors, lights, smooth slopes | The health charger | Stairwell walks without stepping; charger works |
+| 14 | Tier 2 dressing | Crib room, blower room, core store, survey office, shift boss | Moves the miners and the foreman; the blower whine on the push | Each room reads through its window or door |
+| 15 | Ledge and bridge | Pipe railing, grating, lamps every 256, signs, truss legs | Read-back, compile, a lighting check | Tier 1 reads as a walkway from the yard |
+| 16–17 | Rock sculpting (item 8) | Break up flat walls, the cage landing first, then the yard | Picks the walls by how visible they are | No long flat face in view from the main path |
+| 18 | Cage polish (item 10), lower priority | | | |
+| 19+ | Rails and turntable redesign (item 11), lower priority | | | |
+
+A walk of the whole cold open after sessions 6, 11 and 15. Not scheduled until decided: the fan room
+and ventilation, where train control sits on the floor, the medic, the lamp helmet, lift 2's place.
+Sessions 5 and 10 are the likeliest to overrun.
+
 ### Steel — proposed 2026-09-27, not built
 
 Andrei's lattice pillar (`{truss_*` in `topmod.wad`, 2026-09-27) wanted a place. The rock holds itself
