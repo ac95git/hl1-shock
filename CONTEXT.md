@@ -476,7 +476,7 @@ _Avoid_: staff, personnel, civilians, NPCs in player-facing text; lab worker (th
 The company's underground station at the foot of the shaft, built into a worked-out chamber on three tiers:
 the yard on the floor, two terraces above it, the cage descending through the void in a mesh tower. It is
 `mines1`, the campaign's first map (designed 2026-09-22), and the cold open passes through it twice: in
-at the start through the decontamination airlock into `shaft1`, and out at the end through the gate the old
+at the start through the air doors into `shaft1`, and out at the end through the gate the old
 workings climb up to. It is **not the hub** of the game's structure (ROADMAP, "The structure"), which is
 somewhere else and later.
 _Avoid_: hub, station (the Stations are the mining machines), chamber (the crystal's) for this place

@@ -10,16 +10,16 @@ plans of that intent are `maps/mines1.plan_floor.png`, `_tier1`, `_tier2`, `_sha
 **What it is.** The foot of the shaft, built into a worked-out salt chamber 3072 by 2048 and 1536 high,
 on three tiers: the yard on the floor, two terraces above it, each 192 wider than the one below. The
 cage descends through the void in a mesh tower. The cold open passes through it twice: in through the
-decontamination airlock into `shaft1`, and out at the end through the gate the old workings climb up to.
+air doors into `shaft1`, and out at the end through the gate the old workings climb up to.
 Not the game's hub (ROADMAP, "The structure"); CONTEXT.md, *The mine*, has the term.
 
 **Sequence.** Cage descends (three seconds of rock, eighteen of chamber) → floor → security at the drift
 door turns the player back → tag board says where the dry is → yard stair to the first terrace, top by
-the no-entry gate → east along the ledge to the dry, suit and pick from the open locker → down → airlock,
-steam, outer door → `shaft1`. Later: out through the gate → the sample hoist takes the Heart up its pipe →
+the no-entry gate → east along the ledge to the dry, suit and pick from the open locker → down → the air doors, the
+inner shut behind before the outer opens → `shaft1`. Later: out through the gate → the sample hoist takes the Heart up its pipe →
 dry, kit handed in → cage button → up → end text.
 
-**Gates.** All hard: the airlock's inner door on the suit's master; the outer door after the cycle; the
+**Gates.** All hard: the airlock's inner door on the suit's master; the outer door only once the inner one has shut; the
 old-workings gate only from behind; the cage button after the hand-in.
 
 ## Work, from the walk of 2026-09-22
@@ -66,33 +66,33 @@ listed so a fix can name it. Findings go in the last column.
 | Room | Tier | Size (x × y × h) | What it is | Fix |
 | --- | --- | --- | --- | --- |
 | `SHAFT` | above the roof | 160 × 256 × 1024 | The tube the cage starts in, 1536 to 2560 | |
-| `TIER2` | 1024 | 3072 × 2048 × 512 | The top of the chamber; the second terrace is its rim: the water tanks and the fire main west, the dispatcher's cabin with its window south, the caged inspection ladder and the catwalk to the tower's top west (unreachable), pallets and drums east, the upper bridge | |
-| `OLDMOUTH` / `BEHIND` | 1024 | 352 × 256 × 128 | The old salt working's mouth in the west wall, bricked but for a 24 gap; a lamp still burning behind | |
-| `SURVDOOR` / `SURVWIN` / `SURVEY` | 1024 | 448 × 256 × 128 | The company's locked survey store; steel door never opens; window | |
-| `OFFICEDOOR` / `OFFWIN` / `OFFICE` | 1024 | 384 × 256 × 128 | The foreman's office; window over the drop; the notebook Record; security at the desk | |
-| `CANTDOOR` / `CANTEEN` | 1024 | 512 × 256 × 128 | Two tables, two of the crew | |
-| `MAINTDOOR` / `MAINT` | 1024 | 480 × 256 × 128 | Over the lab: the elevator's drive head, pipe run, bench, one fitter | |
-| `TIER1` | 512 | 2688 × 1664 × 512 | The middle of the chamber; the first terrace is its rim; bridge across; the smokers at the fan door; the two goods lifts land on the east ledge | |
-| `TOILDOOR` / `TOILET` | 512 | 192 × 216 × 112 | Off the dry, east: three stalls, a sink | |
-| `OLDGATEWAY` / `OLDWAY` | 512 | 256 × 480 × 120 | Behind the no-entry gate; the button that opens it; `lm_old` and the change to `shaft1` | |
-| `DRYDOOR` / `DRY` | 512 | 512 × 512 × 192 | Lockers on the south wall, the player's open; bench; the guard; hand-in button; the bench-note Record | |
-| `WORKDOOR` / `WORKSHOP` | 512 | 512 × 640 × 192 | Bench, a car up on blocks, one of the crew | |
-| `ELECDOOR` / `ELECTRICAL` | 512 | 256 × 256 × 128 | The plant room: panels on the back wall, the compressor, the air main leaving along the ledge and down the yard's east wall to the drift door | |
-| `FANDOOR` / `FANROOM` | 512 | 512 × 512 × 256 | The fan, a box until built by hand; the smokers on the ledge outside | |
-| `LABDOOR` / `LABWIN1` / `LABWIN2` / `LAB` | 512 | 640 × 416 × 192 | Over the hall's north end, sealed: steel door, two windows onto the ledge; the pipe comes up into the lab's machine and a second pipe leaves it; benches, glass, the technician and one more | |
-| `YARD` | 0 | 2304 × 1280 × 512 | The floor: the tower and the skip beside it, the onsetter's hut and tag board, the meal corner and the first-aid cabinet, the main line east to the portal with the working loco and two cars, the spur to the hall, the branch to the garage, the crusher and the stockpile bay, the conveyor to the bin, the sump and pump, the stair, the first goods lift | |
-| `LAMPDOOR` / `LAMPROOM` | 0 | 256 × 256 × 112 | Counter | |
+| `TIER2` | 1024 | 3072 × 2048 × 512 | The top of the chamber; the second terrace is its rim: the water tanks and the fire main west, the dispatcher's cabin with its window south, the caged inspection ladder and the catwalk to the tower's top west (unreachable), pallets and drums east, the upper bridge | **2026-10-02: the dispatcher's cabin is cut**; train control happens on the floor. Its place on the south wall takes the core store, the survey office and the shift boss's office, side by side. **The inspection ladder and its gate are cut.** The west tanks become the fire point: valves, a pressure gauge, a red hose reel between them, extinguishers, a fire alarm call point. **The east side of tier 2 goes** (Andrei, same day): unpopulated, no purpose. The ceiling is shaped down over it so it cannot be reached, and tier 2's footprint shrinks; the pallets and drums go with it. The plan draws the edge at x 1056, the blower room's east wall, as a placeholder. **Lift 2 is cut** with it (`lift2`, `lift2_call_lo`, `lift2_call_hi`): the west stairwell is the way to tier 2 until Andrei finds the lift a better place |
+| `OLDMOUTH` / `BEHIND` | 1024 | 352 × 256 × 128 | The old salt working's mouth in the west wall, bricked but for a 24 gap; a lamp still burning behind | **2026-10-02: the bricks and the lamp are cut; the room opens onto the terrace as the water station.** The rising main from the sump's pump enters it: a valve manifold, a flow gauge, the main splitting in two, one branch into the two tanks outside, one up through the roof to the surface (the surplus). The tanks feed the fire main along the rim and the drill water down to the garage's drill bay. See `SUMP` |
+| `SURVDOOR` / `SURVWIN` / `SURVEY` | 1024 | 448 × 256 × 128 | The company's locked survey store; steel door never opens; window | **2026-10-02, second pass: this room becomes the crib room**, by the stairwell's top (contents in `CANTEEN`). The core store, the survey office and the foreman's office move to **tier 2's south wall**, side by side where the dispatcher's cabin was, windows north over the void. **The core store**, beside **the survey office**, its own room. Through the window: racks of drill-core trays floor to ceiling, each labelled by hole and depth; a few trays out on the table showing the crystal seam as a streak of colour through grey rock, a hand lens, a lamp. On the back wall, a section drawing of the mine with the seams in colour and `shaft1`'s drift marked. The door: *SURVEY — AUTHORISED PERSONNEL*, locked for good. No crew |
+| `OFFICEDOOR` / `OFFWIN` / `OFFICE` | 1024 | 384 × 256 × 128 | The foreman's office; window over the drop; the notebook Record; security at the desk | **2026-10-02, second pass: the survey office moves to the south wall** (see `SURVEY`); **this room is cut to rock**, with its window. **The survey office**, between the core store and the foreman. The mine's master plans in a plan chest with wide shallow drawers, one pulled out; a slanted drafting table under a lamp with the yard's loop half drawn on it; rolled plans in a rack; a theodolite on its tripod and staffs in the corner. **The shift boss's office** goes next to it on the south wall, its window over the void; as agreed for it: the desk faces the window: the notebook Record, a phone to the surface, a lamp. On the walls: a plan of the yard with the loop and the turntable, a shift roster board with name tags, a clock, a safety poster. A filing cabinet; a coat stand with a white helmet (the bosses wear white). **The foreman** at the desk, a miner in a white helmet if the model can take a helmet colour; the Barney leaves for the guard post or the dry |
+| `CANTDOOR` / `CANTEEN` | 1024 | 512 × 256 × 128 | Two tables, two of the crew | **2026-10-02, second pass: cut to rock.** The shift boss's office moved here and then to the south wall (see `OFFICE`); the crib room went to `SURVEY`'s room by the stairwell. **The crib room**, the mine's one place to eat. **The yard's meal corner goes** (the lamp room takes its wall), and its two miners come up here. Two long tables with benches, a hot-water urn and mugs on a counter, a fridge, a rack of lunch tins, a notice board with the days-without-injury count, a radio. The miners stand until the Barney-rig crew can sit: one at the urn, one leaning on the counter |
+| `MAINTDOOR` / `MAINT` | 1024 | 480 × 256 × 128 | Over the lab: the elevator's drive head, pipe run, bench, one fitter | **2026-10-02: the hoist's blower room.** The pipe from the lab's hoist comes up through the floor into a valve block and on up into the rock. A blower (motor and fan casing on a plinth) is joined to it by a short duct; when the Heart is sent, the push is a rising whine from here, heard on tier 2. A gauge panel with pressure and a *capsule in transit* lamp; the pipe run along the north wall; spare capsules on the bench; one fitter (a miner until the construction worker exists) |
+| `TIER1` | 512 | 2688 × 1664 × 512 | The middle of the chamber; the first terrace is its rim; bridge across; the smokers at the fan door; the two goods lifts land on the east ledge | **2026-10-02, the ledge and the bridge:** Valve's yellow pipe railing (two rails, posts every 64, a kick plate); grating where the ledge overhangs the yard, rock where it sits on the terrace; caged bulkhead lamps on the wall every 256 at head height. The bridge on four truss legs (Steel, D), grated deck, same railing. Signs at the bridge's and the ledge's ends: *DRY*, *LAB*, *ELECTRICAL*, *LIFT* |
+| `TOILDOOR` / `TOILET` | 512 | 192 × 216 × 112 | Off the dry, east: three stalls, a sink | **2026-10-02: cut to rock**, with the old dry; the new dry has its own |
+| `OLDGATEWAY` / `OLDWAY` | 512 | 256 × 480 × 120 | Behind the no-entry gate; the button that opens it; `lm_old` and the change to `shaft1` | **2026-10-02:** old workings: timber sets every 64, some sagging or split; old rails half-buried, no sleepers; a rusted wagon on its side; the far end matches `shaft1`'s end of the drift. **No light inside**, only the flashlight and the spill from the yard. On the yard side, *DANGER — OLD WORKINGS — NO ENTRY* on the gate. **No button:** the gate is held shut by planks nailed across it on the tunnel side, a `func_breakable` (wood) whose `target` opens `old_gate`; the player smashes them from behind. The mesh between them and the yard blocks the pickaxe, so it still opens from behind only |
+| `DRYDOOR` / `DRY` | 512 | 512 × 512 × 192 | Lockers on the south wall, the player's open; bench; the guard; hand-in button; the bench-note Record | **2026-10-02: moved** to the tier-1 room beside the lab (Left to do, item 1). The locker, pickaxe, `player_weaponstrip`, hand-in button, Record, `dry_greet_trig` and the guard's sentence go with it; its toilet is cut to rock. **This room becomes the bit shop**, moved here from `WORKSHOP` the same day: a grinder and a small forge for the drill steels, racks of them blunt and sharp, a lathe and a pillar drill, a welding bay behind a screen with gas bottles in a rack, a pump impeller on the bench waiting for the west pump; one fitter at the grinder (a miner until the construction worker exists). **A lift platform** in its floor goes down to the garage below, landing by the drill bay. The tool crib stays homeless and out |
+| `WORKDOOR` / `WORKSHOP` | 512 | 512 × 640 × 192 | Bench, a car up on blocks, one of the crew | **2026-10-02:** its job, the bit shop, moves to the old dry (`DRY`), and **this room is cut to rock** with its doorway |
+| `ELECDOOR` / `ELECTRICAL` | 512 | 256 × 256 × 128 | The plant room: panels on the back wall, the compressor, the air main leaving along the ledge and down the yard's east wall to the drift door | **2026-10-02: stays, polished**, with the pipe leaving it. The air main's end moves from the drift door, where it fed the refuge, to a hose reel at the garage's drill bay, because rock drills run on compressed air |
+| `FANDOOR` / `FANROOM` | 512 | 512 × 512 × 256 | The fan, a box until built by hand; the smokers on the ledge outside | **2026-10-02: kept as it is, to be revisited.** The ventilation was drawn (https://claude.ai/artifact/Ae61AmGZgEsYoTCw62cEe9): intake down the cage shaft, an auxiliary fan by the inner air door with a yellow duct through the wall and along the transit's ceiling into `shaft1`, the return up a raise past the outer door to a main fan at the surface. In that model this room has no job, and a fan in the chamber's roof would be wrong (it would pull the intake straight out). Not decided. **The smokers stay** on the tier-1 ledge outside |
+| `LABDOOR` / `LABWIN1` / `LABWIN2` / `LAB` | 512 | 640 × 416 × 192 | Over the hall's north end, sealed: steel door, two windows onto the ledge; the pipe comes up into the lab's machine and a second pipe leaves it; benches, glass, the technician and one more | **2026-10-02: opened, and the hoist is here.** Curated crystals arrive from processing on a small belt; the Heart goes into a container on the bench, rides a tiny conveyor into the hoist, and goes up. The full sequence is in "Create hoist machine" |
+| `YARD` | 0 | 2304 × 1280 × 512 | The floor: the tower and the skip beside it, the onsetter's hut and tag board, the meal corner and the first-aid cabinet, the main line east to the portal with the working loco and two cars, the spur to the hall, the branch to the garage, the crusher and the stockpile bay, the conveyor to the bin, the sump and pump, the stair, the first goods lift | **2026-10-02:** the meal corner goes (its miners to the crib room on tier 2) and the lamp room with the tag board takes the north wall. **Train control happens on the floor**, since the dispatcher's cabin on tier 2 is cut; where on the floor is open. The Barneys from the office and the cabin go to the air doors' guard post and the dry |
+| `LAMPDOOR` / `LAMPROOM` | 0 | 256 × 256 × 112 | Counter | **2026-10-02:** gone since the export of 2026-09-30, when the west stairwell was built over it (it stood at x −1504..−1184, y 544..864). It comes back somewhere else with **the tag board**: a panel of hooks with brass tags, a few gaps for the men underground. Maybe also the lamp helmet, if the flashlight moves from the suit to a helmet picked up here: Andrei is still deciding. **Placed:** against the yard's north wall at about x −1100..−700, at the stairwell's foot, beside the meal corner and under the new dry. The counter hatch faces south, and the board is seen from the cage. The way out to work runs dry → stairs → lamp room → cage |
 | `CRIBDOOR` / `CRIB` | 0 | 256 × 256 × 112 | The tool crib; counter; one of the crew | |
-| `PROCDOOR` / `PROCWIN` / `PROCESS` | 0 | 640 × 416 × 224 | The spur in through the wide door, loaded car, hopper, belt to the sample hoist, whose pipe rises to the lab; sorting benches, two of the crew, the window; the graded-crystal store behind chainlink in the south-east corner | |
-| `DUCT` | 224 to 512 | 96 × 96 × 288 | The pipe's shaft from the hall to the lab; 16 clear each side, impassable | |
-| `SUMP` | −128 | 256 × 128 × 128 | Water 104 deep; the pump beside it | |
-| `MAGWAY` / `MAGAZINE` | 0 | 256 × 252 × 128 | The explosives store; mesh gate never opens; crates seen through it; the sign at the passage | |
-| `NICHE` | 32 | 96 × 80 × 96 | The miners' saint: figure, two candles, low rail | |
-| `REFDOOR` / `REFUGE` | 0 | 256 × 256 × 112 | Heavy door; benches, water tank, phone, stretcher, first-aid cabinet | |
-| `DOOR_IN` / `AIRLOCK` / `DOOR_OUT` | 0 | 384 × 320 × 192 | The decontamination airlock: inner door on `suit_on`, the cycle, outer door | |
+| `PROCDOOR` / `PROCWIN` / `PROCESS` | 0 | 640 × 416 × 224 | The spur in through the wide door, loaded car, hopper, belt to the sample hoist, whose pipe rises to the lab; sorting benches, two of the crew, the window; the graded-crystal store behind chainlink in the south-east corner | **2026-10-02:** the hoist moves up to the lab (see "Create hoist machine"); the hall is emptied of everything and becomes **the medical bay**, moved here from the refuge the same day (its contents are in the `REFUGE` row) |
+| `DUCT` | 224 to 512 | 96 × 96 × 288 | The pipe's shaft from the hall to the lab; 16 clear each side, impassable | **2026-10-02: goes**, with the hoist moved into the lab |
+| `SUMP` | −128 | 256 × 128 × 128 | Water 104 deep; the pump beside it | **2026-10-02, the water's route:** grates in the yard floor over drain channels, all falling to the sump. The pump stays on the sump (a pump sucks only about 7–8 m, roughly 300 units, though it pushes far higher), with Valve's pumping mechanism (Left to do, item 3). From it **the rising main**, a thick pipe on brackets, climbs the west wall past tier 1, beside the stairwell, to the water station on tier 2 (`BEHIND`): one pipe to follow by eye from floor to roof |
+| `MAGWAY` / `MAGAZINE` | 0 | 256 × 252 × 128 | The explosives store; mesh gate never opens; crates seen through it; the sign at the passage | **2026-10-02:** *EXPLOSIVES — NO NAKED LIGHTS* over the passage's mouth; a sand bucket and an extinguisher at the gate, which stays locked with a padlock. Inside: explosives crates with red labels on timber to the left, a steel detonator cabinet kept apart on the right, a rack of fuse coils, a logbook on a shelf by the gate. The inside light stays on, so the room reads through the mesh |
+| `NICHE` | 256 (moved) | 96 × 80 × 96 | The miners' saint: figure, two candles, low rail | **2026-10-02: Saint Barbara**, the patron of miners and of explosives, with her tower beside her, over the magazine's passage where she belongs. Candles and rail as before |
+| `REFDOOR` / `REFUGE` | 0 | 256 × 256 × 112 | Heavy door; benches, water tank, phone, stretcher, first-aid cabinet | **2026-10-02: the air doors' guard post.** First made a medical bay, which moved into the emptied hall (`PROCESS`) the same day. The post: a booth with a counter and a window onto the air doors, a log book, a phone, a board of the suits signed out, a rack for his gear; `air_guard` stands at the counter and steps out to stop the player, and his line changes once the suit is on. The medical bay, as first written: A white door with a red cross; an examination couch and screen, the floor's one wall-mounted health charger, glass-fronted cabinets, a stretcher on hooks, an eyewash and emergency shower by the door, a desk. Open: a `monster_technician` as the medic, or nobody. The pump stays west by its sump |
+| `DOOR_IN` / `AIRLOCK` / `DOOR_OUT` | 0 | 384 × 320 × 192 | The decontamination airlock: inner door on `suit_on`, the cycle, outer door | **2026-10-02: the air doors, with no decontamination.** A mine's ventilation lock: two heavy yellow-and-black doors, each with a wheel, so one is always shut. The inner door stays on `suit_on`; the outer door opens on use, only once the inner one has shut. Rock between, timber or concrete collars at the frames. Out of the map: `decon_trig`, `decon_mm`, `decon_text`, the steam and `steam_off`. The transit stays rock, to match `shaft1` |
 | `TRANSIT` | 0 | 384 × 256 × 176 | The drift's first 384: autosave, `lm_in`, the change to `shaft1` | |
-| `PORTALWAY` / `HAULAGE` | 0 | 800 × 320 × 208 | The rail portal south of the airlock, its roller door never open; the haulage drift behind it with a loco idling; the rails go through | |
-| `GARAGEWAY` / `GARAGE` | 0 | 640 × 416 × 256 | The rail plant's bay: the branch in through the shut rail gate in the fence, the digging machine, the battery loco on charge and the rack; placeholder boxes | |
+| `PORTALWAY` / `HAULAGE` | 0 | 800 × 320 × 208 | The rail portal south of the airlock, its roller door never open; the haulage drift behind it with a loco idling; the rails go through | **2026-10-02:** the roller door becomes **a locked mesh gate** on rails, with a chain and a *HAULAGE — AUTHORISED ONLY* sign. Through it, the main line runs on into the drift under a few lamps fading into the dark. **The empty wagons (Left to do, item 9) park here**, a short line of them under a light, out of the loco's loop. The idling-loco box goes: the player's loco is the only one. The far end turns out of sight |
+| `GARAGEWAY` / `GARAGE` | 0 | 640 × 416 × 256 | The rail plant's bay: the branch in through the shut rail gate in the fence, the digging machine, the battery loco on charge and the rack; placeholder boxes | **2026-10-02: a bay per road.** *South-east, the drill bay:* the jumbo on its road (Left to do, item 2), hoses and a drill-steel rack behind it. *South, the charging bay:* the charger moves here from beside the drill; spare batteries racked, cables to the wall, *NO SMOKING — CHARGING*. *South-west, the repair pit:* a pit between the rails, a beam with a chain hoist over it, wheelsets on stands, a broken wagon half over the pit with one wheelset off; the crew member works here (a miner until the construction worker exists). Between the bays: dividers or floor lines, oil drums, a bench with a vice, a tool board. The fence at y −656 gets a gate per road |
 
 ### Create hoist machine
 
@@ -115,6 +115,21 @@ technician walks to the machine and presses (`scripted_sequence`, `push_button` 
 lab's shutter closes, the second push, the text, and the hand-in unlocks. The cage no longer moves
 when the Heart goes: the button sends it up at the end and that is its only ride after the descent.
 
+**Superseded on 2026-10-02: the hoist moves into the lab, and the lab opens.** The hall keeps nothing
+from this section and the duct goes. The lab's daily job: curated crystals come back from processing on
+a small belt through the north wall, one at a time on a technician's button; they are reviewed, and the
+good ones go up the hoist and the rest into a discard bin. The Heart takes the same way at the end:
+
+1. The lab's door opens: no more steel `func_wall`, no more watching through the windows.
+2. The player uses **a container** on the bench (a `func_station` with a prompt) and the Heart goes in.
+3. The scientists and technicians react: "Fascinating!" and more of the same, printed lines until
+   Andrei records.
+4. One of them presses a button and the container rides a tiny conveyor straight into the hoist.
+5. The hoist shuts and sends the crystal up, and the hand-in unlocks.
+
+The emptied hall on the floor becomes the medical bay. Still to make, of what follows, only the hoist and
+its pipe; the sample tube is replaced by the container.
+
 Still to make: the two machines and the pipes as craft (J.A.C.K. from prefabs, or a model), and the
 tube the crystal goes into, which is a model and an Item Type question (does the player hold a tube, or
 does the Station supply it?). Open:
@@ -128,7 +143,7 @@ water tanks, the dispatcher's cabin, the inspection ladder and catwalk, and the 
 tiers gets **one goods lift in two platforms** (yard to first terrace by the plant room, first to second
 on the east ledge, a call button at each landing), and the stairs stay; bulk crystal is stored **in the
 stockpile bay beside the crusher** before sorting and **in the mesh store in the hall** after; and the
-rails get **their own portal** south of the airlock, since a loco cannot pass a decontamination lock.
+rails get **their own portal** south of the airlock, since a loco cannot pass a decontamination lock (the lock is air doors since 2026-10-02).
 The loco is in three places: working on the main line, on charge in the garage, idling behind the
 roller door. The skip, the sealed working, the compressor, the toilets, the second first-aid cabinet and
 the charging rack went in on "add all suggested".
@@ -231,7 +246,7 @@ draws it.
   tier-1 room to the north wall. Through the wall at x 180..276, a short tunnel with a strip curtain
   across it and a sealed end behind; the belt is the only way the ore leaves.
 - **No waste in mines1.** The old stope box west (x −2488..−1664, y −656..112) goes, and with it the tip.
-- **The hall** keeps the sample hoist, the Heart's route to the lab above; the loaded car, the bunker,
+- **The hall** (superseded 2026-10-02: the hoist moved into the lab and the hall is empty) keeps the sample hoist, the Heart's route to the lab above; the loaded car, the bunker,
   the sorting benches, the old belt to the hoist and the store leave it. **The lab** receives the sample.
 - **The processing door.** West of the belt, in the north wall at x 96..160, a steel door
   to processing that never opens: a `func_door` with a `targetname` and nothing targeting it, which
@@ -242,6 +257,34 @@ draws it.
 - **The skip goes**, compartment, triggers and shaft tube. The crib and the fan room stay where they are.
 
 Next: vanilla references for the bin and the belt, then the build in J.A.C.K.
+
+### Left to do — listed 2026-10-02
+
+Andrei's list, in his order; lower priority marked. Each item closes when he says so.
+
+1. **The dry moves** to the tier-1 room beside the lab (x −1120..352, y 864..1280), where the vanilla
+   suit holder stands now. It gains a lab and locker-room feel as in vanilla: lockers, several empty suit
+   holders, the toilets and showers as designed for the old dry. **Supersedes the store room** in Ore
+   out. The old dry on the south-east of tier 1 (x 750..1200, y −1290..−900) and its toilet are freed.
+2. **The drill machine** (the rail jumbo in the garage) gets its shape.
+3. **The pump** is connected to pipes, its pumping mechanism imported from vanilla on a rail, and
+   grates are added in the floor for the water to drain into. The pipes were settled in the room pass
+   (the `SUMP` and `BEHIND` rows): the rising main up the west wall to a water station on tier 2.
+4. **The bin** the conveyor picks the crystals up from.
+5. **The door to processing**, locked.
+6. **The stairwell**: doors, lights, and smooth slopes.
+7. **The lab floor**, polished.
+8. **Rock sculpting**: variation, so the walls read as natural rock and not flat faces.
+9. **Empty ore wagons**, parked: in the haulage drift, seen through its gate (the room pass, 2026-10-02).
+10. *Lower priority:* **the cage**, polished.
+11. *Lower priority:* **the rails and the turntable**, redesigned.
+
+Then every room still unshaped, tier by tier, is taken to its final version. **Done the same day**:
+the decisions are in the Fix column of the rooms table below, and drawn over the export of
+2026-10-02 01:03 in `maps/mines1.plan_rooms_floor.png`, `_tier1` and `_tier2` (by
+`utils/maptool/mines1_room_plans.py`, run from the repo root; the rooms' rectangles are in the script).
+The tier-2 south-wall rooms are drawn where they would go, into the rock behind the wall. Cut rooms are
+left off the plans, walls and all.
 
 ### Steel — proposed 2026-09-27, not built
 
