@@ -286,7 +286,7 @@ the decisions are in the Fix column of the rooms table below, and drawn over the
 The tier-2 south-wall rooms are drawn where they would go, into the rock behind the wall. Cut rooms are
 left off the plans, walls and all.
 
-#### The sessions — scheduled 2026-10-02, not started
+#### The sessions — scheduled 2026-10-02, 1 and 2 done
 
 One hour each, timed, no cards. Andrei builds in J.A.C.K.; the agent writes the steps and the entities
 asked for, reads the export back and compiles. Mark a session done here when it is.
@@ -294,7 +294,7 @@ asked for, reads the export back and compiles. Mark a session done here when it 
 | # | Session | Andrei builds | The agent does | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Clear-out — **done 2026-10-02**: kept the bricked mouth as the water station's placeholder; `lift2_call_hi` left by choice (Andrei may keep a lift by the stairs); the duct's hole in the hall ceiling waits for session 5. Also started 2 (south-wall rooms), 3 (dry entities moved) and 8 (old way and magazine widened) | Delete what was cut or moves out: workshop, toilet, cabin, the two north tier-2 rooms, bricked mouth and lamp, ladder and gate, lift 2, meal corner, duct, the hall's car, track and benches | Lists every brush and entity to delete; checks nothing else went | Only staying rooms in the export; compiles without a leak |
-| 2 | Tier 2 reshaped | Ceiling down over the east side; the three south-wall shells with windows north | Positions and sizes against the plan | Tier 2 ends at its new edge; three empty rooms on the south wall |
+| 2 | Tier 2 reshaped — **done 2026-10-03**: tier 2 ends at a wall at x 1344; rooms A (x −1216..−768), B (−768..−256, door and window) and C (−256..384, open front, walls at −255 and 417 off grid); the whole ceiling sculpted as `func_detail` wedges under a flat world lid, `-0OUT_RK5`. Left: a seam of half-cells with holes at x −896..−832, room C's front, the three lights that were in the rock not replaced; J.A.C.K. dropped the empty `lift1`, its buttons, `lift2_call_hi` and the survey/office entities | Ceiling down over the east side; the three south-wall shells with windows north | Positions and sizes against the plan | Tier 2 ends at its new edge; three empty rooms on the south wall |
 | 3 | The dry, part 1 (item 1) | Shell and layout beside the lab; lockers, empty suit holders | Moves the locker, pickaxe, `player_weaponstrip`, hand-in, Record, `dry_greet_trig`, `dry_guard` | Suit and pick from the dry; hand-in at the end |
 | 4 | The dry, part 2 | Toilets, showers, benches, lights | Read-back, compile | Reads as a locker room |
 | 5 | The lab and the hoist | Door opened, hoist and pipe moved in, bench, tiny conveyor, belt in from processing; lab floor (item 7) | The chain: container `func_station`, reaction lines, button, container ride, shutter, push, hand-in unlock | The Heart goes in and up, end to end |

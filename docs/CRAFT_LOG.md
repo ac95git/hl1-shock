@@ -44,6 +44,18 @@ predate that rule and are longer than the ones to come.
 
 ---
 
+## 2026-10-03 — `mines1`'s tier-2 ceiling: rock from wedges (mapping, session 2)
+
+- **A rock ceiling is a flat world lid with `func_detail` wedges hung under it.** The lid seals; the
+  wedges (boxes cut on the diagonal, so every bottom face is a triangle and stays planar) do not, so a
+  structural wall tied in by mistake leaks. In the world, 1088 wedges took the compile from 51 s to 409 s.
+- **Drag ceiling vertices only in the Front or Side view.** A drag in Top moves x and y: 253 wedges
+  went slanted and left triangular holes. J.A.C.K. hides them because the lid behind wears the same
+  rock and the editor has no lighting; the game shows a sawtooth.
+- **A small texture with one strong motif shows its grid on a big surface.** `TNNL_RCK1` read as
+  wallpaper overhead; `-0OUT_RK5` has no motif to lock onto. Retexture a whole selection at once: select
+  the brushes, Shift+A, Apply.
+
 ## 2026-09-30 — `mines1`'s rails: a crossover, then a loop and a turntable (mapping, an hour and after)
 
 - **Never Carve where two rails cross: let them overlap.** Two world brushes passing through each
