@@ -329,6 +329,44 @@ and because the crowbar's miss is already the Pulse's.
 ### Done when
 The Dash has a sound of its own that no weapon or monster also makes.
 
+## Footsteps — imported from Team Fortress 2
+
+### Scope
+Every stock surface step the player makes, `player/pl_<surface><n>.wav`, played by `PM_PlayStepSound`
+(`pm_shared/pm_shared.cpp`), `PM_PlayStepSound` in `cl_dll/ev_hldm.cpp` and `dlls/sound.cpp`. The same
+files are used by monsters: the alien grunt's feet are `pl_ladder*` at pitch 70, the assassin's are
+`pl_step*`, the tentacle's are `pl_dirt*` and `pl_slosh*`.
+
+### Current stand-in
+Imported 2026-12-02 from Team Fortress 2's `sound/player/footsteps/` (via
+`hl-materials\sounds\library\footsteps\tf2\`), through `convert.py`: mono, 16-bit, 22050 Hz, peak −1 dBFS
+(wade at −10 dBFS, the stock wade's level). Replaces the stock path, so no code changed. The converted
+files are **not in this repo**: they live in `hl-materials\sounds\library\footsteps\converted\player\`
+and are copied from there to the install's `topmod\sound\player\`.
+
+| Stock | From TF2 |
+| --- | --- |
+| `pl_step1-4` (concrete, the default) | `concrete1-4` |
+| `pl_dirt1-4` | `dirt1-4` |
+| `pl_duct1-4` | `duct1-4` |
+| `pl_grate1-4` | `metalgrate1-4` |
+| `pl_ladder1-4` | `ladder1-4` |
+| `pl_metal1-4` | `metal1-4` |
+| `pl_slosh1-4` | `slosh1-4` |
+| `pl_tile1-5` | `tile1-4`, and `tile4` again for `pl_tile5` |
+| `pl_wade1-4` | `wade1-4` |
+
+`pl_swim1-4` stays stock: it is breathing bubbles, not a step, and TF2 has no counterpart.
+
+### What's wrong with it
+- Borrowed from another game.
+- The TF2 steps are longer (0.4–0.9 s against stock's 0.2–0.4 s) with more tail; at the same peak the
+  concrete, tile and dirt sets carry 5–10 dB less RMS than stock, so they may read softer.
+- `pl_tile5` duplicates `pl_tile4`.
+
+### Done when
+Andrei has walked every surface in game and judged the level and the length against the rest of the mix.
+
 ## Progression pickups — pickup sound
 
 ### Scope
