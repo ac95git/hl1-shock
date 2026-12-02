@@ -8,8 +8,9 @@ listing, then install, compile with the four VHLT tools and summarise the log.
 The compilers run with the current directory on D:, because worldspawn's wad paths are
 drive-relative. Paths for the tools and the install are the constants below.
 
-Before anything else it compares the .map's timestamp with its .jmf in maps/jmf/ (the editor's
-copy; the .map is the source of truth, docs/MAP_WORKFLOW.md): a .jmf newer than the .map means
+Before anything else, if a .jmf for the map is still in maps/jmf/ (since 2026-12-02 there should be
+none: the .map is the only file, written back with F4, docs/MAP_WORKFLOW.md), it compares the
+timestamps: a .jmf newer than the .map means
 Andrei saved and did not export; a .map newer than the .jmf means a text edit is not in the
 editor yet and his next export would overwrite it.
 """

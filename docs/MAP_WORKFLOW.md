@@ -14,11 +14,16 @@ everything below possible. **A new map starts before that loop**, as a plan draw
 **The division of the work, grilled 2026-09-22** (ten calls, Andrei's; the reasoning is in the sections
 they touch):
 
-1. Andrei designs a map as its spec and plan; the generator builds the greybox, as it is, slivers and all.
-2. The `.map` is the source of truth. J.A.C.K. cannot write one, so its `.jmf` is the editor's copy, kept
-   in `maps/jmf/` and ignored by git.
-3. Andrei opens the `.jmf`. After any text edit by the agent he opens the `.map` and overwrites the
-   `.jmf` at once; `mapcheck.py` warns from the timestamps when either has drifted.
+1. ~~Andrei designs a map as its spec and plan; the generator builds the greybox, as it is, slivers and
+   all.~~ Superseded 2026-11-21 by [The loop for a new map](#the-loop-for-a-new-map): Andrei sets a map's
+   purpose in a grill and judges its plans; the agent writes the spec; the generator, rewritten so no
+   two solid brushes share volume, builds the sketch. Polish stays by hand.
+2. The `.map` is the source of truth, **and the only file** (2026-12-02: the `.jmf` copies were dropped,
+   they only got in the way). Andrei opens `maps/<name>.map` and writes it back with **F4, Export Map
+   Again**; he never saves a `.jmf`, and answers No when J.A.C.K. offers to on closing.
+3. An agent text edit is safe whenever J.A.C.K. is closed: there is no second copy to fall behind.
+   `maps/jmf/` holds only what is waiting to be exported once (`prefabs.jmf`, `topmap.jmf`,
+   `minemap.jmf`, each newer than its `.map`) and goes when they have been.
 4. After the generator has written a map, the agent writes **entities only** into it, and only when
    asked. Brushwork is Andrei's, in the editor.
 5. Andrei compiles from J.A.C.K.'s Run Map, which exports to both places and runs the four tools;
@@ -45,14 +50,13 @@ in-memory copy and the edit vanishes without a word — which is exactly how fou
 - **The source is Valve 220 text.** A `.map` is a list of entities; the first is `worldspawn` and holds
   the world brushes; every brush is a list of planes, each given by three points, a texture name and two
   texture axes. Anything that can write text can write a map. J.A.C.K.'s own format is `.jmf` (binary):
-  **Ctrl+S saves the `.jmf`, and the `.map` only changes on File → Export**, by hand, every time. J.A.C.K.
-  cannot Save As `.map` (checked 2026-09-22), so the two files are permanent. **The `.map` is the source
-  of truth and the `.jmf` is the editor's copy of it**, kept in `maps/jmf/` (git-ignored, with `*.jmx`)
-  since 2026-09-22; before that they lived in `E:\Projects\jack\`. Andrei opens the `.jmf` to work.
-  **After any text edit by the agent, he opens the `.map` in J.A.C.K. and overwrites the `.jmf` at
-  once**, or his next export silently reverts the edit — the same trap as the pillars that seemed to
-  vanish on 2026-09-20, seen from the other side. A save without an export leaves the agent reading a
-  stale map. `mapcheck.py` reads both timestamps first and warns either way.
+  Ctrl+S saves only that, and J.A.C.K. cannot Save As `.map` (checked 2026-09-22). **But File → Export
+  Map writes the `.map`, and F4, Export Map Again, rewrites it at the same place without a dialog**
+  (manual, page 41 and the hotkeys on page 84), so the `.jmf` is not needed at all. **Since 2026-12-02
+  there is one file, the `.map`**: opened, edited, written back with F4, never saved as a project. From
+  2026-09-22 to 2026-12-02 a `.jmf` beside each map was the editor's copy, and every agent edit cost a
+  reopen to keep the two in step; the two-file trap (an export from a stale `.jmf` silently reverting an
+  edit) is gone with it. The one way to lose work now is to close J.A.C.K. without pressing F4.
 - **The compile is four programs run in order** from J.A.C.K.'s folder, `D:\Apps\J.A.C.K.\halflife\`:
   `hlcsg`, `hlbsp`, `hlvis`, `hlrad`, each taking the map path without extension, all with `-low`, CSG
   also with `-wadautodetect`. They write `<name>.log` beside the map, and that log is the record of what
@@ -69,7 +73,10 @@ in-memory copy and the edit vanishes without a word — which is exactly how fou
   they come from.
 - **WADs are referenced by path in `worldspawn`'s `wad` key** and resolved from `valve/`. Texture names
   must exist in one of them or CSG stops. `wadpack.py --list` reads any WAD's directory, valve's included,
-  and `--dump` writes its textures out as PNGs to look at. The mod's own WAD is under
+  and `--dump` writes its textures out as PNGs to look at. To browse them, open
+  `utils/maptool/wadexplorer.html` in Chrome or Edge: it opens any WAD, searches by texture name (`*` and
+  `?` as wildcards), shows a texture at the largest whole-number scale that fits, and keeps every WAD
+  it opened in the browser's storage until it is closed there. The mod's own WAD is under
   [The mod's WAD](#the-mods-wad).
 - **Sounds are loose files** under `valve/sound/`, not in a `.pak`, so a sound's existence is a directory
   listing. `ambience/wind2.wav` and `ambience/steamjet1.wav` are confirmed.
@@ -85,7 +92,7 @@ Under `utils/maptool/`. Python 3, Pillow for the plan.
 
 | Tool | Does |
 | --- | --- |
-| `greybox.py SPEC.rooms.txt [OUT.map] [--plan OUT.png] [--cuts Z,...] [--band LO,HI]` | **The generator for every map from 2026-09-18 on.** The same construction as the two one-shot scripts below, with the room list read from a text spec (the grammar is in [The loop for a new map](#the-loop-for-a-new-map) and at the top of the script). With `--plan` and no `OUT.map` it draws the plan from the map it built in memory, so the layout is judged before any `.map` exists. Checked against `greybox_minemap.py` on minemap's room list: the same 49 brushes, 114 entities and 366 textured faces. Not re-run on a map J.A.C.K. has saved. |
+| `greybox.py SPEC.rooms.txt [OUT.map] [--plan OUT.png] [--cuts Z,...] [--band LO,HI]` | **The generator for every map from 2026-09-18 on**, its room list read from a text spec (the grammar is in [The grammar](#the-grammar) and at the top of the script). With `--plan` and no `OUT.map` it draws the plan from the map it built in memory, so the layout is judged before any `.map` exists. **Rewritten 2026-11-21: no two solid brushes share volume.** The rock is each room's shell less all the air and less the rock already laid, merged back into long runs (`shaft1`'s spec: 580 world brushes where the slab construction made 736; a seven-room test, about six a room). Any overlap among rock, `solid`, `stairs`, `sets` and solid brush entities is an `ERROR` and the `.map` is not written; unreachable rooms, openings too small for the player and boxes off the 16 grid are `WARNING`s. Not re-run on a map J.A.C.K. has saved. |
 | `wadpack.py OUT.wad PNG_DIR [--install]` / `--list X.wad [--dump DIR] [--limit N]` | Packs a folder of PNGs into a WAD3, one miptex per file: each texture quantised to its own 256-colour palette, the three smaller mips box-filtered and mapped back onto it, a `{` name treated as masked with alpha 0 at index 255 in the engine's blue. `--install` copies to `topmod/`. `--list` reads a WAD back; run on `halflife.wad` it reports the layout the engine expects (mips, a `256`, the 768-byte palette, two bytes of padding), and ours matches it. Needs Pillow. |
 | `greybox_proving.py OUT.map` | Wrote the proving map's greybox from a room list. Every interior volume gets six wall slabs; every interior volume is subtracted from every slab; volumes that touch are therefore open to each other and nothing else seals the map. **One-shot**: once the `.map` has been edited in J.A.C.K., re-running it overwrites the edits. A new map gets a copy of the script with its own room list, not this one re-parameterised. |
 | `greybox_minemap.py OUT.map` | Wrote `minemap` (2026-09-18), the test bed for mining and Stations, with the same construction and its own room list: a hall with the kit and the three Stations, a closet of forty keycards that fills the Grid, a tunnel of five stable deposits, a chamber with two unstable veins, a wall of cover and two monsters to lure, and an arena behind a door with a mixed squad of melee and hornet alien grunts. Deposits and Stations are brush entities written straight into the text. One-shot in the same way — and **spent**: J.A.C.K. has since saved `minemap.map`, and the Panthereye's den west of the hall was added to the `.map` text by a one-off script that cut the doorway out of the wall brush in its way, so the `.map` is the source now. |
@@ -103,20 +110,42 @@ here; the flags are from its own usage text.
 
 ## The loop for a new map
 
-Settled 2026-09-18, in the grill on the art workflow, and the reason is one fact from the section below:
-the generator is one-shot. Once J.A.C.K. has saved a map the agent can only edit its text, never
-regenerate it, so a layout change across many rooms is cheap before the editor opens and dear after. The
-loop puts the layout work where it is cheap and the craft where the eyes are:
+Settled 2026-09-18 and **reset 2026-11-21: the sketching of the game's levels is automated; polish is
+by hand.** The reason is one fact from the section below: the generator is one-shot. Once J.A.C.K. has
+saved a map the agent can only edit its text, never regenerate it, so a layout change across many rooms
+is cheap before the editor opens and dear after. The loop puts the layout work where it is cheap and
+the craft where the eyes are.
 
-1. **The spec first.** `maps/<name>.rooms.txt`, in the grammar below. Its header is the map's brief:
-   what the map is for, where the player enters and leaves, **every gate as one line** — `hard`, or
-   `soft: intended X, alternative Y`, the rule ROADMAP.md's *The shape of the game* sets — and the
-   pickups and encounters, which the generator counts back. The rooms and the rest follow.
-2. **The plan before the map.** `greybox.py SPEC --plan OUT.png` draws the plan from the spec with no
-   `.map` written. Andrei reads the plan and says what moves; the spec changes; the plan is redrawn. As
-   many rounds as it takes. Nothing here costs more than editing a text line.
-3. **The map once the plan is agreed.** `greybox.py SPEC maps/<name>.map`, copy to `topmod/maps/`, CSG
-   and BSP, walk it fullbright. Layout faults found on foot go back to the spec, and the map is
+**The two rules (Andrei, 2026-11-21):**
+
+- **Solid brushes do not overlap.** They may share a face, never volume. The generator builds its rock
+  so and refuses to write a `.map` in which any solid brush (rock, `solid`, `stairs`, `sets`, brush
+  entities other than triggers, ladders, illusionaries and water) shares volume with another.
+- **Every map is grilled before anything is drawn**, and the grill fixes its purpose.
+
+The loop:
+
+0. **The grill.** Its answers go into the map's own file, `docs/<NAME>.md` as `MINES1.md` is, and are a
+   fixed set, not a conversation:
+   - **Purpose**: one, at most with one secondary, from *exploration, introduce enemy, combat, puzzle,
+     set piece, hub, transit*. Two primary purposes is how a map takes a month.
+   - **What the player leaves with**: an ability learned, an item, a Record, a story fact.
+   - **Beats**, in order, four to eight lines: *arrive → see the threat at a distance → first fight in a
+     safe space → …* — this is the level's design; the rooms serve it.
+   - **Gates**, one line each, `hard` or `soft: intended X, alternative Y` (ROADMAP.md, *The shape of
+     the game*).
+   - **Budget**: rooms, minutes of play, the enemy and pickup classes it uses.
+   - **Neighbours**: the map before and after, and what each hands over.
+1. **The agent writes the spec.** `maps/<name>.rooms.txt`, in the grammar below, from the grill: beats
+   become spaces, links become touching volumes and doorways, the header repeats the brief and the
+   gates, and the pickups and encounters are counted back against the budget. The generator's
+   checks run on every draft; a draft with an `ERROR` is not shown.
+2. **2D plans before the map.** `greybox.py SPEC --plan OUT.png` draws the plan with no `.map` written,
+   one picture per storey (`--cuts`, `--band`). Andrei reads the plans and says what moves; the spec
+   changes; the plans are redrawn. As many rounds as it takes. Nothing here costs more than editing a
+   text line, and **no `.map` is generated until Andrei agrees the plans.**
+3. **The map once the plans are agreed.** `greybox.py SPEC maps/<name>.map`, copy to `topmod/maps/`,
+   CSG and BSP, walk it fullbright. Layout faults found on foot go back to the spec, and the map is
    regenerated: the editor has not opened yet.
 4. **J.A.C.K. opens once**, for what the generator cannot do and the agent cannot judge: texture, light,
    detail, and the shapes that are not boxes. From here the `.map` is edited in J.A.C.K., the generator
@@ -125,15 +154,19 @@ loop puts the layout work where it is cheap and the craft where the eyes are:
    record of what the layout was meant to be — the intent the hand edits departed from, and the thing to
    read before asking why a room is where it is.
 
-Confirmed 2026-09-22 against the alternative of a hand greybox: **Andrei designs, the generator builds.**
-A 57-room map is days by hand and minutes generated, and the layout work that matters — arguing the
-rooms as text and a picture — happens before the generator runs either way. The generator's construction
-stays as it is, with the cost it carries: `shaft1`'s 57 rooms became 736 world brushes, about thirteen
+Confirmed 2026-09-22 against the alternative of a hand greybox, and taken further on 2026-11-21: Andrei
+no longer writes the spec's coordinates — he sets the purpose and judges the plans. A 57-room map is
+days by hand and minutes generated, and the layout work that matters — arguing the rooms as text and a
+picture — happens before the generator runs either way. **Until 2026-11-21** the generator's construction
+carried a cost: `shaft1`'s 57 rooms became 736 world brushes, about thirteen
 a room where a hand-built box is six, because every wall slab is subtracted by every room it touches and
 comes out as a ring of fragments. Moving a wall or cutting a doorway in a generated map means finding
 those fragments first; [JACK.md](JACK.md) has the clip-and-delete recipe for it. A rewrite to one brush
-per wall was offered and declined for now. The generator's `sets` line places placeholder timber in a
-new drift; the hand-built set replaces it where it should be seen.
+per wall was declined on 2026-09-22 and **made on 2026-11-21** with the no-overlap rule: the rock is now
+laid without overlaps and merged into long runs, about six brushes a room. `shaft1` and `mines1` were
+generated before it and are not regenerated; run on their specs, the new checks find one doubled brush
+entity in `shaft1` and 32 hand-placed solids crossing one another in `mines1`. The generator's `sets`
+line places placeholder timber in a new drift; the hand-built set replaces it where it should be seen.
 
 `topmap` stays outside this loop as it is outside the other one. `minemap` and `proving` predate it;
 their specs were never written and their `.map` files are the source. **`shaft1` is the first map through
@@ -173,6 +206,33 @@ of `greybox.py`.
 | `pickup CLASS x y z ...`, `encounter CLASS x y z ...` | The same, counted for the brief |
 | `light x y z [R G B BRIGHT] [style=N]` | A `light`; default `255 255 255 200` |
 | `node x y z` | An `info_node`; monsters need them |
+| `room … profile=arch` | A drift's blasted section, lined inside the room's box as one `func_detail`: an arch of `facets` (4) wedges from `spring` (0.6 of the height) up; per `round` (128) a wall inset each side and a roof drop of 0..`rough` (16) in 8s, so the drift steps round to round. A side road's mouth is kept clear; the ends stay open, framed by the arch. `along=x\|y` if the long side is not the axis |
+| `room … profile=flat` | The same, with rounded shoulders (`shoulder`, 48) and a straight back: the haulage way's section |
+| `room … profile=vault` | A junction's or a bend's roof: the barrels along x and y both, so the roof comes down to all four walls; springs at the highest roof of the rooms meeting it, so every mouth fits under |
+| `room … supports=mouths\|all [mouth=2] [every=64]` | Steel sets: `mouths` for `mouth` rounds at each end meeting another room, `all` the whole drift; about `every` apart, spread inside each round. Arch: yielding sets on an 8-facet curve with four clamps and base plates; flat: flat-top sets with lagging bars on the back. 8 or more off the rock, in their own `func_detail` with `zhlt_noclip 1` (the lining keeps the player off the rock) |
+| `supports ROOM from=A to=B [every=64] [fault=1]` | A zone of sets, distances from the room's low end. `fault=1` is a fault across the drift: the rock always steps in and the roof drops, every face there is `faultrock`, and a drip plays at its middle |
+| `ramp x0 y0 z0 x1 y1 z1 dir=+x` | A sloped floor, one wedge rising from z0 to z1 along `dir`; a profile's wall steps stand on it |
+| `room … toe=lo\|hi\|both` | Spill along the wall foot (flat, arch, skinned arch): a strip 24 wide, its wall edge 4..16 high at corners every 32, its inner edge on the floor; cut back at mouths and steel. Upright sides, so the vertex tool may lift or drop any top corner |
+| `ditch x0 y0 x1 y1 [z=0] [depth=12] [water=8] [slope=6] [tex=T]` | A drainage channel cut into the floor at `z`, with a sloped bank `slope` wide along each long side (a trough, not a slot) and a `func_water` `water` deep in it. `tex=` gives its rock and the floor 32 either side one texture (OUT_MUD1, tried on strip 5, was too pink); set it 36 off the wall so a `toe` can run to its edge. **Left out of mines2** (strip 6, Andrei: "doesn't read well"); kept here for another try |
+| `room … era=modern\|old` | The supports' era ([TEXTURE_THEME.md](TEXTURE_THEME.md), "Two eras"): `modern` steel sets, bolts and mesh; `old` timber sets (two posts and a cap, `mn_timber`, `profile=flat` only for now), no bolts or mesh. Modern is the default |
+| `track … era=modern\|old` | The track's era, apart from the room's: modern creosoted sleepers, clean ballast and polished rail heads; old dry sleepers, muddy ballast and rusted rails |
+| `track NAME x y z x y z [x y z ...] [gauge=96]` | A track down a centre line of floor points, each leg straight or 45° in plan and free to climb (a ramp): ballast 2 thick (solid), sleepers every 32, rails 11 high (head, web, foot; no collision), every piece mitred at the joints so nothing shares volume, and a `path_track` per point (`NAME_00`, `NAME_01`…) at rail height. A 45° bend's points 128 either side of a 256 vault's centre keep the ballast clear of the inner corner. 96 is mines1's gauge, so its wagons fit |
+| `room … profile=arch skin=24 [grid=64] [jitter=0]` | A small drift's arch (upright walls to `spring`, an ellipse of `facets` over), smooth along the drift and inset `skin` from the box on the sides and roof — so the box is the arch plus 2 × skin wide, plus skin tall. No rounds, rough or supports: the variance is the vertex tool's. The rock between is a skin of tetrahedra, one triangle showing each, corners about `grid` apart: **safe for J.A.C.K.'s vertex tool** — marquee-select a corner (every brush sharing it) and drag it in or out up to about `skin` − 8; every face stays flat. A mouth gets a solid 16-deep collar; leave the collar's ring of corners alone. `jitter` pre-moves the corners by up to that much, in 4s, seeded by the room's name. A `supports … fault=1` zone on it (no steel) is broken ground: corners moved by up to `faultjitter` (twice the jitter, 8 to skin − 8), mostly inward, faces `faultrock`, a drip. Openings at the ends only. A 176 × 152 box gives strip 3's 128 × 128 arch |
+
+**Drifts and supports, settled 2026-11-22 on three test strips** (`maps/striptest*.rooms.txt`, practice,
+uncommitted): side roads `profile=arch`, 128–160 wide; the haulage way `profile=flat`, 224 × 176; junctions
+and bends `profile=vault`. Steel is scarce on purpose — a mine sets steel only where the rock cannot hold
+itself: two rounds at each mouth and junction, and faults; elsewhere bare rock (bolts and mesh next). The
+textures `steelset`, `steelclamp` and `faultrock` are placeholders derived into `generated\`
+([ART_DEBT.md](ART_DEBT.md)).
+
+**2026-11-23, strip 4:** steel sets locked for the big areas (the flat haulage); the arch sets in small
+drifts go to the backlog (too thick for a tight drift). Small drifts keep strip 3's arch, built as a triangle skin for the vertex tool (`skin=`); an
+eight-sided drilled bore was tried and dropped as unrealistic. Rails on the haulage only, at mines1's 96
+gauge (Andrei: "I like the rails"). **One rock texture for walls and roofs, `-0TNNL_RCK1`**: `-0OUT_RK3` on
+the roofs was too far from it. Every
+generated `func_detail` now carries `zhlt_detaillevel 1` and J.A.C.K.'s other detail keys: without them
+VHLT compiled the lining as world, and VIS ran minutes on a five-room strip (1,184 portal leaves; 7 with).
 
 ## Decompiled Half-Life maps
 
@@ -201,8 +261,11 @@ arcs and the Heart, so the vein and the model are painted from one source.
   sides multiples of 16, 256 or under to sit beside valve's, the file name the texture name (15
   characters or fewer), and valve's name conventions for the special ones (`{` masked, with alpha 0 as
   the clear colour; `!` water; `sky`, `aaatrigger`, `null`, `clip`). **No script writes into that
-  folder**, the rule every hand-made tier shares (CLAUDE.md, *Hand-made art*).
-- **`wadpack.py` builds `topmod.wad` from it**, quantising each texture to its own 256-colour palette
+  folder**, the rule every hand-made tier shares (CLAUDE.md, *Hand-made art*), with one exception
+  Andrei made on 2026-10-03: **`generated\`**, where the agent may write textures derived from his
+  (the lab panels recoloured from red into five colours, `drd`/`blu`/`lbl`/`pur`/`grn` in place of
+  `lab1` in the name). `to_alter\` holds stock textures waiting to be reworked and is not packed.
+- **`wadpack.py` builds `topmod.wad` from it** (the folder and `generated\`, no other subfolder), quantising each texture to its own 256-colour palette
   and building the mips. The result ships like a compiled model: a copy in the repo under `wads/`, and
   `topmod/topmod.wad` in the mod directory (`--install`), by hand, in the same sitting.
 - **A map names it** in `worldspawn`'s `wad` key beside valve's, on the same drive-relative form
@@ -233,7 +296,7 @@ here and checked by a compile or a plan; "not" means either impossible from the 
 - **Editing entities in the text.** Keyvalues, origins, adding point entities, wiring `targetname` to
   `target`, `multi_manager` sequences, door and button keys. This is search-and-replace on a text file.
   Since 2026-09-22 it is the *only* text edit made to a map J.A.C.K. has opened, and only when Andrei
-  asks, because each one costs him a reopen of the `.map` and whatever the `.jmf` alone held.
+  asks, and only with J.A.C.K. closed.
 - **Reading a map that is not in the repo.** A practice map in `topmod/maps/` can have its region listed
   and its log read without a repo copy; only the semantic diff needs a committed baseline.
 - **Running the compile chain and reading the log.** Leaks, missing textures, warnings, light and patch
@@ -262,7 +325,8 @@ here and checked by a compile or a plan; "not" means either impossible from the 
 - **J.A.C.K. itself.** The agent does not drive it. What it says about dialogs and hotkeys comes from
   the editor's own manual, `D:\Apps\J.A.C.K\VDKManual.pdf` (89 pages; hotkeys on pages 81–83; the text
   extracts with `pypdf`), checked by Andrei's hands in the sessions CRAFT_LOG.md records. The `.jmf`
-  format is binary and is not read or written here.
+  format is binary; the one thing done to it, `themetex.py maps`, rewrites texture names in place (each
+  sits in a fixed 64-byte zero-padded field).
 - **Editing a hand-edited map with the generator.** It would overwrite the edits. After J.A.C.K. has
   touched a map, the agent edits the `.map` text directly, or the `.ent` via ripent.
 - **Monster behaviour in the space.** `info_node` density, `path_corner` loops, whether a grunt actually
@@ -279,9 +343,9 @@ here and checked by a compile or a plan; "not" means either impossible from the 
 
 For a map J.A.C.K. has already saved. A new map starts with [the loop above](#the-loop-for-a-new-map).
 
-1. Andrei edits in J.A.C.K., from the `.jmf`, and compiles with Run Map as often as he likes: build,
-   walk, fix, nobody watching. An agent entity edit in the text, when asked for, is followed at once by
-   his reopening the `.map` and overwriting the `.jmf`.
+1. Andrei edits `maps/<name>.map` in J.A.C.K., writes it back with F4, and compiles with Run Map as often
+   as he likes: build, walk, fix, nobody watching. An agent entity edit in the text, when asked for, is
+   made with J.A.C.K. closed (or the map closed in it) and picked up on his next open.
 2. When he says "done": `python utils/maptool/mapcheck.py maps/<name>.map` (the `/map-check` skill).
    It warns if the `.jmf` and `.map` have drifted, says what changed since `HEAD`, copies to
    `topmod/maps/`, compiles (`--layout-only` for CSG and BSP while the layout moves, all four for
@@ -295,8 +359,10 @@ For a map J.A.C.K. has already saved. A new map starts with [the loop above](#th
 6. Commit the exported `.map`, never the `.bsp`.
 
 **A practice map** — a throwaway room for one technique, a leak to chase — lives in `topmod/maps/` and
-`maps/jmf/` and nowhere in git, like `topmap`. It joins the repo with a first commit on the day Andrei
-wants a diff against last time, and not before.
+nowhere in git, like `topmap`. It joins the repo with a first commit on the day Andrei wants a diff
+against last time, and not before. **`maps/archive/`** keeps what is finished with but worth a look
+back (2026-12-02): the test strips 1–7 that settled the drifts, supports, floor and track, and
+`mines1_2026-10-08.map`, the abandoned polish pass on mines1.
 
 ## Prefabs
 
@@ -305,6 +371,7 @@ instead**, Andrei's file since 2026-09-20: a lit 576-unit box with a player star
 hand-built unit meant to be reused, the crystal deposit unit first. J.A.C.K. switches between open maps
 freely, so a unit travels by Ctrl+C in `prefabs.map` and Ctrl+V in the target, then a drag into place.
 A unit is kept as world brushes, or as the entity it will be in play if every paste is one entity of its
-own, as the deposit unit is. Its `.jmf` is `maps/jmf/prefabs.jmf`; the export is committed like any
-other map. A unit is built once here and cloned in the target with Shift-drag on the grid — sixteen
+own, as the deposit unit is. **Its latest state is still `maps/jmf/prefabs.jmf`** (2026-10-01, newer
+than the `.map` of 2026-09-22): open it once, F4 it to `maps/prefabs.map`, then the `.jmf` goes. The
+export is committed like any other map. A unit is built once here and cloned in the target with Shift-drag on the grid — sixteen
 timber sets down a drift is minutes that way, and never sixteen builds.

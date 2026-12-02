@@ -13,6 +13,41 @@ third, *Night vision — imported from Opposing Force*, shipped 2026-09-16.
 Distinct from [TECH_DEBT.md](TECH_DEBT.md): that register is about code that needs fixing. This one is
 about assets that need making.
 
+## The mine's theme — map textures
+
+### Scope
+
+Every slot of [TEXTURE_THEME.md](TEXTURE_THEME.md), all `mn_` placeholders derived by
+`utils/maptool/themetex.py` on 2026-12-02 (floor, ground rock, ballast, sleepers, rail heads and sides,
+timber, each era), plus the three below, renamed that day: `mn_steel` (was `steelset`), `mn_clamp`
+(`steelclamp`), `mn_fault` (`faultrock`), and the drawn `{mn_mesh` (`{minemesh`). The theme doc's
+table is the list; Andrei's painted versions keep the slot names. First wanted: the floor and the rails.
+
+The rest of this entry is the steel and fault rock, the first three:
+
+### Current stand-in
+
+Derived by the agent on 2026-11-22 into `E:\CustomAssets\textures\wad\generated\`, all from valve's own
+textures: `steelset` and `steelclamp` are `STEEL` (80 × 128) remapped to the dark range of Andrei's
+`{truss_dark` (beams middle tone 38, clamps a step lighter at 63 so the joints read), no rust;
+`faultrock` is `-0TNNL_RCK1` at about two-thirds brightness with more contrast and a cool, wet cast.
+
+### What's wrong with it
+
+`STEEL` is a flat plate, not a rolled section: no flange edges, no bolt holes, no wear on the edges a
+loader scrapes. The clamps have no bolts or nuts. `faultrock` is the drift's own rock darkened, not
+crushed rock: no fragments, no clay, no water streaks.
+
+### What to look for
+
+The photos Andrei chose on 2026-11-22: U-section yielding arches with bolted double clamps, and flat-top
+sets with lagging. Dark painted steel matching the mines1 trusses; bare worn metal at the clamps.
+
+### Done when
+
+Andrei's own PNGs of the three names sit in `E:\CustomAssets\textures\wad\` (which then wins over
+`generated\`: delete the derived ones, since wadpack refuses a name in both) and the WAD is repacked.
+
 ## ~~The Pulse — Shield sprite~~ — CLOSED 2026-09-20, by deletion
 
 **Resolved by removing the thing that needed the art.** Kept here rather than deleted because the way it

@@ -3,9 +3,10 @@
     python wadpack.py OUT.wad PNG_DIR [--install]
     python wadpack.py --list SOME.wad [--dump DIR]
 
-Every PNG in PNG_DIR becomes one miptex lump named after the file (its stem, 15 characters or
-fewer). The source tier is E:\\CustomAssets\\textures\\wad\\ (docs/MAP_WORKFLOW.md, "The mod's
-WAD"); this script only ever reads it. Sides must be multiples of 16, since the fourth mip is a
+Every PNG in PNG_DIR and in its `generated` subfolder becomes one miptex lump named after the file
+(its stem, 15 characters or fewer); other subfolders are not packed, and a name in both is an error.
+The source tier is E:\\CustomAssets\\textures\\wad\\ (docs/MAP_WORKFLOW.md, "The mod's WAD"); this
+script only ever reads it. Sides must be multiples of 16, since the fourth mip is a
 sixteenth of the first. Each texture is quantised to its own 256-colour palette; the three
 smaller mips are box-filtered from the full-size image and mapped back onto that palette, so a
 mip never introduces a colour the palette lacks. A name starting with `{` is a masked texture:
@@ -34,6 +35,7 @@ from PIL import Image
 INSTALL_DIR = r"D:\GameLibrary\steam\steamapps\common\Half-Life\topmod"
 LUMP_MIPTEX = 0x43
 CLEAR = (0, 0, 255)
+GENERATED = "generated"
 
 
 def die(msg):
@@ -96,16 +98,31 @@ def miptex(name, im):
     return head + b"".join(mips) + struct.pack("<H", 256) + pal + b"\0\0"
 
 
+def sources(src_dir):
+    """The PNGs in src_dir and its `generated` subfolder, sorted by name; other subfolders are ignored."""
+    files = {}
+    for d in (src_dir, os.path.join(src_dir, GENERATED)):
+        if not os.path.isdir(d):
+            continue
+        for f in os.listdir(d):
+            if not f.lower().endswith(".png"):
+                continue
+            name = os.path.splitext(f)[0]
+            if name.lower() in files:
+                die("%s is in both %s and %s" % (name, files[name.lower()][1], d))
+            files[name.lower()] = (name, d)
+    return sorted(files.values(), key=lambda nd: nd[0].lower())
+
+
 def pack(out, src_dir, install=False):
-    files = sorted(f for f in os.listdir(src_dir) if f.lower().endswith(".png"))
+    files = sources(src_dir)
     if not files:
         die("no PNGs in " + src_dir)
     lumps = []
-    for f in files:
-        name = os.path.splitext(f)[0]
+    for name, d in files:
         if len(name) > 15:
             die("%s: a texture name is 15 characters or fewer" % name)
-        im = Image.open(os.path.join(src_dir, f)).convert("RGBA")
+        im = Image.open(os.path.join(d, name + ".png")).convert("RGBA")
         if name.startswith("{"):
             # A texture exported from a WAD (Wally, --dump) marks its clear pixels with the pure
             # blue rather than alpha; read that blue as clear too.
