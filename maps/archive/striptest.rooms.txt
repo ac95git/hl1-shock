@@ -1,0 +1,36 @@
+# The mine-drift test strip, 2026-11-22: the arched, blasted profile at the proposed sizes.
+# Haulage 192 x 160, side drift 128 x 128, rounds of 128, roughness 16 (8 in the side drift).
+map striptest
+message striptest -- mine drift profile test
+wall -0TNNL_RCK1
+floor -0OUT_GRVL1
+ceil -0OUT_RK3
+
+room DRIFT_A      0  -96    0 1024   96  160 profile=arch supports=mouths
+room SIDE       512   96    0  640  864  128 profile=arch rough=8 supports=mouths
+room JUNCTION  1024 -128    0 1280  128  224 profile=vault
+room DRIFT_B   1280  -96    0 2048   96  160 profile=arch supports=mouths
+room BEND      2048  -96    0 2240   96  224 profile=vault
+room DRIFT_C   2048   96  -64 2240  608  160 profile=arch along=y supports=mouths
+room DRIFT_D   1280  608  -64 2240  800   96 profile=arch along=x supports=mouths
+
+ramp 2048 96 -64 2240 608 0 dir=-y
+
+# A fault zone in the middle of drift B: four rounds of sets, a drip and a lamp
+supports DRIFT_B from=192 to=704
+point ambient_generic 1664 0 120 message=ambience/drips.wav health=4 spawnflags=4
+
+point info_player_start 64 0 36 angles="0 0 0"
+light 128 0 96 255 220 170 160
+light 384 0 96 255 220 170 160
+light 768 0 96 255 220 170 160
+light 576 480 80 255 220 170 120
+light 576 800 80 255 220 170 100
+light 1152 0 140 255 230 200 180
+light 1536 0 96 255 220 170 160
+light 1920 0 96 255 220 170 160
+light 2144 0 96 255 220 170 140
+light 2144 352 96 255 220 170 160
+light 2144 704 40 255 220 170 160
+light 1792 704 40 255 220 170 160
+light 1408 704 40 255 220 170 160

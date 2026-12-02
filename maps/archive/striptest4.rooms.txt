@@ -1,0 +1,35 @@
+# Test strip 4, 2026-11-23: the small drifts as strip 3's arch, its rock a skin of triangle-faced pieces
+# for J.A.C.K.'s vertex tool, safe to push about 16 in or out (an eight-sided bore was tried first and
+# dropped: too unrealistic). The box is the arch plus skin=24 each side and over the roof: SIDE_N
+# 176 x 152 for a 128 x 128 arch, SIDE_S 208 x 168 for 160 x 144, as in strip 3. SIDE_N is clean for hand
+# work; SIDE_S has jitter=8 as a start. The haulage way as strip 3, its steel locked. No steel in the
+# small drifts (backlog: the arch sets were too thick for a tight drift).
+map striptest4
+message striptest4 -- arch skin test
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0OUT_GRVL1
+ceil -0OUT_RK3
+
+room HAUL_A      0 -112    0 1536  112  176 profile=flat supports=mouths every=48 rough=8
+room SIDE_N    640  112    0  816  880  152 profile=arch skin=24
+room JUNCTION 1536 -128    0 1792  128  240 profile=vault
+room HAUL_B   1792 -112    0 2816  112  176 profile=flat supports=mouths every=48 rough=8
+room SIDE_S   2176 -880    0 2384 -112  168 profile=arch skin=24 jitter=8
+supports HAUL_B from=640 to=1024 fault=1 every=48
+supports SIDE_S from=320 to=576 fault=1
+
+point info_player_start 64 0 36 angles="0 0 0"
+light 192 0 120 255 220 170 170
+light 576 0 120 255 220 170 170
+light 960 0 120 255 220 170 170
+light 1344 0 120 255 220 170 170
+light 1664 0 160 255 230 200 190
+light 2048 0 120 255 220 170 170
+light 2432 0 120 255 220 170 170
+light 2752 0 120 255 220 170 170
+light 736 400 96 255 220 170 120
+light 736 800 96 255 220 170 100
+light 2272 -300 96 255 220 170 120
+light 2272 -560 96 255 210 150 100
+light 2272 -820 96 255 220 170 100

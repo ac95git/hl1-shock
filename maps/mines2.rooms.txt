@@ -1,0 +1,211 @@
+# mines2 -- the working mine. Grilled 2026-11-22 as a redo of shaft1; docs/MINES2.md is the brief;
+# this file is the layout. shaft1 (the 2026-09-19 cold open) stays as it was, superseded by this.
+#
+# SECOND SKETCH, 2026-11-23: the first sketch's layout (walked: proportions right, tunnels too big)
+# in the sections settled on test strips 3-6 (docs/MAP_WORKFLOW.md, "Drifts and supports"):
+#   the haulage way  profile=flat, 224 x 176; steel at its mouths and at one fault a leg; spill along
+#                    both wall feet; the track down its centre (mines1's gauge, 96)
+#   the side roads   profile=arch skin=24: the box is the arch + 48 wide, + 24 tall; a triangle skin
+#                    for the vertex tool; no steel (backlog); spill along both feet
+#   bends            profile=vault; the ramps are real slopes (ramp), no spill
+#   one rock texture, -0TNNL_RCK1, walls and roofs; the floor and the track from the mine's theme
+#   (docs/TEXTURE_THEME.md): modern throughout, one old line (OLD) into the caved drift
+#
+# Coordinates: mines1's TRANSIT shifted 5376 west, so lm_in sits at (-3584, 0, 16) here and at
+# (1792, 0, 16) there. Levels: 0 at the transit, -64, -128, -192 at the face and the chamber.
+
+map mines2
+message mines2 -- the working mine
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief Teach mining (primary) and stage the blast and the Heart (secondary), in a mine that reads
+  bigger than its road: five side roads, each ending differently. docs/MINES2.md has the beats.
+entrance From mines1 through its air doors, suited, at lm_in; the transit mirrors mines1's TRANSIT.
+exit The hole the quake opens in the chamber's far wall: the change to the dark map at lm_dark.
+
+gate rockface hard: the face is rock until the crew's blast; story, not a puzzle
+gate collapse hard: taking the Heart refills the breach; the only way on is the hole the quake opens
+
+# ---------------------------------------------------------------------------
+# Level 0: the transit and the first leg of the haulage way
+# ---------------------------------------------------------------------------
+room OUTERDOOR  -3808  -96    0 -3776   96  160
+room TRANSIT    -3776 -128    0 -3392  128  176
+room HAUL_1     -3392 -112    0 -2048  112  176 profile=flat supports=mouths every=48 rough=8 toe=both
+supports HAUL_1 from=704 to=896 fault=1 every=48
+
+# B: the old drift north, caved in: the arch ends in a slope of rubble
+room B_ROAD     -2944  112    0 -2752  896  160 profile=arch skin=24 jitter=8
+ramp -2912 640 0 -2784 896 72 dir=+y tex=-0TNNL_RCK1
+# The old line: a severed stub from B's mouth to the fall, cut where the main line was relaid.
+# No spill in B: the track bed takes the floor (docs/TEXTURE_THEME.md, "Two eras").
+track OLD -2848 112 0 -2848 624 0 era=old
+
+# D: the pump room south over its sump; the drift beyond it under water
+room PUMPWAY    -2432 -320    0 -2240 -112  160 profile=arch skin=24 toe=both
+room PUMP       -2560 -832    0 -2112 -320  224 profile=flat along=y rough=8 toe=both
+room SUMP       -2496 -768 -128 -2304 -512    0
+room FLOODED    -2304 -1600 -192 -2112 -832   64
+
+# ---------------------------------------------------------------------------
+# Level -64: the second leg
+# ---------------------------------------------------------------------------
+room RAMP_1     -2048 -112  -64 -1792  112  176 profile=flat rough=8
+ramp -2048 -112 -64 -1792 112 0 dir=-x
+room LEG_2      -1792 -112  -64  -256  112  112 profile=flat supports=mouths every=48 rough=8 toe=both
+supports LEG_2 from=704 to=960 fault=1 every=48
+
+# Lesson 1: the working face north, a miner at one stable deposit at the drift's end
+room WF_WAY     -1344  112  -64 -1152 1344   88 profile=arch skin=24 toe=both
+
+# C: the ventilation raise south, behind mesh
+room VENTWAY     -792 -320  -64  -616 -112   88 profile=arch skin=24 toe=both
+room VENTRAISE   -896 -640  -64  -512 -320 1024
+
+room BEND_2      -256 -128  -64     0  128  176 profile=vault
+room RAMP_2      -240 -640 -128   -16 -128  112 profile=flat rough=8
+ramp -240 -640 -128 -16 -128 -64 dir=+y
+
+# ---------------------------------------------------------------------------
+# Level -128: the third leg, south
+# ---------------------------------------------------------------------------
+room LEG_3       -240 -2048 -128  -16 -640   48 profile=flat supports=mouths every=48 rough=8 toe=both
+supports LEG_3 from=256 to=448 fault=1 every=48
+
+# Lesson 2 (A): the second working drift west, a dead end at a face with the second deposit
+room A_WAY      -1536 -1536 -128  -240 -1344   24 profile=arch skin=24 toe=both
+
+# E: the new development heading east, ending in raw rock with the jumbo parked
+room E_WAY        -16 -1216 -128  1152  -960   32 profile=arch skin=24 jitter=12 toe=both
+
+room BEND_3      -256 -2304 -128     0 -2048  112 profile=vault
+room RAMP_3         0 -2288 -192   256 -2064   48 profile=flat rough=8
+ramp 0 -2288 -192 256 -2064 -128 dir=-x
+
+# ---------------------------------------------------------------------------
+# Level -192: the last leg, the face, the chamber, the way on
+# ---------------------------------------------------------------------------
+room LEG_4        256 -2288 -192  1792 -2064  -16 profile=flat supports=mouths every=48 rough=8 toe=both
+supports LEG_4 from=640 to=1024 fault=1 every=48
+room FACE        1792 -2368 -192  2048 -1984    0 profile=flat along=x rough=8 toe=both
+room BREACH      2048 -2240 -192  2112 -2112  -64
+room CHAMBER     2112 -2688 -192  3136 -1664  832
+room EXITHOLE    3136 -2240 -192  3200 -2112  -64
+room EXITWAY     3200 -2304 -192  3584 -2048  -32 profile=arch skin=24 jitter=12 toe=both
+
+# ---------------------------------------------------------------------------
+# The track: the haulage way's centre line, transit to the face. No working train in mines2;
+# wagons are props, pasted by hand from prefabs. The path_tracks are laid all the same.
+# ---------------------------------------------------------------------------
+track MAIN -3392 0 0  -2048 0 0  -1792 0 -64  -256 0 -64  -128 -128 -64  -128 -640 -128  -128 -2048 -128  0 -2176 -128  256 -2176 -192  1792 -2176 -192
+
+# ---------------------------------------------------------------------------
+# The ends: mines1 behind, the dark map ahead
+# ---------------------------------------------------------------------------
+brushent func_wall -3808 -96 0 -3776 96 160 tex=-0OUT_RK4
+point info_landmark -3584 0 16 targetname=lm_in
+brushent trigger_changelevel -3776 -128 0 -3712 128 176 tex=AAATRIGGER map=mines1 landmark=lm_in targetname=cl_back
+point info_player_start -3520 0 36 angles="0 0 0"
+point info_landmark 3456 -2176 -176 targetname=lm_dark
+brushent trigger_changelevel 3520 -2272 -192 3584 -2080 -64 tex=AAATRIGGER map=dark1 landmark=lm_dark targetname=cl_dark
+
+# ---------------------------------------------------------------------------
+# The side roads
+# ---------------------------------------------------------------------------
+# D: the pump beside the sump, the water in it, the water filling the drift beyond
+solid -2160 -560 0 -2120 -464 96 tex=METAL_WALL04
+brushent func_water -2496 -768 -128 -2304 -512 -16 tex=!WATER1 skin=-3 WaveHeight=1
+brushent func_water -2304 -1600 -192 -2112 -832 48 tex=!WATER1 skin=-3 WaveHeight=1
+point ambient_generic -2336 -480 80 message=ambience/pumper.wav health=6 spawnflags=4
+
+# C: mesh across the raise's foot, the fan heard from above
+brushent func_wall -792 -324 -64 -616 -320 88 tex={CHAINLINK rendermode=4 renderamt=255
+point ambient_generic -704 -480 900 message=ambience/rotormachine.wav health=5 spawnflags=8
+
+# E: the jumbo parked short of the face
+solid 768 -1152 -128 1024 -1024 -64 tex=METAL_WALL04
+solid 1024 -1104 -96 1136 -1072 -80 tex=METAL_WALL04
+
+# ---------------------------------------------------------------------------
+# The lessons
+# ---------------------------------------------------------------------------
+brushent func_deposit -1280 1280 -64 -1216 1344 0 tex=CRYS_3A
+point monster_miner -1248 1200 -60 angles="0 90 0" targetname=wf_miner
+brushent func_deposit -1536 -1472 -128 -1472 -1408 -64 tex=CRYS_3A
+
+# ---------------------------------------------------------------------------
+# The face: the crew, the blast. The rock face is a func_wall_toggle: the blast turns it off, the
+# quake turns it back on as the rubble -- one brush, so nothing shares its volume.
+# ---------------------------------------------------------------------------
+point monster_miner 1856 -2320 -188 angles="0 0 0" targetname=crew_foreman
+point monster_miner 1984 -2016 -188 angles="0 270 0" targetname=crew_worried
+brushent trigger_once 1760 -2288 -192 1792 -2064 -16 tex=AAATRIGGER target=blast_mm
+point multi_manager 1920 -2176 -48 targetname=blast_mm worried_line=0.5 foreman_line=4 blast_shake=6 blast_boom=6.5 rockface=6.5
+point scripted_sentence 1984 -2016 -100 targetname=worried_line entity=crew_worried sentence=SC_PQUEST duration=3 attenuation=1
+point scripted_sentence 1856 -2320 -100 targetname=foreman_line entity=crew_foreman sentence=BA_OK duration=2 attenuation=1
+point env_shake 1920 -2176 -96 targetname=blast_shake amplitude=16 radius=1500 duration=3 frequency=2.5
+point env_explosion 2080 -2176 -128 targetname=blast_boom iMagnitude=100 spawnflags=1
+brushent func_wall_toggle 2048 -2240 -192 2112 -2112 -64 tex=-0TNNL_RCK1 targetname=rockface
+
+# ---------------------------------------------------------------------------
+# The chamber: crystal pillars at the corners (Andrei's prisms pasted over these), the dais, the
+# ring of deposits (east one unstable; Andrei's eight units replace the four), the Heart. Taking
+# it fires the quake: the shake, the rubble back in the breach, the far wall opens.
+# ---------------------------------------------------------------------------
+solid 2240 -2624 -192 2304 -2560 320 tex=CRYS_3A
+solid 2944 -2624 -192 3008 -2560 320 tex=CRYS_3A
+solid 2240 -1792 -192 2304 -1728 320 tex=CRYS_3A
+solid 2944 -1792 -192 3008 -1728 320 tex=CRYS_3A
+solid 2544 -2256 -192 2704 -2096 -144 tex=-0OUT_RK4
+brushent func_deposit 2544 -2256 -144 2576 -2096 -48 tex=CRYS_3A
+brushent func_deposit 2672 -2256 -144 2704 -2096 -48 tex=CRYS_3A spawnflags=8
+brushent func_deposit 2576 -2256 -144 2672 -2224 -48 tex=CRYS_3A
+brushent func_deposit 2576 -2128 -144 2672 -2096 -48 tex=CRYS_3A
+pickup item_heart 2624 -2176 -140 target=quake_mm
+point multi_manager 2624 -2176 300 targetname=quake_mm quake_shake=0.5 rockface=1.5 holewall=2
+point env_shake 2624 -2176 0 targetname=quake_shake amplitude=24 radius=4096 duration=6 frequency=2
+brushent func_breakable 3136 -2240 -192 3200 -2112 -64 tex=-0TNNL_RCK1 targetname=holewall spawnflags=1 material=8 health=1
+point ambient_generic 2624 -2176 200 message=ambience/alien_hollow.wav health=3 spawnflags=4
+
+# ---------------------------------------------------------------------------
+# Lights: working light, warm, about every 384 down the haulage way, dimmer in the side roads.
+# Placeholders: the light-needs-a-prop rule is still to be grilled.
+# ---------------------------------------------------------------------------
+light -3584 0 120 255 220 170 170
+light -3200 0 120 255 220 170 170
+light -2816 0 120 255 220 170 170
+light -2432 0 120 255 220 170 170
+light -1920 0 90 255 220 170 160
+light -1600 0 56 255 220 170 170
+light -1216 0 56 255 220 170 170
+light -832 0 56 255 220 170 170
+light -448 0 56 255 220 170 170
+light -128 0 100 255 230 200 180
+light -128 -384 30 255 220 170 160
+light -128 -896 -8 255 220 170 170
+light -128 -1280 -8 255 220 170 170
+light -128 -1664 -8 255 220 170 170
+light -128 -2176 40 255 230 200 180
+light 128 -2176 -40 255 220 170 160
+light 448 -2176 -72 255 220 170 170
+light 832 -2176 -72 255 220 170 170
+light 1216 -2176 -72 255 220 170 170
+light 1600 -2176 -72 255 220 170 170
+light 1920 -2176 -80 255 230 200 200
+light -2848 320 90 255 220 170 110
+light -2848 600 80 255 210 150 90
+light -2336 -220 90 255 220 170 110
+light -2336 -576 150 255 220 170 140
+light -1248 400 20 255 220 170 110
+light -1248 800 20 255 220 170 110
+light -1248 1200 20 255 220 170 130
+light -704 -220 20 255 220 170 100
+light -640 -1440 -50 255 220 170 110
+light -1088 -1440 -50 255 220 170 110
+light -1440 -1440 -50 255 220 170 130
+light 320 -1088 -50 255 220 170 110
+light 704 -1088 -50 255 210 150 90
+light 3392 -2176 -100 200 180 160 60

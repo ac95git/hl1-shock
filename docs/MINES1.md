@@ -291,6 +291,12 @@ left off the plans, walls and all.
 One hour each, timed, no cards. Andrei builds in J.A.C.K.; the agent writes the steps and the entities
 asked for, reads the export back and compiles. Mark a session done here when it is.
 
+**Paused 2026-11-21.** Some polish after session 2 went down a rabbit hole and was abandoned. mines1 is
+somewhat playable and is **not regenerated**; it is repurposed instead. First: **the suit room (the dry)
+moves to another map, most probably the one before mines1**, so sessions 3 and 4 go with it. New maps
+go through the reset loop in [MAP_WORKFLOW.md](MAP_WORKFLOW.md#the-loop-for-a-new-map): a grill, then
+plans, then a generated sketch.
+
 | # | Session | Andrei builds | The agent does | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Clear-out — **done 2026-10-02**: kept the bricked mouth as the water station's placeholder; `lift2_call_hi` left by choice (Andrei may keep a lift by the stairs); the duct's hole in the hall ceiling waits for session 5. Also started 2 (south-wall rooms), 3 (dry entities moved) and 8 (old way and magazine widened) | Delete what was cut or moves out: workshop, toilet, cabin, the two north tier-2 rooms, bricked mouth and lamp, ladder and gate, lift 2, meal corner, duct, the hall's car, track and benches | Lists every brush and entity to delete; checks nothing else went | Only staying rooms in the export; compiles without a leak |

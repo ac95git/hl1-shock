@@ -1,0 +1,35 @@
+# Test strip 3, 2026-11-22: the two support families.
+# The haulage way: profile=flat (rounded shoulders, straight back), 224 x 176. Second round: steel only
+# where the rock needs it -- two rounds at each mouth, and a fault across haulage B (darker broken
+# rock, the roof down, a drip), sets every 48 with lagging on the back (picture 2). The side roads: profile=arch, 128 and 160 wide,
+# yielding arch sets with clamps at the mouths, and a fault zone in the second (picture 1).
+# Placeholder steel: steelset / steelclamp in topmod.wad, derived from valve's STEEL.
+map striptest3
+message striptest3 -- support families test
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad
+wall -0TNNL_RCK1
+floor -0OUT_GRVL1
+ceil -0OUT_RK3
+
+room HAUL_A      0 -112    0 1536  112  176 profile=flat supports=mouths every=48 rough=8
+room SIDE_N    640  112    0  768  880  128 profile=arch supports=mouths
+room JUNCTION 1536 -128    0 1792  128  240 profile=vault
+room HAUL_B   1792 -112    0 2816  112  176 profile=flat supports=mouths every=48 rough=8
+room SIDE_S   2176 -880    0 2336 -112  144 profile=arch supports=mouths
+supports SIDE_S from=384 to=640 fault=1
+supports HAUL_B from=640 to=1024 fault=1 every=48
+
+point info_player_start 64 0 36 angles="0 0 0"
+light 192 0 120 255 220 170 170
+light 576 0 120 255 220 170 170
+light 960 0 120 255 220 170 170
+light 1344 0 120 255 220 170 170
+light 1664 0 160 255 230 200 190
+light 2048 0 120 255 220 170 170
+light 2432 0 120 255 220 170 170
+light 2752 0 120 255 220 170 170
+light 704 400 80 255 220 170 120
+light 704 800 80 255 220 170 100
+light 2256 -300 90 255 220 170 120
+light 2256 -560 90 255 210 150 100
+light 2256 -820 90 255 220 170 100

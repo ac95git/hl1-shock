@@ -1,0 +1,37 @@
+# Test strip 5, 2026-11-23: the floor. Strip 4 plus a straight track down the haulage way (mines1's
+# gauge, 96 between rail centres, so its wagons fit: ballast, sleepers every 32, rails 11 high, a
+# path_track at each end), a drainage ditch along its south wall (24 wide, 12 deep, water 8, mud either
+# side), and spill along the wall feet (toe=): the haulage's north wall, both walls of the side roads.
+map striptest5
+message striptest5 -- rails, ditch and floor test
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0OUT_GRVL1
+ceil -0OUT_RK3
+
+room HAUL_A      0 -112    0 1536  112  176 profile=flat supports=mouths every=48 rough=8 toe=hi
+room SIDE_N    640  112    0  816  880  152 profile=arch skin=24 toe=both
+room JUNCTION 1536 -128    0 1792  128  240 profile=vault
+room HAUL_B   1792 -112    0 2816  112  176 profile=flat supports=mouths every=48 rough=8 toe=hi
+room SIDE_S   2176 -880    0 2384 -112  168 profile=arch skin=24 jitter=8 toe=both
+supports HAUL_B from=640 to=1024 fault=1 every=48
+supports SIDE_S from=320 to=576 fault=1
+
+ditch 16 -80 1520 -56
+ditch 1808 -80 2800 -56
+track MAIN 0 12 2816 12
+
+point info_player_start 64 0 36 angles="0 0 0"
+light 192 0 120 255 220 170 170
+light 576 0 120 255 220 170 170
+light 960 0 120 255 220 170 170
+light 1344 0 120 255 220 170 170
+light 1664 0 160 255 230 200 190
+light 2048 0 120 255 220 170 170
+light 2432 0 120 255 220 170 170
+light 2752 0 120 255 220 170 170
+light 736 400 96 255 220 170 120
+light 736 800 96 255 220 170 100
+light 2272 -300 96 255 220 170 120
+light 2272 -560 96 255 210 150 100
+light 2272 -820 96 255 220 170 100
