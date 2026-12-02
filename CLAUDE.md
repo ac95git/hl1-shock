@@ -33,6 +33,11 @@ Settled 2026-09-18, in a grill on the art workflow. **What Andrei makes by hand 
 
 Each workflow doc below has the rules for its tier.
 
+**The agent's own models** (since 2026-12-02, [ADR-0017](docs/adr/0017-the-agent-has-a-modelling-lane-of-its-own.md)):
+a headless `bpy` script in `hl-tools/model/agent/<name>.py` is the source, its output is the generated
+tier `E:\Projects\hl-materials\models\agent\<name>\`, and only what Andrei asks for gets made. His tier
+is untouched. See [docs/MODEL_WORKFLOW.md](docs/MODEL_WORKFLOW.md#the-agents-lane-modelsagentname).
+
 ## Tools and materials: two repos beside this one
 
 Split out on 2026-12-02, in a grill (both local git, never pushed):

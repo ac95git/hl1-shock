@@ -684,6 +684,16 @@ engine fall back to valve's textures and the suit comes out orange again.
 Three suits nobody mistakes for Half-Life's, tellable apart across a room, and the same suit on the floor,
 on the charger and on the player.
 
+### In progress (2026-12-02)
+The agent's lane ([ADR-0017](adr/0017-the-agent-has-a-modelling-lane-of-its-own.md)) is building the
+mod's own suit as `w_suit`: the **mining suit (Strength)**, standing on a stand, closed helmet with a
+visor, its mechanics in view (actuators, pistons, cables) with `_glow` parts in the variant's colour,
+under ~1500 triangles, one or two 256 textures, ~72 units tall. Static, one bone. Script
+`hl-tools/model/agent/suit_strength.py`, output `hl-materials\models\agent\suit_strength\`. It ships
+first with **three colour-only skins** so placed Agility and Intelligence suits keep working; this
+entry stays open until the military and research kits differ in shape. Its textures are embedded, so
+`w_suitT.mdl` leaves the repo when it ships.
+
 ## The Pulse — readout icon
 
 ### Scope

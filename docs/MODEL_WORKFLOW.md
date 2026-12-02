@@ -17,6 +17,7 @@ the script and a re-run, not a hand edit of an exported file.
 | Working directory (sources, not in this repo) | `E:\Projects\hl-materials` |
 | Crowbar-decompiled stock and imported models | `E:\Projects\hl-materials\models\decompiled\<name>\` |
 | Hand-made models: Andrei's `.blend`, his exports, his textures, the brief | `E:\Projects\hl-materials\models\blender\<name>\` — agents and scripts only read it (the brief excepted), see below |
+| Models the agent makes: generated `.blend`, SMD, QC, BMPs, renders | `E:\Projects\hl-materials\models\agent\<name>\` — written only by its script in `hl-tools/model/agent/`, see below |
 | Sources we compile from (QC, SMDs, BMPs) | `E:\Projects\hl-materials\models\smd\<name>\` |
 | Blender scripts | `hl-tools/model/blender/` |
 | Renders | `E:\Projects\hl-materials\renders\<name>\` |
@@ -102,6 +103,43 @@ The engine's rules under *Facts that bind the work* still hold; this is how they
   What he paints is the weapon.
 - **A variant of his own** — a hot blade, a second finish — is a second PNG under the same base name
   with a state suffix, and the QC lays the families out as `qc_skins.py --state` does for the katana.
+
+## The agent's lane: `models/agent/<name>/`
+
+Settled 2026-12-02 ([ADR-0017](adr/0017-the-agent-has-a-modelling-lane-of-its-own.md)). Beside his
+tier, the agent makes models itself, only the ones Andrei asks for in his words.
+
+- **The source is a script**, `hl-tools/model/agent/<name>.py`, run headless by Blender 5.2. It builds
+  the scene from nothing with `bpy` and Blender's modifiers, on the shared `hl-tools/model/agent/kit.py`
+  (scene reset, materials, bevelled plates, cables on curves, triangulate-and-export, the concept sheet
+  renders). A change to the model is a change to the script and a re-run.
+- **Everything it writes goes to `E:\Projects\hl-materials\models\agent\<name>\`**, a generated tier:
+  the `.blend` (to open and look at, never to edit), SMD, QC, BMPs, renders. Nothing there is edited by
+  hand; the next run replaces it. It never touches `blender\`.
+- **Stages, each judged by Andrei on one thing:** (1) silhouette — three grey concepts on one sheet,
+  front, side, back, 3/4 and a far view, beside a 72-unit figure; he picks or mixes; (2) mechanics and
+  detail on the chosen one, triangle count printed, judged on the sheet and in HLMV; (3) texture and
+  `_glow`, compiled, judged in game. Between stages the agent reads its own renders and fixes what it
+  can see first.
+- **A clothed person is clothes over a stock body** (`resident.py`, 2026-12-03, the first model of this
+  lane to ship: `models/resident.mdl`). The body is a decompiled NPC with the faces the clothes replace
+  deleted; each garment is a closed loft whose **vertices go to bones ring by ring**, so the faces
+  between two rings stretch over the joint as Valve's own do — a coat's hem rides the thighs, a sleeve
+  bends at the elbow. The QC is the stock NPC's sequences, without `$sequencegroupsize` (it splits the
+  model into `<name>01.mdl`…). **A garment that is rigid on one bone must not lie over a joint that
+  moves under it**: the shoulder cape clipped the sleeves until it became a V cowl clear of them, and
+  that was simpler than any fix to the cape. The script renders the stock animations on the mesh
+  (walk, run, sit, fear, crouch, wave) before anyone opens HLMV.
+- **A viewmodel is judged from the eye** (`v_pickaxe.py`, 2026-12-03: the miner's pick, built and
+  compiled to `models\agent\v_pickaxe\build\v_pickaxe.mdl`, kept there and **not installed** — the
+  hand-made third cut still ships). The stand-in's rig, gloves, QC and chrome maps are reused from
+  `models\smd\v_pickaxe\`; only the shaft and head are made, all on `Bip01 R Hand`. Its sheet poses the
+  mesh with the stock sequences and renders through the game's camera, beside bench views. Measured
+  there: the tool frame is hand-bone-local with the shaft's axis at x 2.74, y 0.74, and **at rest local
+  X is the game's forward**, so the back of a head and its +Y cheek are what the player sees — mass and
+  detail go there.
+- **The Blender MCP is for looking.** The generated `.blend` can be opened in the live Blender to orbit
+  it; nothing exported from a live session ships.
 
 ## Facts that bind the work
 

@@ -408,6 +408,12 @@ the Suit Variant they wear, below.
 are there so the names survive the day it is not, and what happens to a suit being *taken off* is
 deliberately unanswered until then. Vocabulary in [CONTEXT.md](../CONTEXT.md#the-suit).
 
+In the fiction (settled 2026-12-02): the company sells the suit as a programmable platform — one chassis,
+a role kit on top — for three markets, and the Variants are those markets: **Strength is the mine**,
+**Agility the military**, **Intelligence research**. The player starts in a miner's suit, so Strength.
+The kits are meant to differ in shape; the first model of the mod's own suit is the mining one
+([ADR-0017](adr/0017-the-agent-has-a-modelling-lane-of-its-own.md), ART_DEBT's suit entry).
+
 - **The choice is a world pickup. Switching is use-only; the first suit is walk-over.** `item_suit`
   gains a `variant` keyvalue (0/1/2, with FGD choices); a vanilla `item_suit` with no keyvalue is
   Agility, so stock maps are unchanged and there is no second classname. A suitless player walks into

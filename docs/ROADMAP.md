@@ -3938,7 +3938,8 @@ project — five pillars Playable and no level anyone has played. The cold open 
 level in this document, needs none of the open questions answered, is linear, and uses only what is
 built. The decisions, in the order they were made:
 
-1. **Miners wear suits.** The player's own is **Agility**, with the pickaxe. The player lands in overalls
+1. **Miners wear suits.** The player's own is **Strength**, the mining suit (changed from Agility
+   2026-12-02, when the Variants became the suit's three markets — see PILLARS), with the pickaxe. The player lands in overalls
    and takes both from their own open locker in the dry, on the station's mezzanine, thirty seconds from
    the cage; the HUD wakes there (the third cut, on Andrei's ask for a locker room; the first two cuts
    gave both at the spawn). The same locker is where the kit is handed in at the end (decision 12). No
