@@ -33,7 +33,7 @@ Walls and roofs both take it (since strip 6: `-0OUT_RK3` on the roofs was too fa
 - **Every new entry is weighed first**: base or exception, and why, written in the table below before
   the texture is made.
 
-`utils/maptool/themetex.py` derives the placeholders and checks the rule: it prints each texture's
+`hl-tools/map/themetex.py` derives the placeholders and checks the rule: it prints each texture's
 brightness and mean colour and flags any outside its slot's range.
 
 Brightness is the mean of 0.3 R + 0.59 G + 0.11 B over the full-size mip.

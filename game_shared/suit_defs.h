@@ -17,7 +17,7 @@
 //
 // Ids are FROZEN.  They are the player's saved pev->skin, and they are
 // the skin family index of the $texturegroup every viewmodel carries
-// (E:\CustomAssets\scripts\hev_gloves.py writes cyan first, so 0 is
+// (hl-tools/model/blender/hev_gloves.py writes cyan first, so 0 is
 // what a model shows with no code at all).  Adding is free; reordering
 // recolours every save and every compiled model at once.
 //

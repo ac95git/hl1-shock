@@ -427,7 +427,7 @@ LINK_ENTITY_TO_CLASS(item_security, CItemSecurity);
 // Infusion it starts; as a pickup it is an ordinary CItem.
 //
 // w_syringe.mdl is the mod's own: a one-bone model made by
-// E:\CustomAssets\scripts\syringe_world.py (docs/MODEL_WORKFLOW.md),
+// hl-tools/model/blender/syringe_world.py (docs/MODEL_WORKFLOW.md),
 // lying on the floor with the needle along the entity's forward axis.
 //=========================================================
 class CItemSyringe : public CItem
@@ -562,7 +562,7 @@ LINK_ENTITY_TO_CLASS(item_heart, CItemHeart);
 // Reset Token from the Upgrades tab, and a Row Grant spends itself.
 //
 // The three models are the mod's own, one-bone props authored by
-// E:\CustomAssets\scripts\progression_world.py (docs/MODEL_WORKFLOW.md).
+// hl-tools/model/blender/progression_world.py (docs/MODEL_WORKFLOW.md).
 // The pickup sound is still borrowed -- see docs/ART_DEBT.md.
 //=========================================================
 

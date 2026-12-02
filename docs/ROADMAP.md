@@ -575,7 +575,7 @@ only recorded here, and what is still open.
   drawn a second time in the cold skin, blended in as the heat falls, so only the blade changes
   (`StudioRenderKatanaCooling`). The hot blade is a second state in the skin families — six now, glove
   colour × cold/hot, glove-major — with the blade metal split onto a material of its own so only it
-  swaps, and the hot texture flagged **additive** by `utils/mdltool/mdlflags.py` after the compile. It
+  swaps, and the hot texture flagged **additive** by `hl-tools/model/mdlflags.py` after the compile. It
   is drawn as light over what is behind it and is a little transparent; it does **not** shine in the dark
   by itself (learned on the progression pickups, 2026-09-14 — additive is still multiplied by the room's
   light), which is why the hand light matters: the light is what lights the blade. Two
@@ -615,7 +615,7 @@ only recorded here, and what is still open.
 - **Viewmodel and world model are the mod's own.** The Dystopia blade on Half-Life's crowbar hands
   and the crowbar's eleven animations in their original order, so the crowbar's `CROWBAR_*` sequence
   indices drive it unchanged, and the Dystopia prop lying flat for the floor. Sources in
-  `E:\CustomAssets\models\src\{v,w}_katana`, made by the loop in [MODEL_WORKFLOW.md](MODEL_WORKFLOW.md).
+  `E:\Projects\hl-materials\models\smd\{v,w}_katana`, made by the loop in [MODEL_WORKFLOW.md](MODEL_WORKFLOW.md).
   The `p_` model, the sounds and the HUD icon are the crowbar's; [ART_DEBT.md](ART_DEBT.md) has them.
 
 **The two clicks — settled 2026-09-13 while shaping the [Energy Route](#energy), built 2026-09-14 with
@@ -648,7 +648,7 @@ the longsword moveset below takes over, is the identity question v1 in game rais
 Still a candidate for [Evolutions](#weapon-evolutions).
 
 **The longsword moveset — probe built 2026-09-16, not yet judged.** Age of Chivalry's `v_longsword`
-viewmodel (decompiled by Andrei to `E:\CustomAssets\models\decompiled\aoc\v_longsword`) carries a
+viewmodel (decompiled by Andrei to `E:\Projects\hl-materials\models\decompiled\aoc\v_longsword`) carries a
 two-handed moveset that may suit the katana better than the crowbar's one-armed swings: idle, draw,
 holster, two swings, a stab, a block and a deflect, on a 44-bone ValveBiped rig with both arms and
 fingers. Shaped in a grilling session the same day:
@@ -656,12 +656,12 @@ fingers. Shaped in a grilling session the same day:
 - **The animations come to us; the katana is not re-skinned onto another rig for its own sake.** The
   literal request — Half-Life's hands and the katana weighted onto the longsword's bones — was the least
   accessible reading and was set aside.
-- **First, a probe, judged in HLMV only.** `E:\CustomAssets\scripts\katana_aoc.py` compiles the
+- **First, a probe, judged in HLMV only.** `hl-tools/model/blender/katana_aoc.py` compiles the
   longsword's rig and all eight animations *as decompiled*, nothing retargeted, with AoC's footman hands
   (the only AoC hand mesh under GoldSrc's 2048-vertex submodel limit; the knight's is 4,200) in flat
   stand-in colours and a `blade` bodygroup holding the decompiled longsword and the katana blade, so the
   same swing is seen with the sword it was made for and with ours. Output
-  `E:\CustomAssets\models\src\v_katana_aoc\v_katana_aoc.mdl`; ships nowhere. **Seen in HLMV the same
+  `E:\Projects\hl-materials\models\smd\v_katana_aoc\v_katana_aoc.mdl`; ships nowhere. **Seen in HLMV the same
   day — "has potential" — and rebuilt as a game drop-in** (`--install` copies it over the install's
   `v_katana.mdl`; the repo's `models/v_katana.mdl` restores it): the katana first in its bodygroup so
   body 0 shows it, the trail's three attachments bone-local on the sword bone, the blade's cold and hot
@@ -812,7 +812,7 @@ they build on each other:
 
 1. **Three glove colour variants: cyan, red, purple. Built.** Grey plates with light channels in the
    seams and a readout on the back of the hand, in the variant's colour, from
-   `E:\CustomAssets\scripts\hev_gloves.py`, generated per model from that model's own stock textures.
+   `hl-tools/model/blender/hev_gloves.py`, generated per model from that model's own stock textures.
 2. **Every vanilla viewmodel gets the new glove textures. Built, as skins.** Fourteen stock viewmodels
    (every one that has a glove: the hivehand has none, the chumtoad is unused) plus the katana compile
    with all three sets as skin families, cyan as skin 0. Compiled files live in the repo's `models/`
@@ -823,7 +823,7 @@ they build on each other:
 4. **A custom HEV suit 3D model, in the same three variants.** The suit the player sees — on a pickup, a
    charger, a mirror, the player model — matching the gloves. **The one goal here still unbuilt, and it
    is design work before it is model work: it is not designed yet.** Until it is, the pickup is the stock
-   `w_suit` recompiled with three colour-washed skins (`E:\CustomAssets\scripts\suit_world.py`), which is
+   `w_suit` recompiled with three colour-washed skins (`hl-tools/model/blender/suit_world.py`), which is
    in [ART_DEBT.md](ART_DEBT.md) and which also gives the real suit three references to be designed
    against. Note what the stand-in does *not* cover: the wall chargers, and the player model, which still
    shows the stock orange suit in a mirror or in third person.
@@ -833,7 +833,7 @@ they build on each other:
    transparency — but **additive does not shine in the dark** (progression pickups, 2026-09-14: the
    renderer still multiplies it by the room's light). So the seams can *look* lit by day and will go dark
    with the room, and making them genuinely glow means a dynamic light at the hands, which is a light
-   the player carries everywhere and a real stealth cost. `utils/mdltool/mdlflags.py` patches either
+   the player carries everywhere and a real stealth cost. `hl-tools/model/mdlflags.py` patches either
    flag into a compiled `.mdl`. For the gloves' look: split the light channels onto a texture of their
    own in the generator, give those faces their own material in the reference SMD (a mesh edit, since
    the seams are painted on the sleeve's faces today), compile, patch additive. The transparency is the
@@ -1091,7 +1091,7 @@ so the mod's AI was written new. The strings showed what theirs did, and they se
 | `sk_panthereye_dmg_leap` 20 / 25 / 35 / 35 | A leap attack, harder than the claw |
 | FGD: `size(-32 -32 0, 32 32 64)`, `SquadLeader` flag, `body` Diablo / Nightkin | A large hull, squads, two looks |
 
-**What the model gives the AI to work with** — read with `utils/mdltool/mdlinfo.py` plus a sequence dump:
+**What the model gives the AI to work with** — read with `hl-tools/model/mdlinfo.py` plus a sequence dump:
 
 | Sequences | Tagged as | Notes |
 | --- | --- | --- |
@@ -2001,7 +2001,7 @@ who spent years around crystal, heard the voice, and did something with it.
   works"), given Ivan's body on 2026-09-20.** Recorded in [PILLARS pillar 2](PILLARS.md#2-enhanced-combat)
   and in depth in [MADDENED.md](MADDENED.md), which ends with the list for the grill that follows. What
   was built: `monster_maddened` (`dlls/maddened.cpp`), `models/maddened.mdl` from
-  `E:\CustomAssets\scripts\maddened_build.py`, `CLASS_MADDENED` as row and column 15 of a relationship
+  `hl-tools/model/blender/maddened_build.py`, `CLASS_MADDENED` as row and column 15 of a relationship
   table grown to 16 (14 is the vehicle class, which Valve defined and never gave a row),
   `sk_maddened_health` 50/60/70 and `sk_maddened_dmg_swing` 10/15/20, the FGD entry, and shaft1's vein
   holds him instead of the zombie. His stand-ins are in
@@ -2145,7 +2145,7 @@ Half-Life's cut monsters. On this machine, in `valve/models/`: `friendly.mdl` (M
 Archer, Bigrat, Floater, Gasbag, Kingpin, Mr. Friendly, Snapbug, Stukabat, the chumtoad, and the
 Panthereye as `Diablo` — with QCs, so a change is a recompile, not a decompile ([HL_SDK.md](HL_SDK.md)).
 **All are models without AI**, so each is the
-[Panthereye's](#panthereye) cost again: read the sequences with `utils/mdltool/mdlinfo.py`, then write the
+[Panthereye's](#panthereye) cost again: read the sequences with `hl-tools/model/mdlinfo.py`, then write the
 monster. **Kingpin is its boss** and guards a piece. Stukabats and any other flyer matter beyond Xen hell:
 see [aerial melee](#settled-2026-09-17--the-fuel-the-processors-the-air-dash-gate) and
 [the alien flyer](#the-alien-flyer).
@@ -2159,7 +2159,7 @@ below the model facts is decided.
 
 **The asset already exists, compiled.** `flyer.mdl` and `flyer_gibs.mdl` in Half-Life: Decay's folder on
 this machine, `D:\GameLibrary\steam\steamapps\common\Half-Life\decay\models\` ([HL_SDK.md](HL_SDK.md#half-life-decay)).
-Read with `utils/mdltool/mdlinfo.py` and a one-off header reader, 2026-09-20:
+Read with `hl-tools/model/mdlinfo.py` and a one-off header reader, 2026-09-20:
 
 - **Seven bones, three chains off one root.** Bones 3–4 and 5–6 are mirror images of each other in their
   hitboxes — two two-segment wings. Bones 1–2 are the third chain, a head or a tail. 73 vertices, two
@@ -4250,7 +4250,7 @@ Ranked by how much else is waiting on the answer.
 3. **Where are the Dash and the double jump found?** Proposed: the assassin boss, and the vortigaunt's
    first hand-over after the teleport.
 4. **The names**: the player, the facility, the company, the Heart, and whether *miner* is the final word.
-5. **The decompiled stock maps** (2026-09-19, `E:\CustomAssets\maps\decompiled\`, the tram ride and
+5. **The decompiled stock maps** (2026-09-19, `E:\Projects\hl-materials\maps\decompiled\`, the tram ride and
    Anomalous Materials): a reference for proportions and construction to learn from, or brushwork to
    lift, which is a licensing question first. See [MAP_WORKFLOW.md](MAP_WORKFLOW.md#decompiled-half-life-maps).
    Not used until grilled.

@@ -14,19 +14,19 @@ the script and a re-run, not a hand edit of an exported file.
 
 | | Path |
 | --- | --- |
-| Working directory (sources, not in this repo) | `E:\CustomAssets` |
-| Crowbar-decompiled stock and imported models | `E:\CustomAssets\models\decompiled\<name>\` |
-| Hand-made models: Andrei's `.blend`, his exports, his textures, the brief | `E:\CustomAssets\models\blender\<name>\` — agents and scripts only read it (the brief excepted), see below |
-| Sources we compile from (QC, SMDs, BMPs) | `E:\CustomAssets\models\src\<name>\` |
-| Blender scripts | `E:\CustomAssets\scripts\` |
-| Renders | `E:\CustomAssets\render\<name>\` |
-| Repo tools | `utils/mdltool/` |
+| Working directory (sources, not in this repo) | `E:\Projects\hl-materials` |
+| Crowbar-decompiled stock and imported models | `E:\Projects\hl-materials\models\decompiled\<name>\` |
+| Hand-made models: Andrei's `.blend`, his exports, his textures, the brief | `E:\Projects\hl-materials\models\blender\<name>\` — agents and scripts only read it (the brief excepted), see below |
+| Sources we compile from (QC, SMDs, BMPs) | `E:\Projects\hl-materials\models\smd\<name>\` |
+| Blender scripts | `hl-tools/model/blender/` |
+| Renders | `E:\Projects\hl-materials\renders\<name>\` |
+| Repo tools | `hl-tools/model/` |
 | Blender (use **5.2**, with Blender Source Tools) | `D:\CreativeTools\Visual\Blender\blender.exe` |
 | studiomdl (the SDK's; Crowbar uses the same one) | `D:\GameLibrary\steam\steamapps\common\Half-Life SDK\Model Tools\studiomdl.exe` |
 | Crowbar, HLMV | `D:\CreativeTools\GameAssets\` |
 
 Compiled `.mdl` files that ship go in the repo under `models/` and are copied to `topmod/models/` by
-hand, the same arrangement as `sprites/`. Sources stay in `E:\CustomAssets`; they run to megabytes.
+hand, the same arrangement as `sprites/`. Sources stay in `E:\Projects\hl-materials`; they run to megabytes.
 
 ## The one rule
 
@@ -38,7 +38,7 @@ leaves out and `mdlinfo.py --extract-bmp` can supply.
 
 **Check the SDK before asking.** Valve's own sources for the cut monsters, the grunts, the player model,
 every stock viewmodel and every `w_` pickup are in the Half-Life SDK folder, listed in
-[HL_SDK.md](HL_SDK.md). Where a model is there, copy its folder into `E:\CustomAssets\models\src\<name>\`
+[HL_SDK.md](HL_SDK.md). Where a model is there, copy its folder into `E:\Projects\hl-materials\models\smd\<name>\`
 and work from it; no decompile is needed. Its QC may not be the exact file that built the shipped model,
 so compare it with `mdlinfo.py` on the `.mdl` first.
 
@@ -48,7 +48,7 @@ Settled 2026-09-18, in the grill on the art workflow ([CLAUDE.md](../CLAUDE.md#h
 has the rule for every kind of art). Some models are made by Andrei, by hand, in Blender; this is where
 they live and how they reach the game.
 
-- **`E:\CustomAssets\models\blender\<name>\` is his.** It holds the `.blend`, his own Source Tools
+- **`E:\Projects\hl-materials\models\blender\<name>\` is his.** It holds the `.blend`, his own Source Tools
   exports — `<name>_reference.smd`, and `anims/*.smd` for any animation of his — and `textures/*.png`
   as he paints them. **No agent and no script ever writes into it**, with one exception: the project's
   `BRIEF.md`, which the CLI agent writes and everyone appends the outcome to. Scripts read it and write into
@@ -219,7 +219,7 @@ The engine's rules under *Facts that bind the work* still hold; this is how they
 
 ## Tools
 
-Repo, under `utils/mdltool/` (Python 3 with Pillow):
+Repo, under `hl-tools/model/` (Python 3 with Pillow):
 
 | Tool | Does |
 | --- | --- |
@@ -229,7 +229,7 @@ Repo, under `utils/mdltool/` (Python 3 with Pillow):
 | `smd_retarget.py SRC_ANIM.smd TARGET_REF.smd OUT.smd [--map "Src=Dst" ...] [--rest SRC_IDLE.smd]` | Moves an animation onto a skeleton that carries the same bones under other names: matched by index (or `--map` by name), unmatched source bones dropped, unmatched target bones held at rest. Checks first that the two rests agree for every matched bone and refuses if they do not, since the numbers are copied, not solved. Written for HL Extended's crowbar animations, whose 45-bone rig has Valve's 11 bones first, with `Clavicle`/`UpperArm`/`Forearm` for `R Arm`/`R Arm1`/`R Arm2` and identical rest values. |
 | `smd_pose.py REF.smd ANIM.smd FRAME OUT.smd` | Applies one animation frame to a reference SMD, bone for bone as the engine does, and writes a static SMD. The way to preview a model in a pose without trusting an addon's animation import. |
 
-Working directory, `E:\CustomAssets\scripts\`:
+Working directory, `hl-tools/model/blender/`:
 
 | Script | Does |
 | --- | --- |
@@ -283,7 +283,7 @@ assignment, trying a transform before writing it down. Andrei and the agent can 
 
 What it is not: a second way for an *agent* to make a model. **The one rule and the script rule still
 hold for the agent** — whatever a session in the live Blender decides about the pipeline (a transform, a
-correction number, an export setting) goes into a script under `E:\CustomAssets\scripts\` and is re-run
+correction number, an export setting) goes into a script under `hl-tools/model/blender/` and is re-run
 headless; a transform an agent tries in the open scene does not ship by being exported from there. What
 *Andrei* makes in the live Blender is different, since 2026-09-18: a `.blend` saved in the
 [`blender/<name>/` tier](#hand-made-models-the-blendername-tier) is a source, and his own export from it
@@ -311,7 +311,7 @@ animations:
 5. `smd_pose.py` with `idle1` frame 0 and `attack1` frame 5, rendered by `render_smd.py`, next to the
    vanilla crowbar through the same two steps as the calibration.
 
-Result: `E:\CustomAssets\models\src\v_katana\v_katana.mdl`, 11 bones, 689 triangles (577 before the
+Result: `E:\Projects\hl-materials\models\smd\v_katana\v_katana.mdl`, 11 bones, 689 triangles (577 before the
 sori's slicing), 5 textures before the glove skins, the crowbar's 11 sequences in order.
 
 ## Review

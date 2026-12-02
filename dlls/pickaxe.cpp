@@ -12,7 +12,7 @@
 // override and no bit out of the damage word.
 //
 // The viewmodel and world model are the crowbar's in black metal
-// (E:\CustomAssets\scripts\pickaxe_black.py), a stand-in agreed in the grill
+// (hl-tools/model/blender/pickaxe_black.py), a stand-in agreed in the grill
 // of 2026-09-18; v_pickaxe.mdl keeps the mod's crowbar's sequences and glove
 // families.  Still borrowed, and recorded in ART_DEBT.md: the player model,
 // the sounds, the HUD sprite.  Like crowbar.cpp this file compiles into both

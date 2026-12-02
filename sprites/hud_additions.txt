@@ -1,6 +1,6 @@
 // HUD sprite entries the mod adds on top of Half-Life's hud.txt.
 // Every name needs all four resolution lines.  Regenerate sprites/hud.txt with:
-//   python utils/sprtool/make_hud_txt.py <valve>/sprites/hud.txt sprites/hud_additions.txt sprites/hud.txt
+//   python ../hl-tools/sprite/make_hud_txt.py <valve>/sprites/hud.txt sprites/hud_additions.txt sprites/hud.txt
 //
 // name           res   file                x  y  w    h
 item_syringe      320   top/syringe_320     0  0  20   20

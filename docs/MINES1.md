@@ -282,7 +282,7 @@ Andrei's list, in his order; lower priority marked. Each item closes when he say
 Then every room still unshaped, tier by tier, is taken to its final version. **Done the same day**:
 the decisions are in the Fix column of the rooms table below, and drawn over the export of
 2026-10-02 01:03 in `maps/mines1.plan_rooms_floor.png`, `_tier1` and `_tier2` (by
-`utils/maptool/mines1_room_plans.py`, run from the repo root; the rooms' rectangles are in the script).
+`hl-tools/archive/mines1_room_plans.py`, run from the repo root; the rooms' rectangles are in the script).
 The tier-2 south-wall rooms are drawn where they would go, into the rock behind the wall. Cut rooms are
 left off the plans, walls and all.
 

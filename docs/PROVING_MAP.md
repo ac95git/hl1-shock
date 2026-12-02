@@ -12,7 +12,7 @@ the Skill Point economy is not an open question ([PILLARS pillar 4](PILLARS.md#t
 below is kept as a record of the rooms and the mapping numbers, not as a plan. Files: `maps/proving.map`
 in the repo, compiled to `topmod/maps/proving.bsp`.
 
-**The greybox came from a script, once.** `utils/maptool/greybox_proving.py` wrote `maps/proving.map`
+**The greybox came from a script, once.** `hl-tools/archive/greybox_proving.py` wrote `maps/proving.map`
 on 2026-09-13 from the room list below, as axis-aligned boxes: every interior volume gets six wall slabs,
 every interior volume is subtracted from every slab, so volumes that touch are open to each other and
 nothing else seals the map. It covers build-order steps 1, 2, 3, the geometry of 5, and the lights of 6 —

@@ -295,7 +295,7 @@ bool CSummon::FindGhostSpot(Vector& vecSpot)
 // item_core -- the world pickup: a green battery.
 //
 // The HEV battery reskinned to the vortigaunt beam's green (Andrei,
-// 2026-09-18; E:\CustomAssets\scripts\core_world.py), and it gives off light in
+// 2026-09-18; hl-tools/model/blender/core_world.py), and it gives off light in
 // that green on the client (cl_dll/entity.cpp, ProgressionLight), as the
 // battery does in its own teal.
 //

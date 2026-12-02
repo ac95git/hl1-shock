@@ -9,7 +9,7 @@ D:\GameLibrary\steam\steamapps\common\Half-Life SDK
 It is the mod's **reference library for tools and cut content**: Valve's own model sources (the QC files, the
 SMDs as exported from 3ds Max, and the textures) for monsters that were cut from Half-Life and for some that
 shipped, plus the compilers, Hammer, and the design docs. It is read-only. Nothing in it is changed; what the
-mod takes from it is copied to `E:\CustomAssets` or into the repo first. Recorded 2026-09-18.
+mod takes from it is copied to `E:\Projects\hl-materials` or into the repo first. Recorded 2026-09-18.
 
 **Look here before asking for a decompile.** If a model's source is in this folder, it is Valve's original
 source, with the original sequence names, events and controllers. A Crowbar decompile only reconstructs those
@@ -37,7 +37,7 @@ in the doc for its area, with a pointer back here.
 | `Weapon Models/` | Viewmodel sources for every stock weapon; `world_models/` has sources for every `w_` pickup, `w_battery` included | The glove textures and the katana already work on viewmodels; the [green Core](ART_DEBT.md#the-alien-module--stand-in-models-and-the-summon-weapons-borrowed-everything) starts from `wrld_battery` |
 | `Prop Models/` | 262 compiled prop `.mdl` files | Candidates for [interactable props](ROADMAP.md#interactable-props) |
 | `Model Tools/` | `studiomdl.exe`, the 3ds Max and Maya exporters | `studiomdl.exe` is the compiler in [MODEL_WORKFLOW.md](MODEL_WORKFLOW.md) |
-| `Sprite Tools/` | `sprgen.exe`, the sprite tutorial | [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) uses the repo's own `utils/sprtool/` instead |
+| `Sprite Tools/` | `sprgen.exe`, the sprite tutorial | [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) uses the repo's own `hl-tools/sprite/` instead |
 | `Texture Wad Files/`, `Texture Wad Tools/` | `halflife.wad`, `xeno.wad`, `decals.wad`, `liquids.wad`; `qlumpy`, `makels`, `makefont` | |
 | `Map Tools/`, `Hammer Editor/` | The original `qcsg`/`qbsp2`/`vis`/`qrad` and Hammer 3.x with its FGDs | Superseded. Maps are built with VHLT in J.A.C.K. ([MAP_WORKFLOW.md](MAP_WORKFLOW.md)) |
 | `Map Files/` | `c1a0.rmf`, `c1a0d.rmf`, `env_beam.rmf` with their `.rad` | Valve's own entity scripting (`multi_manager`, `scripted_sequence`, `scripted_sentence`) as a worked example |

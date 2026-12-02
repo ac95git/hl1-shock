@@ -69,7 +69,7 @@ trim and timber, shapes that are not boxes (done), lighting, detail from brushes
 editor, then map two greyboxed by him. **Modelling**: the pickaxe's second cut, the alien grunt's
 melee weapon from nothing, the energy rifle, then improving existing models, textures first and a mesh
 edit on a decompile after. No monster from scratch; the hand-made tier's rule in CLAUDE.md
-(sources under `E:\CustomAssets`, a script turns them into what ships) stands unchanged.
+(sources under `E:\Projects\hl-materials`, a script turns them into what ships) stands unchanged.
 
 ## Considered
 
@@ -95,7 +95,7 @@ Blender scene is data over the MCP, and both can be checked exactly, which a scr
 
 - **Slower, and his.** The four pillars took an evening with two round trips for one mistake; the agent
   would have written them in a minute. That is the trade, chosen on purpose.
-- **Read-back tooling is the agent's job.** `utils/maptool/mapsemdiff.py` and `brushes_near.py` came out
+- **Read-back tooling is the agent's job.** `hl-tools/map/mapsemdiff.py` and `brushes_near.py` came out
   of the first session because J.A.C.K. rewrites the whole file on save and `git diff` is useless on it.
   Every later rung will want its own check, and those are agent work.
 - **The agent's editor knowledge comes from the manual now**, `D:\Apps\J.A.C.K\VDKManual.pdf`, not from
@@ -111,6 +111,6 @@ Blender scene is data over the MCP, and both can be checked exactly, which a scr
   slice when he asks for it (rule 6); the model read-back skill when the modelling ladder starts.
 - **Where the record lives.** This ADR is the decision; CRAFT_LOG.md is the sessions and what each
   taught; the memory notes carry the same for the agent's own recall. The `/map-check` skill and
-  `utils/maptool/mapcheck.py` are the first tooling built for it.
+  `hl-tools/map/mapcheck.py` are the first tooling built for it.
 - The first two rungs (the chamber's pillars and the crystal deposit unit) were built and committed the
   same day, which is the evidence the split works.

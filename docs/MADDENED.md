@@ -19,7 +19,7 @@ is seen.
 
 | # | Decision | In the code |
 | --- | --- | --- |
-| 1 | The player's rig, from the SDK sources. The body changed twice on the evening of 2026-09-19 and settled on **Ivan**, Half-Life's original protagonist as the 25th anniversary shipped him, in his own bulkier suit washed to work blue. One body, no variants | `models/maddened.mdl`, built by `E:\CustomAssets\scripts\maddened_build.py` from Andrei's Crowbar decompile |
+| 1 | The player's rig, from the SDK sources. The body changed twice on the evening of 2026-09-19 and settled on **Ivan**, Half-Life's original protagonist as the 25th anniversary shipped him, in his own bulkier suit washed to work blue. One body, no variants | `models/maddened.mdl`, built by `hl-tools/model/blender/maddened_build.py` from Andrei's Crowbar decompile |
 | 2 | ~~He walks, always~~ **He runs when he chases** — reversed on play the same night: the walking miner "looks like no threat" (Andrei), the running one had already worked | `run` is the player's `new_run` at 40 fps under `ACT_RUN`; the base AI's chase uses it. Unaware, he stands and walks |
 | 3 | Health 60, swing 15, reach 64, about a second a swing | `sk_maddened_health` 50/60/70, `sk_maddened_dmg_swing` 10/15/20; the base AI's 64-unit melee test; the swing at 12 fps over 13 frames |
 | 4 | Everyone's enemy, allied with his kind | `CLASS_MADDENED` (15), a new row and column in the relationship table |
@@ -70,7 +70,7 @@ own.
 
 `models/maddened.mdl`, 114 KB, 23 bones, 11 textures, two bodyparts, thirteen sequences. Built by
 `maddened_build.py` from Andrei's Crowbar decompile of **Ivan** at
-`E:\CustomAssets\models\decompiled\npcs\ivan\`, plus two files from the SDK's `Player Models/player/`
+`E:\Projects\hl-materials\models\decompiled\npcs\ivan\`, plus two files from the SDK's `Player Models/player/`
 ([HL_SDK.md](HL_SDK.md)). Ivan is the protagonist of Half-Life's early builds, a bearded man with a
 madman's stare in a bulkier suit that is not the mod's, shipped by the 25th anniversary update as a
 multiplayer model; Andrei chose him on 2026-09-20 over the two SDK deathmatch bodies that stood in for an
@@ -144,7 +144,7 @@ Not decided, or decided for now and worth revisiting once he has been fought a f
 - **The bodies.** Every maddened is Ivan now, one face and one blue suit. **Hair colours built
   2026-09-24**: five skin families (brown, black, grey, ginger, blond), picked at random in Spawn, made by
   `maddened_build.py` from the hair masks Andrei painted in Paint.NET over drafts from
-  `utils/mdltool/hair_mask_draft.py`; the masks live in `E:\CustomAssets\textures\ivan\`. The masks' soft
+  `hl-tools/model/hair_mask_draft.py`; the masks live in `E:\Projects\hl-materials\textures\skins\ivan\`. The masks' soft
   edges leave a thin brown line on the light colours, accepted. Skin tone and eyes are not done; beard
   shapes are modelling, since Ivan's beard is geometry (a wedge down the neck), and become a head
   bodygroup with a mask each. Whether the crew that wears the

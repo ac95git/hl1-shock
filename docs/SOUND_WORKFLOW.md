@@ -13,11 +13,11 @@ the pipeline reads; the repo holds the converted file.
 
 | | Path |
 | --- | --- |
-| Hand-made tier (his exports; **nothing writes here but Andrei**) | `E:\CustomAssets\sounds\src\<engine path>` |
+| Hand-made tier (his exports; **nothing writes here but Andrei**) | `E:\Projects\hl-materials\sounds\src\<engine path>` |
 | Shipped sounds, source of truth for the install | repo `sound/<engine path>.wav` |
 | Install copy | `D:\GameLibrary\steam\steamapps\common\Half-Life\topmod\sound\` |
 | The stock set, for neighbours and references | `...\Half-Life\valve\sound\` |
-| The converter | `utils/sndtool/convert.py` |
+| The converter | `hl-tools/sound/convert.py` |
 | ffmpeg (not on PATH) | `D:\Utils\ffmpeg-master-latest-win64-gpl-shared\bin\` |
 
 The path under the tier **is** the engine path: an export saved as `sounds/src/pulse/brace.wav` ships as
@@ -57,7 +57,7 @@ FL Studio writes (`.wav`, `.flac`, `.mp3`, `.ogg`); the shipped file is always `
 
 ## Tools
 
-`utils/sndtool/convert.py` (Python 3, standard library plus ffmpeg):
+`hl-tools/sound/convert.py` (Python 3, standard library plus ffmpeg):
 
 | Invocation | Does |
 | --- | --- |
@@ -98,8 +98,8 @@ Two steps, and only the second closes an entry:
 ## Adding a sound
 
 1. Read the ART_DEBT entry, or write the row: the event, the neighbours, what it must say.
-2. Make it in FL Studio. Export to `E:\CustomAssets\sounds\src\<engine path>` in any format.
-3. `python utils\sndtool\convert.py <engine path> --check <neighbour> [--loop] [--install]`.
+2. Make it in FL Studio. Export to `E:\Projects\hl-materials\sounds\src\<engine path>` in any format.
+3. `python ../hl-tools/sound/convert.py <engine path> --check <neighbour> [--loop] [--install]`.
 4. Point the code at the path if it is a new sound; rebuild both DLLs (the build installs them). A
    replacement for a stock path needs no code change.
 5. Copy to the install if `--install` was not used. Verify in game, in sequence, before committing.

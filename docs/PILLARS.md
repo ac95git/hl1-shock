@@ -91,7 +91,7 @@ Stations, the Stations' refusals for Grid space and uranium included) — the re
 small, finite and authored. **Crystal Shards** are an ordinary Item Type (`EItemTypeId::Shard`, id 6): one
 Cell, a Stack of ten — exactly a Fuel Processor's price, so it reads off the Grid — no Use, picked up by
 walking over `item_shard`. The pickup is a stand-in (Half-Life's glass gib in an amber glow shell); the HUD
-icon is the mod's own, `utils/sprtool/icons/shard.py`. The only tool that mines is the
+icon is the mod's own, `hl-tools/sprite/icons/shard.py`. The only tool that mines is the
 [Carbon Pickaxe](#2-enhanced-combat).
 
 **Deposits** are `func_deposit` (`dlls/deposit.cpp`), a brush the mapper carves: `CBreakable` underneath,
@@ -393,7 +393,7 @@ Every melee Skill, the Backstab, Cleave and the Follow-Up come with the subclass
 `IsMiningTool()` on `CBasePlayerItem` is false everywhere else, and a crystal deposit asks the striking
 player's active item rather than reading a damage bit. Melee bucket, position 2; `impulse 101` gives it;
 the FGD places it. It is **the crowbar in black metal** (`models/{v,w}_pickaxe.mdl`, a palette remap
-compiled by `E:\CustomAssets\scripts\pickaxe_black.py`, with its Grid Icon rendered from the new world
+compiled by `hl-tools/model/blender/pickaxe_black.py`, with its Grid Icon rendered from the new world
 model); its sounds, third-person model and HUD icon are still the crowbar's — see
 [ART_DEBT.md](ART_DEBT.md#the-carbon-pickaxe--a-black-crowbar-and-the-crowbars-sounds-and-hud-icon). Not
 yet the starting tool; that is a campaign decision.
@@ -440,10 +440,10 @@ deliberately unanswered until then. Vocabulary in [CONTEXT.md](../CONTEXT.md#the
   suit colour must not override. The ammo reserves panel keeps its cyan for the same reason — it is what
   tells that section apart from the two above it.
 - **The accent colours are the glove generator's**, copied into `suit_defs.h` from `VARIANTS` in
-  `E:\CustomAssets\scripts\hev_gloves.py` (cyan 60/220/255, red 255/70/50, purple 200/90/255), so gloves
+  `hl-tools/model/blender/hev_gloves.py` (cyan 60/220/255, red 255/70/50, purple 200/90/255), so gloves
   and HUD agree by construction rather than by two tables being kept in step by hand.
 - **The pickup model is a stand-in** — the stock `w_suit` recompiled with three skin families from a
-  colour wash, by `E:\CustomAssets\scripts\suit_world.py`; the entity's skin is set from the keyvalue on
+  colour wash, by `hl-tools/model/blender/suit_world.py`; the entity's skin is set from the keyvalue on
   spawn, so the three are tellable apart on a floor. Filed in [ART_DEBT.md](ART_DEBT.md).
 - **`cl_suit_debug 1`** prints the raw skin off the local player's entity state next to what the HUD made
   of it. It exists because the value travels a route nothing else in this mod uses, and two things about
@@ -527,11 +527,11 @@ through, so "melee" is true by construction rather than by a damage-type list:
   the swing itself, which is half done. **The Cleave swing has its own sequence, since 2026-09-15**:
   `CROWBAR_CLEAVE`, appended as sequence 11 to `v_crowbar.mdl` and `v_katana.mdl` alike, so the katana
   swings it too. In the slot is **HL Extended's `attack_swing_miss3`**, retargeted onto Valve's
-  eleven bones by `utils/mdltool/smd_retarget.py` (its rig carries them under other names with the
+  eleven bones by `hl-tools/model/smd_retarget.py` (its rig carries them under other names with the
   same rest values, so the retarget is a rename and a prune): a low horizontal swipe right to left
   over the first ten frames with the bar flat across the view and the fork leading, then a long return
   where the bar comes up, stands and settles — 36 frames at 30 fps, 1.2 s. It replaced the mod's own
-  script-authored swipe (`E:\CustomAssets\scripts\crowbar_cleave.py`) after five cuts judged in HLMV
+  script-authored swipe (`hl-tools/model/blender/crowbar_cleave.py`) after five cuts judged in HLMV
   got the positioning right and never quite the bar's attitude; the lessons are in
   [MODEL_WORKFLOW.md](MODEL_WORKFLOW.md), *What the Cleave swipe taught*. The animation is imported,
   not made: [ART_DEBT.md](ART_DEBT.md) has its own entry (*The Cleave swing — imported from Half-Life:

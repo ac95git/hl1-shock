@@ -50,8 +50,8 @@ subclass.
 
 Models are the crowbar's, as placeholders, with an ART_DEBT entry. The stretch goal — last, after
 everything else works — is a **black metal** retexture compiled from the two decompiles that exist:
-`E:\CustomAssets\models\decompiled\topmod\v_crowbar` (the mod's, three glove families, metal on
-`chrome.bmp`) and `E:\CustomAssets\models\decompiled\crowbar_vanilla\w_crowbar`. `p_crowbar` is not
+`E:\Projects\hl-materials\models\decompiled\topmod\v_crowbar` (the mod's, three glove families, metal on
+`chrome.bmp`) and `E:\Projects\hl-materials\models\decompiled\crowbar_vanilla\w_crowbar`. `p_crowbar` is not
 decompiled and stays the crowbar's.
 
 **Not tonight:** the pickaxe as the starting tool in the cold open, and the crowbar becoming a find. Both

@@ -4,7 +4,7 @@
 !utils/vgui/lib/win32_vc16/vgui.lib
 *.vcxproj
 .vs
-# Python tool caches (utils/sprtool, utils/mdltool)
+# Python caches
 __pycache__/
 
 # J.A.C.K.'s rolling backup of the previous .map, not an editor format (docs/MAP_WORKFLOW.md)
@@ -15,6 +15,3 @@ __pycache__/
 maps/jmf/
 *.jmf
 *.jmx
-
-# The texture catalogue, regenerated from the WADs by utils/maptool/wadcatalogue.py
-utils/maptool/catalogue/

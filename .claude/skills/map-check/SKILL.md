@@ -14,7 +14,7 @@ needs a committed baseline.
 ## Run
 
 ```
-python utils/maptool/mapcheck.py maps/<name>.map [--region x0 y0 z0 x1 y1 z1] [--layout-only]
+python ../hl-tools/map/mapcheck.py maps/<name>.map [--region x0 y0 z0 x1 y1 z1] [--layout-only]
 ```
 
 - Always compare against the last commit (`--ref HEAD` is the default). J.A.C.K. rewrites the whole
@@ -53,6 +53,7 @@ for his verdict before committing — [verify in game before committing](../../.
 After his yes: commit the exported `.map` (never the `.bsp`), with what was built in the commit
 message, and add learned-only bullets to `docs/CRAFT_LOG.md` if the session taught something.
 
-Paths and flags live at the top of `mapcheck.py`: the compilers in `D:\Apps\J.A.C.K\halflife`, the
-install in `topmod\maps`, and the compile runs with the current directory on `D:` because
-`worldspawn`'s wad paths are drive-relative.
+`mapcheck.py` lives in `E:\Projects\hl-tools` (run it from the mod repo's root, as above). Its paths
+are in that repo's `config.toml`: the compilers in `D:\Apps\J.A.C.K\halflife`, the install in
+`topmod\maps`; the compile runs with the current directory on the game's drive because `worldspawn`'s
+wad paths are drive-relative.

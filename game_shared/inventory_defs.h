@@ -145,12 +145,12 @@ inline constexpr ItemTypeDef k_ItemTypes[k_MaxItemTypes] =
 	{ EItemTypeId::Battery,     "item_battery",   "Battery",  "item_battery",   1,     5,     true,   true  },
 	// Deliberately the same sprite the Infusion's status icon uses: the player
 	// sees a syringe in the Grid, uses it, and a syringe appears at the screen
-	// edge.  Ours, from sprites/hud.txt (utils/sprtool/icons/syringe.py).
+	// edge.  Ours, from sprites/hud.txt (hl-tools/sprite/icons/syringe.py).
 	{ EItemTypeId::Syringe,     "item_syringe",   "Health Syringe", "item_syringe", 1, 3,   true,   true  },
 	// A Stack of ten is exactly what a Fuel Processor takes for a Skill Point,
 	// so that price reads off the Grid without arithmetic.  No Use: a Shard is
 	// spent at a Station, never on its own.  Sprite from
-	// utils/sprtool/icons/shard.py.
+	// hl-tools/sprite/icons/shard.py.
 	{ EItemTypeId::Shard,       "item_shard",     "Crystal Shard", "item_shard",  1, 10,   false,  true  },
 	// The Heart.  Three Cells so it is felt; not droppable so it cannot soft-lock
 	// the cold open; no Use, the hoist takes it.  The Shard's sprite stands in

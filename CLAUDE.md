@@ -21,17 +21,34 @@ The desktop agent reaches this folder through a bridge: a shell on this machine 
 
 ## Hand-made art: the rule
 
-Settled 2026-09-18, in a grill on the art workflow. **What Andrei makes by hand is a source file under `E:\CustomAssets`, in a tier of its own that no agent or script ever writes into.** A script turns it into what ships; the repo holds the shipped file and the spec. [docs/ART_DEBT.md](docs/ART_DEBT.md) is the request queue for all of it.
+Settled 2026-09-18, in a grill on the art workflow. **What Andrei makes by hand is a source file under `E:\Projects\hl-materials`, in a tier of its own that no agent or script ever writes into.** A script turns it into what ships; the repo holds the shipped file and the spec. [docs/ART_DEBT.md](docs/ART_DEBT.md) is the request queue for all of it.
 
 | He makes | Where it lives | The script | Ships as |
 | --- | --- | --- | --- |
-| A model: `.blend`, his own SMD exports, `textures/*.png` | `E:\CustomAssets\models\blender\<name>\`, opened by its `BRIEF.md` | `E:\CustomAssets\scripts\blender_build.py` | `models/*.mdl` |
-| A map's layout, iterated as a plan before any `.map` | `maps/<name>.rooms.txt` (in the repo: it is the intent) | `utils/maptool/greybox.py` | `maps/*.map`, then J.A.C.K. once |
-| An icon, greyscale on black | `E:\CustomAssets\sprites\src\<name>.png` | `utils/sprtool/from_png.py` | `sprites/top/*.spr` and its `hud_additions.txt` lines; a weapon's selection pair goes to `sprites/weapon_<name>.txt` |
-| A sound, anything FL Studio exports | `E:\CustomAssets\sounds\src\<engine path>.wav` | `utils/sndtool/convert.py` | `sound/<path>.wav` |
-| A map texture, at final size | `E:\CustomAssets\textures\wad\<name>.png` | `utils/maptool/wadpack.py` | `wads/topmod.wad` |
+| A model: `.blend`, his own SMD exports, `textures/*.png` | `E:\Projects\hl-materials\models\blender\<name>\`, opened by its `BRIEF.md` | `hl-tools/model/blender/blender_build.py` | `models/*.mdl` |
+| A map's layout, iterated as a plan before any `.map` | `maps/<name>.rooms.txt` (in the repo: it is the intent) | `hl-tools/map/greybox.py` | `maps/*.map`, then J.A.C.K. once |
+| An icon, greyscale on black | `E:\Projects\hl-materials\sprites\src\<name>.png` | `hl-tools/sprite/from_png.py` | `sprites/top/*.spr` and its `hud_additions.txt` lines; a weapon's selection pair goes to `sprites/weapon_<name>.txt` |
+| A sound, anything FL Studio exports | `E:\Projects\hl-materials\sounds\src\<engine path>.wav` | `hl-tools/sound/convert.py` | `sound/<path>.wav` |
+| A map texture, at final size | `E:\Projects\hl-materials\textures\wad\<name>.png` | `hl-tools/map/wadpack.py` | `wads/topmod.wad` |
 
 Each workflow doc below has the rules for its tier.
+
+## Tools and materials: two repos beside this one
+
+Split out on 2026-12-02, in a grill (both local git, never pushed):
+
+- **`E:\Projects\hl-tools`** — every tool and script: `map\`, `model\` (with `blender\`), `sprite\`,
+  `sound\`, `archive\` for spent one-shots, and `app\`, the Windows app (Python + pywebview) that hosts
+  them as pages — the Map Planner, the WAD Explorer, the Tools catalogue. **Its `README.md` is the
+  catalogue**: what each tool does and its usage line. Every machine path is in its `config.toml`;
+  no tool hard-codes one. A new tool goes there, under its area, with a row in the README. The history of
+  the old `utils/maptool`, `mdltool`, `sprtool` and `sndtool` came with it. Run a tool from this repo's
+  root as `python ../hl-tools/<area>/<tool>.py`.
+- **`E:\Projects\hl-materials`** — the art, moved from `E:\CustomAssets`: `models\{blender, smd,
+  compiled, decompiled}`, `textures\{wad, skins}`, `sprites\src`, `sounds\{src, library\tf2}`,
+  `maps\decompiled`, `renders\` (ignored). LFS for the binaries. Its `README.md` marks the hand-made tier.
+
+The docs here name tools as `hl-tools/<area>/<tool>.py`; the workflow docs still say how the mod is made.
 
 ## Agent instructions
 
@@ -57,10 +74,10 @@ Referenced by `00-PROJECT-OVERVIEW.md` but **not yet written**: `10-COMMON-TASKS
 | [docs/STATUS_PANEL.md](docs/STATUS_PANEL.md) | Drawing or changing the Inventory Panel's Status tab — the Modules as fixed Slots on a doll of the suit, which stats get a line and how each number is written, and the server message the numbers come from. Settled and built 2026-09-16 |
 | [docs/MINES1.md](docs/MINES1.md) | Touching `mines1`, the Pit Bottom — what it is, the sequence and gates, every room by tier, and the work list from Andrei's walks. One such file per map from 2026-09-22 |
 | [docs/MINES2.md](docs/MINES2.md) | Touching `mines2`, the working mine after `mines1` — the brief grilled 2026-11-22 (teach mining, the blast and the Heart, five side roads), its sketch, and what is open. `shaft1` stays as it was, superseded by it |
-| [docs/TEXTURE_THEME.md](docs/TEXTURE_THEME.md) | Making, naming or placing any map texture of the mine — the palette anchored on `-0TNNL_RCK1`, the base band and its exceptions, the `mn_`/`lb_` prefixes every mod texture carries, the old and modern eras, every slot with its placeholder's source. Grilled 2026-12-02; `utils/maptool/themetex.py` derives the placeholders and checks the rule |
+| [docs/TEXTURE_THEME.md](docs/TEXTURE_THEME.md) | Making, naming or placing any map texture of the mine — the palette anchored on `-0TNNL_RCK1`, the base band and its exceptions, the `mn_`/`lb_` prefixes every mod texture carries, the old and modern eras, every slot with its placeholder's source. Grilled 2026-12-02; `hl-tools/map/themetex.py` derives the placeholders and checks the rule |
 | [docs/MAP_BRIEF.md](docs/MAP_BRIEF.md) | Building or editing a map — the toolchain that is already in use and the FGD sync rule. Closed 2026-09-15: the Skill Point economy is a non-issue, and `topmap` is the default test map |
 | [docs/CRAFT_LOG.md](docs/CRAFT_LOG.md) | Starting any session with Andrei making something by hand — the two skill ladders (mapping on `shaft1`, modelling the weapons), how the agent takes part (steps, read-back, compile; never the building), and one entry per session with what was learned. Started 2026-09-20 |
-| [docs/MAP_WORKFLOW.md](docs/MAP_WORKFLOW.md) | Making or changing a map — the `.map`-to-install-to-compile loop, the facts that bind it, the tools under `utils/maptool/`, and what the agent can and cannot do in map work |
+| [docs/MAP_WORKFLOW.md](docs/MAP_WORKFLOW.md) | Making or changing a map — the `.map`-to-install-to-compile loop, the facts that bind it, the tools under `hl-tools/map/`, and what the agent can and cannot do in map work |
 | [docs/JACK.md](docs/JACK.md) | Telling Andrei which keys to press in J.A.C.K. — the editor's own techniques, one per question asked: face selection, vertex manipulation, cutting an opening into a wall that already exists |
 | [docs/PROVING_MAP.md](docs/PROVING_MAP.md) | Looking up GoldSrc unit sizes and editor rules for a first-time mapper. The proving map itself is tested and closed (2026-09-15), a showcase of coworking in mapping; `topmap` is the default test map |
 | [docs/MADDENED.md](docs/MADDENED.md) | Touching `monster_maddened`, the maddened miner — what he is today (code, model, numbers, placement) and the open questions for his grill. Built and verified 2026-09-19 |
@@ -73,8 +90,8 @@ Referenced by `00-PROJECT-OVERVIEW.md` but **not yet written**: `10-COMMON-TASKS
 | [docs/adr/](docs/adr/) | Before changing something that looks arbitrary — the decisions recorded there were deliberate and the reasoning is not visible in the code. ADR-0015 is the working split itself: Andrei builds the craft, the agent writes steps and reads back, and a session opens with his sentence, not a menu |
 | [docs/TECH_DEBT.md](docs/TECH_DEBT.md) | Touching the skill tree tooltip or the inventory grid — both have known-issue entries with acceptance criteria |
 | [docs/ART_DEBT.md](docs/ART_DEBT.md) | Replacing a placeholder sprite or sound. Records what each stand-in is, why it's wrong, and what the replacement has to achieve |
-| [docs/SPRITE_WORKFLOW.md](docs/SPRITE_WORKFLOW.md) | Making or changing a HUD sprite — the script-to-`.spr`-to-`hud.txt` loop, the hand-drawn path, the engine constraints that shape the art, and the tools under `utils/sprtool/` |
-| [docs/MODEL_WORKFLOW.md](docs/MODEL_WORKFLOW.md) | Making or changing a model — the decompile-Blender-studiomdl loop, the hand-made `blender/<name>/` tier and its brief, the Blender MCP, where sources live outside the repo, the compile-time rotation and other traps, and the tools under `utils/mdltool/` |
+| [docs/SPRITE_WORKFLOW.md](docs/SPRITE_WORKFLOW.md) | Making or changing a HUD sprite — the script-to-`.spr`-to-`hud.txt` loop, the hand-drawn path, the engine constraints that shape the art, and the tools under `hl-tools/sprite/` |
+| [docs/MODEL_WORKFLOW.md](docs/MODEL_WORKFLOW.md) | Making or changing a model — the decompile-Blender-studiomdl loop, the hand-made `blender/<name>/` tier and its brief, the Blender MCP, where sources live outside the repo, the compile-time rotation and other traps, and the tools under `hl-tools/model/` |
 | [docs/SOUND_WORKFLOW.md](docs/SOUND_WORKFLOW.md) | Making or changing a sound — FL Studio to `sounds/src/` to the converter to `sound/`, the engine's format, loop cues, and the rule that a sound is judged in the sequence it plays in |
 | [docs/HL_SDK.md](docs/HL_SDK.md) | Looking for a tool, a stock model's source or cut content: the official Half-Life SDK folder on `D:` holds Valve's QC/SMD sources for the cut monsters, the grunts, the player, and every stock weapon and pickup. Check it before asking for a decompile. Half-Life: Decay's folder is the second source, compiled models only |
 | [BUILDING.md](BUILDING.md) | Setting up a build or packaging the mod |
@@ -94,13 +111,13 @@ Out of scope: engine-level changes — graphics upgrades, physics, and anything 
 - `cl_dll/` — client: HUD, view, input, prediction, `vgui_*` interfaces. Presentation only.
 - `common/`, `engine/`, `public/` — SDK and engine headers. Treat as read-only.
 - `game_shared/`, `pm_shared/` — code compiled into both DLLs; a change here hits client and server.
-- `utils/` — map/model compilers. `utils/sprtool/` — .spr tooling and the scripts that generate the mod's icons. `utils/mdltool/` — .mdl inspection and SMD converters; model sources live in `E:\CustomAssets`, not here. `utils/sndtool/` — the sound converter. `projects/vs2019/projects.sln` — main solution.
-- `maps/` — the mod's map sources (`.map`, Valve 220), source of truth for `topmod/maps/`; the `.bsp` is built from them with the VHLT tools in J.A.C.K.'s folder, see [docs/PROVING_MAP.md](docs/PROVING_MAP.md). A new map starts as `maps/<name>.rooms.txt`, the spec `utils/maptool/greybox.py` builds from and the plan is drawn from; the spec stays beside the `.map` as the intent. `utils/maptool/` also holds the two one-shot generators that started `proving.map` and `minemap.map`; no generator is re-run once a map is hand-edited.
-- `wads/` — the mod's own WAD, `topmod.wad`, packed by `utils/maptool/wadpack.py` from painted PNGs in `E:\CustomAssets\textures\wad\`; source of truth for `topmod/topmod.wad`, copied by hand like `models/`. See [docs/MAP_WORKFLOW.md](docs/MAP_WORKFLOW.md).
-- `models/` — the mod's compiled `.mdl` files, source of truth for `topmod/models/`; copied by hand like `sprites/`. Their sources are in `E:\CustomAssets`, see [docs/MODEL_WORKFLOW.md](docs/MODEL_WORKFLOW.md).
-- `sound/` — the mod's sounds, source of truth for `topmod/sound/`; copied by hand like `sprites/`. Loose `.wav`, mono 16-bit PCM, 22050 Hz, made by `utils/sndtool/convert.py` from `E:\CustomAssets\sounds\src\`, see [docs/SOUND_WORKFLOW.md](docs/SOUND_WORKFLOW.md). Imported sounds say where they came from in [docs/ART_DEBT.md](docs/ART_DEBT.md) — `player/recharged.wav` is from Team Fortress 2.
+- `utils/` — Valve's map/model compilers (upstream C++). The mod's own tools are in `E:\Projects\hl-tools`, see above. `projects/vs2019/projects.sln` — main solution.
+- `maps/` — the mod's map sources (`.map`, Valve 220), source of truth for `topmod/maps/`; the `.bsp` is built from them with the VHLT tools in J.A.C.K.'s folder, see [docs/PROVING_MAP.md](docs/PROVING_MAP.md). A new map starts as `maps/<name>.rooms.txt`, the spec `hl-tools/map/greybox.py` builds from and the plan is drawn from; the spec stays beside the `.map` as the intent. `hl-tools/archive/` holds the two one-shot generators that started `proving.map` and `minemap.map`; no generator is re-run once a map is hand-edited.
+- `wads/` — the mod's own WAD, `topmod.wad`, packed by `hl-tools/map/wadpack.py` from painted PNGs in `E:\Projects\hl-materials\textures\wad\`; source of truth for `topmod/topmod.wad`, copied by hand like `models/`. See [docs/MAP_WORKFLOW.md](docs/MAP_WORKFLOW.md).
+- `models/` — the mod's compiled `.mdl` files, source of truth for `topmod/models/`; copied by hand like `sprites/`. Their sources are in `E:\Projects\hl-materials`, see [docs/MODEL_WORKFLOW.md](docs/MODEL_WORKFLOW.md).
+- `sound/` — the mod's sounds, source of truth for `topmod/sound/`; copied by hand like `sprites/`. Loose `.wav`, mono 16-bit PCM, 22050 Hz, made by `hl-tools/sound/convert.py` from `E:\Projects\hl-materials\sounds\src\`, see [docs/SOUND_WORKFLOW.md](docs/SOUND_WORKFLOW.md). Imported sounds say where they came from in [docs/ART_DEBT.md](docs/ART_DEBT.md) — `player/recharged.wav` is from Team Fortress 2.
 - `events/` — the mod's own event scripts (empty by design; the engine only needs the file to exist), source of truth for `topmod/events/`.
-- `sprites/` — the mod's HUD sprites and its `hud.txt`, source of truth for `topmod/sprites/`. `hud.txt` is generated from `hud_additions.txt` by `utils/sprtool/make_hud_txt.py`; copy both to the install after every change, like the FGD.
+- `sprites/` — the mod's HUD sprites and its `hud.txt`, source of truth for `topmod/sprites/`. `hud.txt` is generated from `hud_additions.txt` by `hl-tools/sprite/make_hud_txt.py`; copy both to the install after every change, like the FGD.
 
 ## Custom systems
 

@@ -35,7 +35,7 @@ unexplored); 6 weights by hand, one bone per vertex; 7 a sequence on a real rig,
 or the miner's swing.
 
 How the agent takes part: it writes the steps (tool, dialog, number), reads the saved file back
-(`utils/maptool/mapsemdiff.py` and `brushes_near.py` for a map; the Blender MCP for a scene), compiles,
+(`hl-tools/map/mapsemdiff.py` and `brushes_near.py` for a map; the Blender MCP for a scene), compiles,
 and installs. It does not build the thing.
 
 What a session leaves here, from 2026-09-22: **only what was learned**, as bullets, and only when
@@ -180,7 +180,7 @@ cut into nine rings, and flared into a ferrule under the head and a swell where 
 the whole addition was smooth-shaded and switched from flat grey placeholders to chrome. 403 → **503
 triangles**. Installed to the repo and the mod, uncommitted, not yet seen in game. Every number was
 measured off the live mesh over the MCP before the step was written; the full record, including the
-recovery procedures, is in `E:\CustomAssets\models\blender\v_pickaxe\BRIEF.md`.
+recovery procedures, is in `E:\Projects\hl-materials\models\blender\v_pickaxe\BRIEF.md`.
 
 **What was learned:**
 

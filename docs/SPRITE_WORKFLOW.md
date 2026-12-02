@@ -52,7 +52,7 @@ These are engine and SDK constraints, not preferences. Every one of them bit at 
 
 ## Tools
 
-All under `utils/sprtool/`. Python 3 with Pillow (`pip install pillow`).
+All under `hl-tools/sprite/`. Python 3 with Pillow (`pip install pillow`).
 
 | Tool | Does |
 | --- | --- |
@@ -74,7 +74,7 @@ sprites/
   hud.txt              generated: valve's entries + ours              (never hand-edited)
   top/*.spr            our HUD icons, one file per icon per bucket    (generated)
   inv/*.spr            Inventory Icons, one file per classname        (generated, see below)
-utils/sprtool/
+hl-tools/sprite/
   sprtool.py           decode / encode / sheet
   make_hud_txt.py      hud.txt generator
   icons/*.py           the HUD icons' sources
@@ -100,14 +100,14 @@ mostly do not bind them:
   `CInventoryGridView::IconFor` with no table entry anywhere. Weapons use `WEAPON::szName`, items the
   `classname` column of `k_ItemTypes`. A missing file is not an error; the Entry keeps its HUD sprite.
 
-The source of every Icon is the thing's **world model**, rendered by `E:\CustomAssets\scripts\render_icon.py`
+The source of every Icon is the thing's **world model**, rendered by `hl-tools/model/blender/render_icon.py`
 (Blender headless; see [MODEL_WORKFLOW.md](MODEL_WORKFLOW.md) for the working directory and the decompile
 rule — the SMD has to have been decompiled by hand first):
 
 ```
-blender.exe --background --python E:\CustomAssets\scripts\render_icon.py -- IN.smd OUT.png TEXDIR
+blender.exe --background --python ../hl-tools/model/blender/render_icon.py -- IN.smd OUT.png TEXDIR
     [--size 384x128] [--view top|side|front] [--roll DEG] [--margin 0.015] [--light flat|studio]
-python utils\sprtool\sprtool.py encode OUT.png sprites\inv\<classname>.spr --format alphatest
+python ../hl-tools/sprite/sprtool.py encode OUT.png sprites\inv\<classname>.spr --format alphatest
 ```
 
 Orthographic, on transparent, the long axis laid horizontal, fitted with the margin. `flat` lighting is
@@ -117,7 +117,7 @@ are for the ones that do not (the RPG, the egon face-on, the battery, the grenad
 the satchel). `--roll` turns the image; a label reading upside down is the usual reason. The tripmine has
 no world model — its pickup is the viewmodel's `tripmine_boned_world` submodel, and that SMD is the input.
 
-Review by contact sheet (`E:\CustomAssets\render\icons\sheet.png`, a few lines of Pillow) and then in
+Review by contact sheet (`E:\Projects\hl-materials\renders\icons\sheet.png`, a few lines of Pillow) and then in
 the Grid. The only judgement that matters is whether the thing is recognisable at Footprint size over the
 bare lattice, since there is no box behind it.
 
@@ -165,7 +165,7 @@ pipeline takes it from the PNG on.
 
 **The source.** One PNG per icon, drawn in paint.net, **greyscale on black**, at about sixteen times the
 largest size it ships at — 512 pixels across for an item icon whose largest bucket is 132, wider than tall
-for a weapon selection sprite (its frame is 510×135). It lives at `E:\CustomAssets\sprites\src\<name>.png`,
+for a weapon selection sprite (its frame is 510×135). It lives at `E:\Projects\hl-materials\sprites\src\<name>.png`,
 named as its `hud.txt` name (`item_shard.png`) or, for a weapon selection sprite, the weapon's classname
 (`weapon_katana.png`). **That folder is never written by a script or an agent**: it is Andrei's, the way a
 decompile folder is Crowbar's, and a re-run of anything cannot eat a drawing.
@@ -211,9 +211,9 @@ free with the modelling work.
 
 1. Pick the family and therefore the sizes. Add the name to the `spriteName` column of the shared
    table (`inventory_defs.h`, `skill_defs.h`) or the constant that names it, in the same change.
-2. Either write `utils/sprtool/icons/<name>.py`, modelled on `syringe.py`, and iterate on the preview
-   sheet — or draw `E:\CustomAssets\sprites\src\<name>.png` (above) and run
-   `python utils/sprtool/from_png.py E:\CustomAssets\sprites\src\<name>.png <name> --family <family> --preview <sheet>.png`,
+2. Either write `hl-tools/sprite/icons/<name>.py`, modelled on `syringe.py`, and iterate on the preview
+   sheet — or draw `E:\Projects\hl-materials\sprites\src\<name>.png` (above) and run
+   `python ../hl-tools/sprite/from_png.py E:\Projects\hl-materials\sprites\src\<name>.png <name> --family <family> --preview <sheet>.png`,
    which does steps 3 and 4 itself (`--hud <valve>/sprites/hud.txt` for the regeneration; `--selected`
    for a weapon).
 3. Scripted path: run the icon script with `OUT_DIR = sprites/top`, delete the PNGs it leaves there

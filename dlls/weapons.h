@@ -586,7 +586,7 @@ enum crowbar_e
 	CROWBAR_IDLE2,
 	CROWBAR_IDLE3,
 	// The mod's own, appended after the stock eleven in v_crowbar.mdl and
-	// v_katana.mdl alike (E:\CustomAssets\scripts\crowbar_cleave.py): the
+	// v_katana.mdl alike (hl-tools/model/blender/crowbar_cleave.py): the
 	// Cleave's forehand swipe.
 	CROWBAR_CLEAVE
 };

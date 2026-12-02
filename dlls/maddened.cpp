@@ -5,7 +5,7 @@
 // swing, the zombie's shape with a man's body: models/maddened.mdl is Ivan,
 // Half-Life's original protagonist as the 25th anniversary shipped him, on
 // the player's rig in a suit of his own washed to work blue, built by
-// maddened_build.py (E:\CustomAssets\scripts) with the pick as a bodygroup
+// maddened_build.py (hl-tools/model/blender/) with the pick as a bodygroup
 // on the hand.  One body; his hair and beard come in five colours as skin
 // families, picked at random when he spawns.  He walks unaware and runs when he
 // chases.  He is everyone's enemy (CLASS_MADDENED: the player's, the

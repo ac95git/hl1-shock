@@ -74,7 +74,7 @@ in-memory copy and the edit vanishes without a word — which is exactly how fou
 - **WADs are referenced by path in `worldspawn`'s `wad` key** and resolved from `valve/`. Texture names
   must exist in one of them or CSG stops. `wadpack.py --list` reads any WAD's directory, valve's included,
   and `--dump` writes its textures out as PNGs to look at. To browse them, open
-  `utils/maptool/wadexplorer.html` in Chrome or Edge: it opens any WAD, searches by texture name (`*` and
+  `hl-tools/map/wadexplorer.html` in Chrome or Edge: it opens any WAD, searches by texture name (`*` and
   `?` as wildcards), shows a texture at the largest whole-number scale that fits, and keeps every WAD
   it opened in the browser's storage until it is closed there. The mod's own WAD is under
   [The mod's WAD](#the-mods-wad).
@@ -88,7 +88,11 @@ in-memory copy and the edit vanishes without a word — which is exactly how fou
 
 ## Tools
 
-Under `utils/maptool/`. Python 3, Pillow for the plan.
+Under `hl-tools/map/`, in the tools repo `E:\Projects\hl-tools` since 2026-12-02 (its README is the
+catalogue; machine paths in its `config.toml`). Run from this repo's root as
+`python ../hl-tools/map/<tool>.py`. Python 3, Pillow for the plan. The one-shot generators are in
+`hl-tools/archive/`. **The Map Planner** in the tools app (`python ../hl-tools/app/main.py`) shows a
+spec's plan, its rooms and the notes on it — see [Planning in the app](#planning-in-the-app).
 
 | Tool | Does |
 | --- | --- |
@@ -236,7 +240,7 @@ VHLT compiled the lining as world, and VIS ran minutes on a five-room strip (1,1
 
 ## Decompiled Half-Life maps
 
-Since 2026-09-19 Andrei keeps decompiles of the stock campaign under `E:\CustomAssets\maps\decompiled\`,
+Since 2026-09-19 Andrei keeps decompiles of the stock campaign under `E:\Projects\hl-materials\maps\decompiled\`,
 made with the Half-Life Unified SDK's map decompiler (the log says "Decompiling map using Tree strategy",
 which is that tool's name for its brush-rebuilding mode). Each map comes as `<name>.map` in Valve 220, a
 `<name>_generated.wad` holding the textures the tool pulled out of the BSP, and a `<name>.log`. Present so
@@ -257,7 +261,7 @@ Settled 2026-09-18. The mod has used valve's textures alone; the first it needs 
 crystal, which no stock WAD carries and which ART_DEBT.md wants to agree in hue with the Shard, the
 arcs and the Heart, so the vein and the model are painted from one source.
 
-- **The source tier is `E:\CustomAssets\textures\wad\<name>.png`**, painted by Andrei at final size:
+- **The source tier is `E:\Projects\hl-materials\textures\wad\<name>.png`**, painted by Andrei at final size:
   sides multiples of 16, 256 or under to sit beside valve's, the file name the texture name (15
   characters or fewer), and valve's name conventions for the special ones (`{` masked, with alpha 0 as
   the clear colour; `!` water; `sky`, `aaatrigger`, `null`, `clip`). **No script writes into that
@@ -346,7 +350,7 @@ For a map J.A.C.K. has already saved. A new map starts with [the loop above](#th
 1. Andrei edits `maps/<name>.map` in J.A.C.K., writes it back with F4, and compiles with Run Map as often
    as he likes: build, walk, fix, nobody watching. An agent entity edit in the text, when asked for, is
    made with J.A.C.K. closed (or the map closed in it) and picked up on his next open.
-2. When he says "done": `python utils/maptool/mapcheck.py maps/<name>.map` (the `/map-check` skill).
+2. When he says "done": `python ../hl-tools/map/mapcheck.py maps/<name>.map` (the `/map-check` skill).
    It warns if the `.jmf` and `.map` have drifted, says what changed since `HEAD`, copies to
    `topmod/maps/`, compiles (`--layout-only` for CSG and BSP while the layout moves, all four for
    anything the player will judge) and summarises the log.
