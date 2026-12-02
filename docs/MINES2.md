@@ -103,6 +103,131 @@ walls and roofs; the floor `-0mn_floor`; modern track and steel throughout, and 
 severed stub from B's mouth to the fall (no spill in B, the track bed has the floor). Placeholders, in
 [ART_DEBT.md](ART_DEBT.md). Open: the chamber.
 
+## Since the world grill — 2026-12-02
+
+The world was grilled whole on 2026-12-02 (`docs/WORLD.md`, kept local). For this map:
+
+- **The Heart is now the source, under the mines.** What the player cuts free here is **the Sample**, a
+  pure crystal chosen for the experiment, on a **secret mission** from above; the crew think the face is
+  an ordinary one. The player arrives **suited from `mines1`**.
+- **The quake** behind the chamber: whose it was is open.
+- **Its signs of people:** the working crew — tools, the quota board, the crew's break corner,
+  hand-written signs, traces of the militia (a guard post toward the front), no live militia. The front
+  proper is deeper, but the node pulls its first traces here: see "The node" below.
+- The Crew here: miners and construction workers, the foreman.
+
+## The node — grilled 2026-12-02
+
+The map is **a mine closing on a node of the crystal network**: a place where veins converge and the
+Heart's signal gathers. There the crystal grows pure and *ordered* — the Sample, the chamber's
+symmetry — and the node pulls Xen ahead of the front, so its traces show here though the front is
+deeper. **The visual rule: everything points to the face**; in the chamber, everything points to the
+Sample. Not built; a first run, then judged in game.
+
+**The materials.** Veins as **painted textures**, the cheap ground of the gradient; **clusters of
+prisms as brushes** at chosen points only (faults, junctions, the chamber's mouth), `func_illusionary`
+where they need not be touched. Both emit. **Organic Xen** in Half-Life's own textures and hues; **the
+crystal is the skeleton and the flesh grows on it**, with junction textures between. Slots in
+[TEXTURE_THEME.md](TEXTURE_THEME.md), "The node and the front".
+
+**The gradient.**
+
+| Level | Crystal | Organic Xen | Sound |
+| --- | --- | --- | --- |
+| 0 | One thin vein at the fault; **the pump room's sump water glints amber** | — | The mine |
+| −64 | First veins at the fault; lesson 1's deposit, veins round it | — | The mine |
+| −128 | Veins common and running toward the face; lesson 2; veins in E's drilled face | **One patch** round a cluster in E, a `xen_hair` on it, **burnt by the militia** beside it (scorch, a can, a hand-written sign) | **The hum starts** |
+| −192 | Walls shot through; clusters at the fault and thickening over the last ~200 units; **the face glows through its cracks** before the blast | Patches round the clusters, **some burnt and some not**; a `xen_plantlight` in the fault | The hum fills the road |
+| Chamber | The geode | Fully converted; spores | Loudest; **stops dead when the beams break** |
+
+The hum is `ambient_generic`, one per level, overlapping; the sound itself is debt (ART_DEBT.md).
+No `xen_tree`: it attacks, and the map has no enemies.
+
+**The chamber: a geode.** A low-sided dome (8 to 12 sides, for the budget: clipnodes 42 %, faces 38 % at
+the second sketch), lined with crystals all pointing at the centre. Andrei's four pillars become its
+largest rays; the ring of deposits stays round the centre, the test of both lessons. **The Sample
+floats at the centre**, held by **amber beams** (`env_beam`, `env_sprite`) from the pillars, as the
+crystals that heal the Nihilanth. **Amber is the crystal; green is kept for teleportation** — the first
+green the player sees is the swap. Needs code: a *float* spawnflag on the item (every `CItem` drops to
+the floor at spawn, `dlls/items.cpp:91`), and a slow turn or pulse.
+
+**The blast.** The player brings **satchels from `mines1`'s explosives room**, places them on the face,
+draws back with the crew and **fires them himself** at the foreman's word: the game's first catastrophe
+by his hand. The crew stay outside: no suits, and past the face the radiation is high. The face is a
+`func_breakable` at **100 HP** (a satchel does 150, `sk_plr_satchel`) until a *blast-only* flag
+exists. Later: the satchel becomes **a charge that sticks to a surface** (the tripmine's) and is fired
+remotely (the satchel's), and **marked rock that can be blown** hides secrets across the game.
+
+**The collapse: scripted.** Taking the Sample: the beams break one by one, the Sample's glow and the
+geode's crystals die, dust streams, the shake, the breach comes down. **The player blacks out**, and
+**`dark1` opens in the same chamber, ruined** — as Half-Life's test chamber after the cascade. The
+sequence is tuned by trying it. The exit hole and `EXITWAY` move out of `mines2` into `dark1`.
+
+**Third sketch, 2026-12-02 — built, not walked.** The spec carries the node: `rock=-0mn_vein1` from
+lesson 1's drift and the −128 level, `-0mn_vein2` from the last ramp to the face; a sump light; E's
+patch, burnt patch, cluster and `xen_hair`; −192's clusters and patches as `func_illusionary` slabs
+and a `xen_plantlight`; the hum as `alien_hollow.wav` at three volumes (`targetname=hum`); the face a
+`func_breakable` (100) with two `weapon_satchel` stand-ins before it; the chamber `profile=geode
+sides=12` in `XENO_16B`, pillars moved to the diagonals, four `env_beam`s and a glow on the Sample;
+`quake_mm` breaks the beams, kills the glow, the hum and the lights, shakes, and fades to black for
+good. `light_surface` on `CRYS_3A` and both veins. The exit hole and `EXITWAY` are gone. Compiled
+clean: no leak, 882 direct lights, faces 24 %, clipnodes 42 %. The vein placeholders are drawn by
+`themetex.py` (`VEINS`) and packed into `topmod.wad`.
+
+**Fourth pass, 2026-12-02 — judged in game: "doesn't look bad at all … the chamber looks very good
+after so short an iteration".** Settled on the way:
+
+- **Every xenified zone takes one texture, `XENO_14`** (a gradient of 14A, 14B, 14 was tried and
+  dropped): the −128 level, the last ramp, the last leg, the face. Losing the Xen back to rock wants
+  transition textures between `XENO_14` and the rock; none yet.
+- **The crystal rock is `-0mn_crysrock`**, the rock warmed to amber with no streaks: the crystal on it is
+  props. On −64.
+- **Flora grows on `XENO_MUC1A`** (wet, fertile): the patches under the `xen_hair` and the plant-light.
+- **Crystals are presets** from `maps/crystals.txt`, placed with the generator's `crystals` line
+  (MAP_WORKFLOW.md): props `func_illusionary` without hulls, **the mineable crystal a vein** (`vein`,
+  `mn_crys_ore`, brighter than the props) as a `func_deposit` with a hitbox a crystal, on the lessons'
+  end walls and round the dais. The chamber's four rays are solid spires aimed 25° at the centre, the
+  beams starting inside their points; the geode is lined with `crust` and `cluster` facing the centre.
+- Budget after it: faces 33 %, clipnodes 55 % (from 42 %), most likely the veins' hitboxes; the first
+  thing to thin if the dressing needs room. 6,900 direct lights, RAD about two minutes.
+- Open: the crystals' shapes want more work (the great ones especially); props set into irregular
+  lining by eye may float or sink.
+
+**Fifth pass, the same day — the shapes, at Andrei's word.** The `cluster` is now his unit in
+`maps/prefabs.map`, measured: six to eight long thin crystals of near one length, no sharp hero, opening
+like a hand (keys `fan` and `falloff`). **The mineable vein is the same bunch, chunkier**, in
+`mn_crys_ore`: no longer a line. **The spires are thicker, with a short point, rising out of a mass** of
+lesser crystals of every height round their foot: the spire is solid (`heroclass=func_detail`), its mass
+is not. Clipnodes down to 51 %, faces 33 %, 10,100 direct lights. 53 "ambiguous leafnode" warnings,
+all in the deposits' hulls (crystals packed close), harmless so far.
+
+**Only meaningful crystal glows** (Andrei, the same day): the props' `CRYS_3A` no longer emits, as a
+light the player can't use is a red herring. The mineable `mn_crys_ore` emits (140), and the spires
+do, retextured `CRYS_3B` (the props' twin) for a texlight of their own. **Each spire's edges carry
+wavering amber beams**, foot to shoulder to tip, as the Nihilanth chamber's crystal shows them (32
+`env_beam`, `ribbeams=beams`, so the Sample's pickup switches them off with the rest). Direct lights
+down to 3,900. Then the spires to 80 % of their height (360) and 60 % of their thickness
+(`herothick=0.15,0.195`), their mass with them; the Sample's beams leave from just under their tips
+(`tipname=`, placed by the generator), and a leaning crystal's foot is sunk by its lean.
+
+**Deposits, grilled the same day.** The mineable crystal is **chunky ore out of a boulder of rock**: the
+boulder stays when the ore is mined (a spent deposit reads as spent), and each boulder's ore is its own
+`func_deposit`. Boulders come in four shapes (lump, slab, wedge, knuckle) for play. **Deposit zones come
+in tiers**, each boulders plus the props round them, written as `deposit TIER x y z` (`zone` lines in
+`maps/crystals.txt`): **b** on bare rock the crystal has only reached, 1–3 boulders; **a** on crystal
+rock, 3–5, with a crystal-rock patch; **s** the Sample's chamber, in `XENO_16B`, 7 and more. Lesson 1 is
+an a-zone, lesson 2 a b-zone, the chamber an s-zone in a ring round the dais (the four veins are gone,
+and with them the unstable one: none of the chamber's is unstable now). **The chamber is lined far
+denser**: crust twice up every wall face, a cluster on each, both bands of the dome, clusters hanging
+from the roof. **The transitions**: the blackout's `multi_manager` fires a use-only
+`trigger_changelevel` to `dark1` at 8 s, about `lm_dark` at the chamber's centre; `dark1` (a stub)
+has the chamber at the same place, so the player wakes where he fell, the black lifting over 5 s.
+Budget: **planes 80 %** (the limit now, as props carry no hulls), faces 45 %,
+clipnodes 54 %.
+
+**Set aside:** the missing man (the worried line comes out of the face scene until he returns); whose
+the quake was.
+
 ## Open
 
 - The dark map's name.

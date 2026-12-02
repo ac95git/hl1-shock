@@ -84,13 +84,44 @@ Brightness targets; the placeholder's source, recoloured onto the palette by `th
 | Mesh | `{mn_mesh` | both | **exception** (cold) | — | drawn | was `{minemesh`; small and seen through |
 | Trusses | `{mn_truss_dk`, `{mn_truss_bk`, `{mn_truss_xbk` | — | base | — | mines1's | were `{truss_dark`, `{truss_black`, `{truss_blackest` |
 
+### The node and the front — grilled 2026-12-02 for `mines2`
+
+Weighed before they are made, as the rule asks. Names are proposals; none exists yet.
+
+| Slot | Name | Band | Note |
+| --- | --- | --- | --- |
+| Rock with veins, light / heavy | `-0mn_vein1`, `-0mn_vein2` | **exception** (crystal) | the rock with amber veins; the cheap ground of the gradient, laid ever denser toward the face; emits through `light_surface` like `CRYS_3A`; the veins carry a direction, aligned toward the face |
+| Rock, slightly converted | `mn_conv1` | base, toward amber | the rock smoothing, glassy, Xen's organic patterns starting |
+| Rock, fully converted | `mn_conv2` | **exception (the front)** | Xen's organic surface with crystal set in it: the chamber |
+| Flesh with amber capillaries | `mn_flesh_cap` | **exception (the front)** | the junction: light running from the crystal into the tissue |
+| Crystal base in tissue | `mn_crys_root` | **exception (the front)** | where a crystal's foot is wrapped |
+| Rock with organic patches | `mn_patch` | **exception (the front)**, small | the first patches, around a cluster |
+| Burnt patch | `mn_burnt` | base | where the militia burned a growth back |
+| Blast mark | `mn_blastmark` | **exception** (a must-see mark) | paint on rock that can be blown: the secrets system |
+
+**Settled in `mines2`'s passes the same day:** the xenified rock is **`XENO_14`, one texture for every
+xenified zone** (`mn_conv1`/`mn_conv2` above become that); a zone that loses the Xen back to rock needs
+transition textures between `XENO_14` and the rock, still to make. The crystal rock is
+**`-0mn_crysrock`**, the rock warmed to amber with **no streaks** (the vein slots are dropped: the crystal
+is props). Flora grows on **`XENO_MUC1A`** (`mn_patch` above). The mineable crystal is **`mn_crys_ore`**,
+`CRYS_3A` lifted and warmed, brighter than the props' `CRYS_3A`. All derived by `themetex.py`.
+
+**The front is a new exception: Xen's own organic hues**, cold and large, allowed only where the front has
+won — from the first patch at `mines2`'s −128 to the chamber, and on in the dark map. It follows
+Half-Life's Xen textures; **the crystal is the skeleton and the flesh grows on it**, so every organic
+surface touches crystal and the junction textures carry the amber into it.
+
 The lab family, renamed only: the computer panels `blu_`, `drd_`, `grn_`, `lbl_`, `pur_comp9*` become
 `lb_<colour>_cmp9*` (with their `+0`…`+2` frames).
 
 ## Open
 
-- **The society grill:** the signs of people — who works and passes, what they do, furniture and
-  construction — as slots and props.
+- **The society's slots and props.** The grill was held on 2026-12-02 and became the world as a whole
+  (`docs/WORLD.md`, kept local): each map of the first chapter has a role and its signs of people —
+  `mines1` order and privilege (the suit room, the quota scale and lift, company posters), `mines2` the
+  working crew (tools, the quota board, a break corner, hand-written signs, a militia guard post), the
+  dark map what was left behind (runaways' camps, the shrine, charges, old warnings). The Hazard Course,
+  above, is the one place off this palette. Next: weigh each as base or exception and add its slot.
 - **mines1's rock** onto the palette, when mines1 is next opened.
 - **Timber sets and steel in the small drifts**: both in the backlog until a set fits a tight drift.
 - **Andrei's painted versions**, slot by slot; floor and rails first.

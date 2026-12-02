@@ -362,7 +362,7 @@ point ambient_generic 704 1072 680 message=ambience/labdrone2.wav health=3 spawn
 # ---------------------------------------------------------------------------
 # The airlock: security at the inner door, which is on the suit's master and buzzes without
 # it; the cycle inside (steam, text, then the outer door); the drift beyond, and the level
-# change into shaft1 at its east end. shaft1's west end mirrors TRANSIT about lm_in.
+# change into mines2 at its east end (2026-12-02; was shaft1). mines2's TRANSIT mirrors it about lm_in.
 # ---------------------------------------------------------------------------
 point multisource 1120 0 200 targetname=suit_on
 door 1152 -96 0 1184 96 160 tex=METAL_WALL05B master=suit_on locked_sound=2
@@ -377,12 +377,12 @@ point trigger_relay 1376 80 180 targetname=steam_off target=steam
 door 1568 -96 0 1600 96 160 tex=METAL_WALL05B targetname=air_out speed=60
 brushent trigger_autosave 1600 -128 0 1632 128 176 tex=AAATRIGGER targetname=save_transit
 point info_landmark 1792 0 16 targetname=lm_in
-brushent trigger_changelevel 1920 -128 0 1984 128 176 tex=AAATRIGGER map=shaft1 landmark=lm_in targetname=cl_in
+brushent trigger_changelevel 1920 -128 0 1984 128 176 tex=AAATRIGGER map=mines2 landmark=lm_in targetname=cl_in
 
 # ---------------------------------------------------------------------------
 # The first terrace. Rails along the rim with a gap at the stair top and at the bridge; the
 # bridge across the void; the no-entry gate and the way behind it, with the second level
-# change (shaft1's old workings end mirrors OLDWAY about lm_old); the dry; the workshop; the
+# change (to dark1 since 2026-12-02; dark1's END mirrors OLDWAY about lm_old); the dry; the workshop; the
 # electrical room; the fan station.
 # ---------------------------------------------------------------------------
 brushent func_wall -1152  640 512  1152  644 552 tex={CHAINLINK rendermode=4 renderamt=255 targetname=t1_rail_n
@@ -417,7 +417,7 @@ door -1088 -864 512 -832 -832 632 tex={GATE targetname=old_gate rendermode=4 ren
 brushent func_button -840 -912 536 -832 -880 568 tex=+0BUTTON1 target=old_gate spawnflags=1 wait=-1 sounds=1 prompt_title="Gallery gate" targetname=gate_button
 brushent trigger_autosave -1088 -960 512 -832 -928 632 tex=AAATRIGGER targetname=save_oldway
 point info_landmark -960 -1200 528 targetname=lm_old
-brushent trigger_changelevel -1088 -1344 512 -832 -1312 632 tex=AAATRIGGER map=shaft1 landmark=lm_old targetname=cl_old
+brushent trigger_changelevel -1088 -1344 512 -832 -1312 632 tex=AAATRIGGER map=dark1 landmark=lm_old targetname=cl_old
 
 # The dry: the locker row on the south wall with the player's own locker open in the middle,
 # the suit and the pick inside; a bench; the guard who sends the player on break at the end;

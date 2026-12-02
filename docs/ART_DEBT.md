@@ -1265,3 +1265,27 @@ deflect (`weapons/cbar_hit1/2.wav`), per *The Pulse — sounds* above.
 
 ### Done when
 A player with their eyes shut can tell which attack is coming, and hear a Binding go.
+
+## mines2's node — the hum, the Sample, the beams
+
+### Scope
+`mines2`'s node, grilled 2026-12-02 (docs/MINES2.md, "The node"): the hum that grows from −128 to the
+chamber and stops when the beams break; the Sample floating at the geode's centre; the amber beams from
+the pillars to it. None is built yet. The textures are TEXTURE_THEME.md's own slots, not this entry.
+
+### Current stand-ins
+- **The Sample**: `models/crystal.mdl`, Xen scenery, through `item_heart`.
+- **The hum**: none planned; `ambience/alien_hollow.wav` is the chamber's only sound today.
+- **The beams**: stock `env_beam` and `env_sprite` sprites, amber.
+
+### What's wrong with them
+The Sample is the most important object of the chapter and has no shape of its own (the Heart's old
+line above, now the Sample's). A borrowed Xen hollow is not a hum a miner would feel in his teeth.
+
+### What to look for
+A Sample that reads as one pure crystal, cut and whole, in the amber of the deposits, the Shard and the
+beams; its Grid Icon rendered from it. From FL Studio into `E:\Projects\hl-materials\sounds\src\`: a low hum
+that can be laid one per level and overlap, and a hard stop for the beams breaking.
+
+### Done when
+The Sample has a model and an Icon, and the hum is heard from −128 down and dies with the beams.

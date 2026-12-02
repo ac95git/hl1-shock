@@ -455,12 +455,16 @@ _Avoid_: shackles, restraints, chains, collar (for all three)
 ### The humans
 
 **The maddened**:
-Staff who heard the voice through the crystal and broke: miners with picks, some security. Not controlled —
-the Nihilanth plants ideas and nothing else. A **maddened miner** is `monster_maddened`, a melee human on the
+Miners degraded by years of exposure to the crystal (since 2026-12-02): replaced, or run off to hide in the
+mine. Victims, not followers. A **maddened miner** is `monster_maddened`, a melee human on the
 player's body who walks, always, and swings a pick; everyone's enemy and his own kind's ally (`CLASS_MADDENED`).
-Built 2026-09-19; [docs/MADDENED.md](docs/MADDENED.md) is the record. **The cult** is the organised form,
-with a leader, and will share his class.
-_Avoid_: zombie, infected, thrall, cultist for a maddened miner (the cult chose; the maddened broke)
+Built 2026-09-19; [docs/MADDENED.md](docs/MADDENED.md) is the record.
+_Avoid_: zombie, infected, thrall, cultist for a maddened miner
+
+**The resistance**:
+An organisation in the mine and in the upper city, people who saw what is going on and lead a double life.
+An enemy to the player first, an ally later. Replaces *the cult* (2026-12-02).
+_Avoid_: the cult, cultists
 
 **The Crew**:
 The friendly humans of the facility as a group: miners, construction workers, security, technicians, one
@@ -480,3 +484,37 @@ at the start through the air doors into `shaft1`, and out at the end through the
 workings climb up to. It is **not the hub** of the game's structure (ROADMAP, "The structure"), which is
 somewhere else and later.
 _Avoid_: hub, station (the Stations are the mining machines), chamber (the crystal's) for this place
+
+### The world
+
+Settled 2026-12-02 in the world grill.
+
+**The upper city** / **the lower city**:
+The company's two cities. Above: the labs and management, who keep the lower city shut in under the
+pretext of quarantine. Below: the quarantine, in the mine, where the workers live their whole lives.
+_Avoid_: up top, topside, the surface for the upper city; the slums for the lower
+
+**Settlement**:
+A worked-out chamber of the lower city turned into a place to live, a community with its own name, as
+Metro 2033's stations are.
+_Avoid_: station (the Stations are the machines), camp, colony, town
+
+**The front**:
+The xenified zone growing outward from the Heart: the deeper, the more Xen. Held at its edge by the miners'
+militia — *contained*.
+_Avoid_: infestation, corruption, the zone
+
+**The Heart**:
+The meteorite's core, buried under the mines at their deepest point: the source of the crystal and of the
+front. Not the item in the Grid since 2026-12-02 — that is the Sample.
+_Avoid_: the core (a Core is the Alien Route's item), keystone, the source
+
+**The Sample**:
+The pure crystal the player cuts free in `mines2` and hands in at the hoist; one half of an entangled pair.
+In code still `item_heart` / `EItemTypeId::Heart`, kept because they are saved; its display strings still
+read *The Heart* until changed.
+_Avoid_: the Heart for this item, specimen
+
+**Nihil'thus**:
+The boss: another Nihilanth, on the run from the Combine. With the apostrophe.
+_Avoid_: the Nihilanth for this one (that is Half-Life's)

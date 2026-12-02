@@ -1,0 +1,68 @@
+# dark1 -- the old workings. A STUB, 2026-12-02: only so the chapter plays through, mines1 to mines2
+# to here to mines1, until dark1's own grill (docs/SCRIPT.md, map 5). Everything but the two ends is
+# a placeholder: one way out, climbing in four legs, no beats.
+#
+# Coordinates: the chamber where mines2 has it, so lm_dark is the same point in both and the player
+# wakes where he fell; the end vestibule (END) where mines1 has OLDWAY, mirrored about lm_old, so he
+# comes out behind mines1's no-entry gate.
+
+map dark1
+message dark1 -- the old workings (stub)
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief A stub carrying the transitions: wake in the ruined chamber, climb the old workings out to
+  mines1's gate. The map itself is to be grilled.
+entrance From mines2 at lm_dark, by the blackout: the ruined chamber, the breach caved in.
+exit To mines1 at lm_old: END mirrors mines1's OLDWAY, the change at its north end.
+
+# ---------------------------------------------------------------------------
+# The ruined chamber: mines2's geode, the breach gone (the face came down), the spires fallen, the
+# dark. The way out is a hole torn in its north wall.
+# ---------------------------------------------------------------------------
+room CHAMBER     2112 -2688 -192 3136 -1664  832 tex=XENO_16B profile=geode sides=12 rock=XENO_16B
+solid 2544 -2256 -192 2704 -2096 -144 tex=XENO_16B
+crystals shard 2440 -2300 -192 seed=1
+crystals shard 2800 -2040 -192 seed=2
+crystals tuft  2860 -2360 -192 seed=3
+point info_landmark 2624 -2176 -112 targetname=lm_dark
+# The pair to mines2's change, never fired: the engine places an arriving player only about a
+# landmark this map's own changelevels name, so without it he lands about (0, 0, 0), outside the map.
+brushent trigger_changelevel 2592 -2208 640 2656 -2144 672 tex=AAATRIGGER map=mines2 landmark=lm_dark targetname=cl_never spawnflags=2
+point info_player_start 2624 -2320 -156 angles="0 90 0"
+# The wake: the black lifts slowly.
+point env_fade 2624 -2176 0 targetname=wake duration=5 holdtime=0 rendercolor="0 0 0" renderamt=255 spawnflags=1
+point trigger_auto 2624 -2176 16 target=wake spawnflags=1
+light 2624 -2176 300 255 150 60 110
+light 2624 -1720 -100 255 150 60 80
+
+# ---------------------------------------------------------------------------
+# The old workings: north out of the hole, then west, climbing to mines1's terrace level (512).
+# ---------------------------------------------------------------------------
+room HOLE        2560 -1664 -192 2688 -1600  -64
+room OLD_1       2560 -1600 -192 2688 -1216  -64
+room CLIMB_1     2048 -1344 -192 2560 -1216  112
+ramp             2048 -1344 -192 2560 -1216  -16 dir=-x
+room CLIMB_2     1536 -1344  -16 2048 -1216  288
+ramp             1536 -1344  -16 2048 -1216  160 dir=-x
+room CLIMB_3     1024 -1344  160 1536 -1216  464
+ramp             1024 -1344  160 1536 -1216  336 dir=-x
+room CLIMB_4      512 -1344  336 1024 -1216  640
+ramp              512 -1344  336 1024 -1216  512 dir=-x
+room OLD_3       -832 -1344  512  512 -1216  640
+light 2624 -1400 -120 200 180 150 90
+light 1800 -1280 200 200 180 150 90
+light 800 -1280 560 200 180 150 90
+light -200 -1280 600 200 180 150 90
+
+# ---------------------------------------------------------------------------
+# The end: mines1's OLDWAY mirrored about lm_old. Arriving back from mines1 (its change at OLDWAY's
+# south end) lands at END's south end; the change to mines1 is at END's north end, so the player
+# comes out in OLDWAY north of mines1's own change, short of the gate and its button.
+# ---------------------------------------------------------------------------
+room END        -1088 -1344  512  -832  -960  632
+point info_landmark -960 -1200 528 targetname=lm_old
+brushent trigger_changelevel -1088 -1000 512 -832 -960 632 tex=AAATRIGGER map=mines1 landmark=lm_old targetname=cl_mines1
+light -960 -1100 600 200 180 150 50

@@ -187,6 +187,12 @@ designed in five rounds of the plan, one picture per tier (`--band`), generated 
 its two leaks were a point entity in the rock above a low room's ceiling and a landmark on the floor plane
 at z 0, so logic entities go inside a room's air and a landmark 16 up.
 
+**A level change needs its pair** (2026-12-02, `mines2` → `dark1`): the engine places an arriving player
+only about a landmark that the *new* map's own `trigger_changelevel`s name. A one-way change (a
+scripted fall, a blackout) still needs a changelevel back in the map it arrives in, with the same
+landmark; make it use-only (`spawnflags 2`) with a targetname nothing fires. Without it the player is
+placed about (0, 0, 0) and lands outside the map: the world draws as smear, yet weapons still switch.
+
 ### Planning in the app
 
 Grilled and built 2026-12-02. **The Map Planner** is a page of the tools app
@@ -235,6 +241,10 @@ of `greybox.py`.
 | `room … profile=arch` | A drift's blasted section, lined inside the room's box as one `func_detail`: an arch of `facets` (4) wedges from `spring` (0.6 of the height) up; per `round` (128) a wall inset each side and a roof drop of 0..`rough` (16) in 8s, so the drift steps round to round. A side road's mouth is kept clear; the ends stay open, framed by the arch. `along=x\|y` if the long side is not the axis |
 | `room … profile=flat` | The same, with rounded shoulders (`shoulder`, 48) and a straight back: the haulage way's section |
 | `room … profile=vault` | A junction's or a bend's roof: the barrels along x and y both, so the roof comes down to all four walls; springs at the highest roof of the rooms meeting it, so every mouth fits under |
+| `room … profile=geode [sides=12] [spring=¼ of the height] [facets=3]` | A chamber lined as a geode (2026-12-02, for `mines2`): upright walls of `sides` faces to `spring`, then a dome of `facets` rings closing to a point at the box's top, centred in the box; one `func_detail` piece per sector and ring, the box's corners filled. A room meeting the box gets a passage clear from its mouth to the centre |
+| `room … rock=TEX` | With any profile: the lining's walls and roof in `TEX` instead of the spec's default — the veins thickening toward `mines2`'s node. Spill keeps the floor's, a fault its own |
+| `crystals PRESET x y z [normal=+z\|x,y,z] [aim=x,y,z] [seed=1] [class=func_illusionary] [KEY=value …]` | A cluster of crystals from a preset in `maps/crystals.txt` (hl-tools' `map/crystal.py`; the app's Crystals page tunes them), flush on the surface through x y z facing `normal`, its axis turned to `aim`. Any preset key on the line overrides the preset. Props default to `func_illusionary` with `zhlt_noclip 1`; `class=func_deposit` (with `yield`, `health`) makes mineable crystal, a hitbox a crystal; `class=func_detail` a solid one; `heroclass=func_detail` puts the heroes apart in a solid entity of their own (a spire solid, its mass not); `herotex=T` gives the heroes a texture of their own (a texlight for them alone); `ribbeams=NAME` runs a wavering `env_beam` up each hero edge, all named NAME; `tipname=NAME` puts an `info_target` just under the first hero's tip. Written with decimals; slivers are re-rolled (2026-12-02) |
+| `deposit TIER x y z [normal=] [seed=] [count=a,b] [radius=] [hole=] [rocktex=] [patch=] [yield=3] [health=120] [spawnflags=]` | A deposit zone of a tier (`zone` lines in `maps/crystals.txt`: b, a, s): boulders (`func_detail`, they stay) with chunky ore out of their upper faces, each boulder's ore its own `func_deposit`; props round them and a rock patch, one `func_illusionary` without hulls. Placement avoids crystals already placed, not the room's rock: a zone near a wall or toe may need a smaller `radius` (the overlap check says so) |
 | `room … supports=mouths\|all [mouth=2] [every=64]` | Steel sets: `mouths` for `mouth` rounds at each end meeting another room, `all` the whole drift; about `every` apart, spread inside each round. Arch: yielding sets on an 8-facet curve with four clamps and base plates; flat: flat-top sets with lagging bars on the back. 8 or more off the rock, in their own `func_detail` with `zhlt_noclip 1` (the lining keeps the player off the rock) |
 | `supports ROOM from=A to=B [every=64] [fault=1]` | A zone of sets, distances from the room's low end. `fault=1` is a fault across the drift: the rock always steps in and the roof drops, every face there is `faultrock`, and a drip plays at its middle |
 | `ramp x0 y0 z0 x1 y1 z1 dir=+x` | A sloped floor, one wedge rising from z0 to z1 along `dir`; a profile's wall steps stand on it |

@@ -5225,7 +5225,7 @@
 }
 {
 "classname" "trigger_changelevel"
-"map" "shaft1"
+"map" "mines2"
 "landmark" "lm_in"
 "targetname" "cl_in"
 {
@@ -5353,7 +5353,7 @@
 }
 {
 "classname" "trigger_changelevel"
-"map" "shaft1"
+"map" "dark1"
 "landmark" "lm_old"
 "targetname" "cl_old"
 {

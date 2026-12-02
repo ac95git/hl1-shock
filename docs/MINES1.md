@@ -19,6 +19,16 @@ the no-entry gate → east along the ledge to the dry, suit and pick from the op
 inner shut behind before the outer opens → `shaft1`. Later: out through the gate → the sample hoist takes the Heart up its pipe →
 dry, kit handed in → cage button → up → end text.
 
+**Since the world grill (2026-12-02, `docs/WORLD.md`, kept local):** `mines1` is **the modern elite
+mine**, the gate to the deep. The player arrives already suited, by the cage from a new map before it
+(the mine gate, where the suit room is); the dry loses the suit and becomes the elite miners' room, the
+lockers kept. The chapter ends back here, the Sample
+handed in at the hoist under security's eyes and the experiment watched on a monitor. Its signs of
+people: order, inventory, the suit room, the quota scale and lift, company posters; security,
+technicians and elite miners in suits. The sequence above still reads the old cold open and changes at
+the map's next session. **New room, from `mines2`'s grill:** an **explosives room** where the player
+takes the satchels for the face.
+
 **Gates.** All hard: the airlock's inner door on the suit's master; the outer door only once the inner one has shut; the
 old-workings gate only from behind; the cage button after the hand-in.
 
@@ -49,6 +59,11 @@ moving as one, bucket, rim and bail, and a tube of its own through the roof (`SK
 cage's, so it rises into the shaft and not the rock.
 
 ### Fix level transition
+
+**Done 2026-12-02, without `shaft1`:** `cl_in` now changes to `mines2`, whose `TRANSIT` mirrors this
+one about `lm_in`; `cl_old` to `dark1` (a stub until its grill), whose `END` mirrors `OLDWAY` about
+`lm_old`. Only the two `map` keys changed in `mines1.map`. The note below is the old plan, kept for
+the record.
 
 Both `trigger_changelevel`s target `shaft1`, which has no matching landmarks yet, so the transition
 fails today. The retune of `shaft1` is the fix: its station rooms go (`CAGE` to `GALLERY`), a west
