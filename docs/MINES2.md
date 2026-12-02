@@ -89,8 +89,9 @@ rock bolts and mesh next. The haulage way's sets are flat-topped, every 48 with 
 The first sketch's layout in the sections settled on strips 3–6: the haulage way `profile=flat` 224 × 176
 with steel at its mouths and one fault a leg (HAUL_1, LEG_2, LEG_3, LEG_4); every side road a skinned arch
 (`skin=24`, triangle pieces for the vertex tool, no steel); spill (`toe=both`) along the wall feet; the
-bends vaults; the ramps real slopes; the track down the haulage's centre, transit to the face, at mines1's
-96 gauge, with `path_track`s `MAIN_00`..`MAIN_09` (no working train: wagons are props from prefabs).
+bends vaults; the ramps real slopes; the track down the haulage's centre, transit to the face, at gauge 36
+(about 900 mm; 2026-12-02, was mines1's 96, "a bit too large and unrealistic"; mines1 follows, tried in
+the copy `maps/mines1_track.map`), with `path_track`s `MAIN_00`..`MAIN_09` (no working train: wagons are props from prefabs).
 Changes from the first sketch: B ends in a rubble slope instead of timber sets and fill (timber sets in a
 tight drift are in the backlog with the steel); the working face and A's face are the drifts' own dead
 ends; C's mesh hangs at the raise's foot. Compiled clean on the first try: no leak, clipnodes 42 %,
@@ -228,7 +229,28 @@ clipnodes 54 %.
 **Set aside:** the missing man (the worried line comes out of the face scene until he returns); whose
 the quake was.
 
+## Lamps — grilled and built 2026-12-02
+
+**Every working light comes from a fixture the player can see.** The exceptions: the crystals' own amber
+(the chamber, the face's cracks, the sump) and dim fills, 40 or under, named `fill_…`, only where a spot
+would not read. The fixture is a caged bulkhead lamp in brushes (`greybox.py`'s `lamp` line: body, lens,
+cage, about 12 × 8; steel, or timber in the old era), with a `light` 16 in front of the lens doing the
+lighting (warm 255 220 170; 170 in the haulage, 100–130 in the side roads) and the lens glowing on its
+own at 50. Placement: in the haulage on the **left-hand wall walking in**, ~384 apart, 88 over the floor;
+in a side road at the crown, hung from the cable's tee; dead ends dark. **B is abandoned:** one dead
+old lamp, its cable ending loose at the mouth, and `fill_b` so the fall reads. The cable (`cable` line)
+runs transit to face 100 over the floor, 2 × 2 on brackets every 128, sagging 3 between them; a **junction
+box** (10 × 10 × 12) at every turn, drop and split, with an arm to the rock; branches cross the roof to
+the south roads; every lit lamp has a tee box and a lead. The lens is a placeholder (ART_DEBT.md, "The
+mine's lamps"). The gauge-36 sketch before the lamps is backed up in
+`E:\Projects\hl-materials\maps\backup\mines2-2026-12-02\`.
+
+**The hum** was a one-shot: `alien_hollow.wav` has no loop cue, so it played once at load. It is
+`alien_powernode.wav` now, at the same three points and volumes.
+
 ## Open
 
+- Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
-- A narrow gauge for side-road track, if ever (96 fills a side road's floor).
+- Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.
+- The loco and the wagons rescaled to gauge 36 (Andrei's), rail tops 11 above the floor.

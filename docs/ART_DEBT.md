@@ -1275,7 +1275,9 @@ the pillars to it. None is built yet. The textures are TEXTURE_THEME.md's own sl
 
 ### Current stand-ins
 - **The Sample**: `models/crystal.mdl`, Xen scenery, through `item_heart`.
-- **The hum**: none planned; `ambience/alien_hollow.wav` is the chamber's only sound today.
+- **The hum**: `ambience/alien_powernode.wav` at the three hum points, since 2026-12-03. It was
+  `alien_hollow.wav`, which has no loop cue: an `ambient_generic` played it once at load and was silent
+  after. A replacement must carry a loop cue (docs/SOUND_WORKFLOW.md).
 - **The beams**: stock `env_beam` and `env_sprite` sprites, amber.
 
 ### What's wrong with them
@@ -1289,3 +1291,26 @@ that can be laid one per level and overlap, and a hard stop for the beams breaki
 
 ### Done when
 The Sample has a model and an Icon, and the hum is heard from −128 down and dies with the beams.
+
+## The mine's lamps — the lens
+
+### Scope
+The caged bulkhead lamps that light `mines2` (docs/MINES2.md, "Lamps"), laid by `greybox.py`'s `lamp`
+line: a lit lens and a dead one.
+
+### Current stand-ins
+- **Lit lens**: stock `~LIGHT3B`, glowing at 50 through one `light_surface` in the map (lights.rad has
+  no live entries).
+- **Dead lens**: stock `GLASS_DARK`.
+
+### What's wrong with them
+`~LIGHT3B` is a lab ceiling panel; at 8 × 6 it reads as a white smear, not a lamp's glass.
+
+### What to look for
+`mn_lamp`: a small warm lens behind a wire guard's shadow, painted at its final size (8 × 6 is the face;
+16 × 16 is enough), and `mn_lamp_dead`, the same glass unlit and grimed. Both in
+`E:\Projects\hl-materials\textures\wad\`, named by TEXTURE_THEME.md's prefix rule.
+
+### Done when
+`LENS` and `DEADLENS` in `greybox.py` name the two textures and the map's `light_surface` points at
+`mn_lamp`.

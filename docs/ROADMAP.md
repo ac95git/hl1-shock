@@ -463,6 +463,11 @@ including the muzzle-flash asymmetry that makes a naive generalisation exactly b
 [Deliberately not generalised](PERCEPTION.md#deliberately-not-generalised). Marked for review, not for
 building.
 
+**Shooting a lamp out.** Since 2026-12-02 the mines are lit only by lamps the player can see (MINES2.md,
+"Lamps"), so a lit pool always has a visible source, and putting it out is the obvious verb for a predator.
+It would need the lamp as an entity that breaks (its `light` on a targetname, switched off) and a
+measure of how dark the spot then gets. Noted in the lamps grill, not designed.
+
 ### Open questions
 
 - **Stealth is optional everywhere, with declared exceptions, and nothing is unwinnable head-on**

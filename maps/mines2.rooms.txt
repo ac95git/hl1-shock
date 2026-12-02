@@ -4,7 +4,8 @@
 # SECOND SKETCH, 2026-11-23: the first sketch's layout (walked: proportions right, tunnels too big)
 # in the sections settled on test strips 3-6 (docs/MAP_WORKFLOW.md, "Drifts and supports"):
 #   the haulage way  profile=flat, 224 x 176; steel at its mouths and at one fault a leg; spill along
-#                    both wall feet; the track down its centre (mines1's gauge, 96)
+#                    both wall feet; the track down its centre (gauge 36, about 900 mm,
+#                    since 2026-12-02; was mines1's 96)
 #   the side roads   profile=arch skin=24: the box is the arch + 48 wide, + 24 tall; a triangle skin
 #                    for the vertex tool; no steel (backlog); spill along both feet
 #   bends            profile=vault; the ramps are real slopes (ramp), no spill
@@ -52,7 +53,7 @@ room B_ROAD     -2944  112    0 -2752  896  160 profile=arch skin=24 jitter=8
 ramp -2912 640 0 -2784 896 72 dir=+y tex=-0TNNL_RCK1
 # The old line: a severed stub from B's mouth to the fall, cut where the main line was relaid.
 # No spill in B: the track bed takes the floor (docs/TEXTURE_THEME.md, "Two eras").
-track OLD -2848 112 0 -2848 624 0 era=old
+track OLD -2848 112 0 -2848 624 0 era=old gauge=36
 
 # D: the pump room south over its sump; the drift beyond it under water
 room PUMPWAY    -2432 -320    0 -2240 -112  160 profile=arch skin=24 toe=both
@@ -109,7 +110,7 @@ room CHAMBER     2112 -2688 -192  3136 -1664  832 tex=XENO_16B profile=geode sid
 # The track: the haulage way's centre line, transit to the face. No working train in mines2;
 # wagons are props, pasted by hand from prefabs. The path_tracks are laid all the same.
 # ---------------------------------------------------------------------------
-track MAIN -3392 0 0  -2048 0 0  -1792 0 -64  -256 0 -64  -128 -128 -64  -128 -640 -128  -128 -2048 -128  0 -2176 -128  256 -2176 -192  1792 -2176 -192
+track MAIN -3392 0 0  -2048 0 0  -1792 0 -64  -256 0 -64  -128 -128 -64  -128 -640 -128  -128 -2048 -128  0 -2176 -128  256 -2176 -192  1792 -2176 -192 gauge=36
 
 # ---------------------------------------------------------------------------
 # The ends: mines1 behind, the dark map ahead
@@ -145,7 +146,7 @@ crystals cluster 1152 -1104 -96 normal=-x seed=4
 brushent func_illusionary 1148 -1040 -128 1152 -976 -64 tex=mn_fault
 point xen_hair 1080 -1128 -128
 # The hum starts on this level (placeholder sound: ART_DEBT, "mines2's node").
-point ambient_generic -128 -1344 -80 message=ambience/alien_hollow.wav health=2 spawnflags=4 targetname=hum
+point ambient_generic -128 -1344 -80 message=ambience/alien_powernode.wav health=2 spawnflags=4 targetname=hum
 
 # ---------------------------------------------------------------------------
 # Level -192: the walls shot through. Clusters at the fault and over the last 200 before the face;
@@ -165,7 +166,7 @@ crystals tuft    1708 -2176 -24  normal=-z seed=6
 crystals shard   1500 -2252 -192 seed=7
 crystals shard   1760 -2100 -192 seed=8
 point xen_plantlight 1158 -2092 -192
-point ambient_generic 1024 -2176 -100 message=ambience/alien_hollow.wav health=4 spawnflags=4 targetname=hum
+point ambient_generic 1024 -2176 -100 message=ambience/alien_powernode.wav health=4 spawnflags=4 targetname=hum
 
 # ---------------------------------------------------------------------------
 # The lessons
@@ -277,7 +278,7 @@ point env_sprite 2624 -2176 -112 targetname=sample_glow model=sprites/glow01.spr
 point xen_spore_small 2280 -2400 -192
 point xen_spore_medium 2944 -2400 -192
 point xen_spore_small 2944 -1952 -192
-point ambient_generic 2624 -2176 200 message=ambience/alien_hollow.wav health=8 spawnflags=8 targetname=hum
+point ambient_generic 2624 -2176 200 message=ambience/alien_powernode.wav health=8 spawnflags=8 targetname=hum
 
 # The collapse, scripted (docs/MINES2.md): the beams break, the glow and the chamber's light die,
 # the hum stops dead, the shake, the fade to black that holds; in the black, the change to dark1,
@@ -301,37 +302,60 @@ point light_surface 1200 -2176 -60 convertto=light _light="255 180 70 140" _tex=
 # Lights: working light, warm, about every 384 down the haulage way, dimmer in the side roads.
 # Placeholders: the light-needs-a-prop rule is still to be grilled.
 # ---------------------------------------------------------------------------
-light -3584 0 120 255 220 170 170
-light -3200 0 120 255 220 170 170
-light -2816 0 120 255 220 170 170
-light -2432 0 120 255 220 170 170
-light -1920 0 90 255 220 170 160
-light -1600 0 56 255 220 170 170
-light -1216 0 56 255 220 170 170
-light -832 0 56 255 220 170 170
-light -448 0 56 255 220 170 170
-light -128 0 100 255 230 200 180
-light -128 -384 30 255 220 170 160
-light -128 -896 -8 255 220 170 170
-light -128 -1280 -8 255 220 170 170
-light -128 -1664 -8 255 220 170 170
-light -128 -2176 40 255 230 200 180
-light 128 -2176 -40 255 220 170 160
-light 448 -2176 -72 255 220 170 170
-light 832 -2176 -72 255 220 170 170
-light 1216 -2176 -72 255 220 170 170
-light 1600 -2176 -72 255 220 170 170
-light 1920 -2176 -80 255 230 200 200
-light -2848 320 90 255 220 170 110
-light -2848 600 80 255 210 150 90
-light -2336 -220 90 255 220 170 110
-light -2336 -576 150 255 220 170 140
-light -1248 400 20 255 220 170 110
-light -1248 800 20 255 220 170 110
-light -1248 1200 20 255 220 170 130
-light -704 -220 20 255 220 170 100
-light -640 -1440 -50 255 220 170 110
-light -1088 -1440 -50 255 220 170 110
-light -1440 -1440 -50 255 220 170 130
-light 320 -1088 -50 255 220 170 110
-light 704 -1088 -50 255 210 150 90
+
+# ---------------------------------------------------------------------------
+# Lamps (grilled 2026-12-02): every working light comes from a fixture the player can see. Caged
+# bulkhead lamps on the left-hand wall walking in, every ~384, 88 over the floor; one at the crown
+# of a side road; B's are dead, old; dead ends dark. A cable from the transit to the face on
+# brackets every 128, 100 over the floor; branches into the side roads at their mouths, crossing the
+# roof to the south ones. The lens glows on its own (light_surface below), the light does the work.
+# Fills, where a spot would not read, are named fill_ and kept at 40 or under.
+# ---------------------------------------------------------------------------
+point light_surface -3584 100 88 convertto=light _light="255 220 170 50" _tex=~LIGHT3B
+
+# The main cable: transit, HAUL_1, RAMP_1, down to LEG_2, round BEND_2, RAMP_2, down to LEG_3, round
+# BEND_3, RAMP_3, down to LEG_4, and up into the face.
+cable MAIN -3700 100 100  -3400 100 100  -3400 84 100  -1800 84 100  -1800 84 36  -44 84 36  -44 -632 36  -44 -632 -28  -44 -2092 -28  248 -2092 -28  248 -2092 -92  1800 -2092 -92  1800 -2092 -76  1800 -2012 -76  2020 -2012 -76
+
+# The branches. North mouths straight in; south mouths over the roof. B's ends loose at its mouth.
+cable B_FEED   -2848 84 100  -2848 84 118  -2848 140 118  -2848 140 90 side=up
+cable D_FEED   -2336 84 100  -2336 84 134  -2336 -92 134  -2336 -92 118  -2336 -336 118  -2336 -336 148  -2140 -336 148  -2140 -504 148 side=up
+cable WF_FEED  -1248 84 36  -1248 84 50  -1248 1124 50 side=up
+cable C_FEED   -704 84 36  -704 84 70  -704 -92 70  -704 -92 50  -704 -240 50 side=up
+cable E_FEED   -44 -1088 -28  344 -1088 -28 side=up
+cable A_FEED   -44 -1440 -28  -44 -1440 6  -220 -1440 6  -220 -1440 -14  -1404 -1440 -14 side=up
+
+# The haulage, left wall.
+lamp -3584 110 88 wall=+y
+lamp -3200 90 88 wall=+y
+lamp -2720 90 88 wall=+y
+lamp -2400 90 88 wall=+y
+lamp -1920 90 88 wall=+y
+lamp -1600 90 24 wall=+y
+lamp -1408 90 24 wall=+y
+lamp -832 90 24 wall=+y
+lamp -448 90 24 wall=+y
+lamp -128 110 24 wall=+y
+lamp -30 -384 24 wall=+x
+lamp -30 -920 -40 wall=+x
+lamp -30 -1280 -40 wall=+x
+lamp -30 -1664 -40 wall=+x
+lamp 128 -2080 -40 wall=+y
+lamp 448 -2080 -104 wall=+y
+lamp 832 -2080 -104 wall=+y
+lamp 1280 -2080 -104 wall=+y
+lamp 1600 -2080 -104 wall=+y
+lamp 1920 -2004 -104 wall=+y
+
+# The side roads, at the crown.
+lamp -2336 -216 98 wall=+z bright=110
+lamp -2132 -480 136 wall=+x bright=140
+lamp -1248 600 30 wall=+z bright=110
+lamp -1248 1100 30 wall=+z bright=130
+lamp -704 -216 30 wall=+z bright=100
+lamp 320 -1088 -48 wall=+z bright=110
+lamp -700 -1440 -34 wall=+z bright=110
+lamp -1380 -1440 -34 wall=+z bright=130
+# B: abandoned. Its lamp is dead; one fill lets the fall read.
+lamp -2848 400 100 wall=+z era=old lit=0
+light -2848 600 60 255 200 150 35 targetname=fill_b
