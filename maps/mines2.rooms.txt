@@ -143,7 +143,7 @@ solid 1024 -1104 -96 1136 -1072 -80 tex=METAL_WALL04
 brushent func_illusionary 1148 -1136 -128 1152 -1072 -56 tex=XENO_MUC1A
 crystals cluster 1152 -1104 -96 normal=-x seed=4
 brushent func_illusionary 1148 -1040 -128 1152 -976 -64 tex=mn_fault
-point xen_hair 1096 -1104 -128
+point xen_hair 1080 -1128 -128
 # The hum starts on this level (placeholder sound: ART_DEBT, "mines2's node").
 point ambient_generic -128 -1344 -80 message=ambience/alien_hollow.wav health=2 spawnflags=4 targetname=hum
 
@@ -164,7 +164,7 @@ crystals cluster 1728 -2076 -130 normal=-y seed=5
 crystals tuft    1708 -2176 -24  normal=-z seed=6
 crystals shard   1500 -2252 -192 seed=7
 crystals shard   1760 -2100 -192 seed=8
-point xen_plantlight 1150 -2120 -192
+point xen_plantlight 1158 -2092 -192
 point ambient_generic 1024 -2176 -100 message=ambience/alien_hollow.wav health=4 spawnflags=4 targetname=hum
 
 # ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ point ambient_generic 1024 -2176 -100 message=ambience/alien_hollow.wav health=4
 # of them, props round them. Lesson 1 an a-tier zone on the crystal rock at the drift's end, lesson 2
 # a b-tier at A's end. Crystal rock round lesson 1 carries a few more prop crystals on the floor.
 deposit a -1248 1250 -64 seed=1 radius=36 count=3,4
-point monster_miner -1248 1200 -60 angles="0 90 0" targetname=wf_miner
+point monster_miner -1248 1172 -60 angles="0 90 0" targetname=wf_miner
 crystals tuft  -1310 800 -64 seed=1
 crystals shard -1190 1000 -64 seed=2
 crystals tuft  -1300 1180 -64 seed=3
@@ -274,7 +274,7 @@ point env_beam 2832 -2384 340 targetname=beams LightningStart=ray_se LightningEn
 point env_beam 2416 -1968 340 targetname=beams LightningStart=ray_nw LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
 point env_beam 2832 -1968 340 targetname=beams LightningStart=ray_ne LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
 point env_sprite 2624 -2176 -112 targetname=sample_glow model=sprites/glow01.spr rendermode=5 renderamt=180 rendercolor="255 170 60" scale=1.5 spawnflags=1
-point xen_spore_small 2304 -2400 -192
+point xen_spore_small 2280 -2400 -192
 point xen_spore_medium 2944 -2400 -192
 point xen_spore_small 2944 -1952 -192
 point ambient_generic 2624 -2176 200 message=ambience/alien_hollow.wav health=8 spawnflags=8 targetname=hum
