@@ -91,7 +91,7 @@ in-memory copy and the edit vanishes without a word — which is exactly how fou
 Under `hl-tools/map/`, in the tools repo `E:\Projects\hl-tools` since 2026-12-02 (its README is the
 catalogue; machine paths in its `config.toml`). Run from this repo's root as
 `python ../hl-tools/map/<tool>.py`. Python 3, Pillow for the plan. The one-shot generators are in
-`hl-tools/archive/`. **The Map Planner** in the tools app (`python ../hl-tools/app/main.py`) shows a
+`hl-tools/archive/`. **The Map Planner** in the tools app (`..\hl-tools\hl-tools.bat`) shows a
 spec's plan, its rooms and the notes on it — see [Planning in the app](#planning-in-the-app).
 
 | Tool | Does |
@@ -147,7 +147,9 @@ The loop:
 2. **2D plans before the map.** `greybox.py SPEC --plan OUT.png` draws the plan with no `.map` written,
    one picture per storey (`--cuts`, `--band`). Andrei reads the plans and says what moves; the spec
    changes; the plans are redrawn. As many rounds as it takes. Nothing here costs more than editing a
-   text line, and **no `.map` is generated until Andrei agrees the plans.**
+   text line, and **no `.map` is generated until Andrei agrees the plans.** Since 2026-12-02 the rounds
+   happen in the Map Planner ([Planning in the app](#planning-in-the-app)): he reads the plan there and
+   pins notes on it; the agent answers in the notes and changes the spec; the page redraws.
 3. **The map once the plans are agreed.** `greybox.py SPEC maps/<name>.map`, copy to `topmod/maps/`,
    CSG and BSP, walk it fullbright. Layout faults found on foot go back to the spec, and the map is
    regenerated: the editor has not opened yet.
@@ -184,6 +186,26 @@ its own thickness, which is how a 16-unit cage floor rises 448. **`mines1` is th
 designed in five rounds of the plan, one picture per tier (`--band`), generated and sealed the same day;
 its two leaks were a point entity in the rock above a low room's ceiling and a landmark on the floor plane
 at z 0, so logic entities go inside a room's air and a landmark 16 up.
+
+### Planning in the app
+
+Grilled and built 2026-12-02. **The Map Planner** is a page of the tools app
+(`E:\Projects\hl-tools\hl-tools.bat`; what it shows is in that repo's README). It lists every
+`maps/*.rooms.txt`, builds the chosen one with `greybox.py` in memory, and draws it: zones coloured by
+floor level, walls sectioned at each zone's own floor + 40, steel, rails, the track, entities and
+notes. Clicking a zone opens its inspector — what it is, how big, how built, what it connects to, what
+is in it, which textures it shows with their theme slots, and what the generator warns about it.
+
+- **It views and discusses; it does not edit.** The spec is the agent's to write, as step 1 says.
+  Dragging rooms was considered and left for later, if notes turn out not to be enough.
+- **Notes live in `maps/<name>.notes.json`**, beside the spec, and are committed with it: threads
+  pinned to a room (its name plus an offset, so a pin follows the room when the spec moves it), each
+  open or resolved. When Andrei says there are notes, the agent reads the file, changes the spec, and
+  replies in the same thread as `{"by": "agent", ...}`; Andrei resolves. Resolved threads stay, the
+  record of why a room is where it is.
+- **New map** in the app writes the grill's answers (step 0) as `docs/<NAME>.md` and a one-room spec,
+  for the agent to write the layout from.
+- **The PNG plan stays**: `greybox.py --plan` is still how the agent looks at a spec from the terminal.
 
 ### The grammar
 
