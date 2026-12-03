@@ -15,7 +15,7 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 
 **The blast**
 
-1. Grill the face's layout and scene: the crew's marks, where they run, the safe spot, the gas's extent. A, G
+1. Grill the face's layout and scene: the crew's marks, where they run, the safe spot, the gas's extent. The walk left blood on the floor after the blast: check whether a crew member was killed. A, G
 2. A wall-mounted satchel: placed like the tripmine, fired by the satchel's remote, firing a target on placement. A, code, M
 3. The crew's lines: before (the radius, the risks), on placement (the run), after (too large, the gas). A, S
 4. The crew's scripts: talk, then run to their marks when the charge is placed. A, M
