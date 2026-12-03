@@ -97,8 +97,7 @@ The layout in the settled sections: the haulage way `profile=flat` 224 × 176 wi
 and one fault a leg (HAUL_1, LEG_2, LEG_3, LEG_4); every side road a skinned arch (`skin=24`, triangle
 pieces for the vertex tool, no steel); spill (`toe=both`) along the wall feet; the bends vaults; the
 ramps real slopes; the track down the haulage's centre, transit to the face, at gauge 36 (about 900 mm;
-mines1's 96 was "a bit too large and unrealistic"; mines1 follows, tried in the copy
-`maps/mines1_track.map`), with `path_track`s `MAIN_00`..`MAIN_09` (no working train: wagons are props
+mines1's 96 was "a bit too large and unrealistic"; mines1 followed on 2026-12-04), with `path_track`s `MAIN_00`..`MAIN_09` (no working train: wagons are props
 from prefabs). B ends in a rubble slope; the working face and A's face are the drifts' own dead ends;
 C's mesh hangs at the raise's foot.
 

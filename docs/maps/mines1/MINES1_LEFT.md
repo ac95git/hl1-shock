@@ -42,7 +42,7 @@ session, **L** more than one. The full Why of each row is in [MINES1_LEFT_ag.md]
 
 14. Lamps on a cable, every working light from a lamp the player can see, as in `mines2`; the walk of 2026-12-03 went dark at the corner by the grated wall, the climb to the suit and the suit room. M, S
 15. The textures to the theme (`mn_`); `OUT_RK3` and `OUT_GRVL1` out. M, S
-16. Track at gauge 36, with the loco and wagons rescaled. M, S
+16. The loco and wagons rescaled to the track's gauge 36. M, S
 17. Rock sculpting, the cage landing first, then the yard. L
 
 **The rooms still unshaped** — sessions 3–4 the dry, 5 the lab and hoist, 7 lamp room, bin and

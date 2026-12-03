@@ -59,7 +59,7 @@ the suit room at 1:12–1:21) are row 14's; the cycle button's Prompt is row 9.
 | --- | --- | --- | --- | --- |
 | 14 | **Lamps on a cable**, every working light from a lamp the player can see, as in `mines2` | `mines2` is lit that way since 2026-12-02 and walked well; `mines1` has 51 bare `light`s | M | S |
 | 15 | **The textures to the theme**: the modern elite mine in `mn_` textures; `OUT_RK3` and `OUT_GRVL1` out | [TEXTURE_THEME.md](../TEXTURE_THEME.md); the two maps meet at the airlock and should read as one mine | M | S |
-| 16 | **Track at gauge 36**, from the trial `mines1_track.map`, with the loco and wagons rescaled | `mines2`'s track is 36; `mines1`'s is 96, "too large and unrealistic" | M | S |
+| 16 | **The loco and wagons rescaled** to gauge 36 | The track went to 36 on 2026-12-04 (the trial's rails carried in, `mines1_track.map` discarded); the loco and wagons are still sized for 96 | M | S |
 | 17 | **Rock sculpting**, the cage landing first, then the yard | Item 8 of the 2026-10-02 list; sessions 16–17 | L | 2026-10-02 |
 
 ## The rooms still unshaped
