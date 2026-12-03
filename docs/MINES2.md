@@ -81,7 +81,10 @@ on three test strips (`maps/striptest*.rooms.txt`), at about 40 units to the met
 - **Junctions and bends:** `profile=vault`, rising above the drifts' crowns. To be revised (Andrei).
 - **Ramps:** real slopes (`ramp`), not steps.
 
-## Supports — settled 2026-11-22
+## Supports — settled 2026-11-22, reopened 2026-12-03
+
+*Reopened by the walk of 2026-12-03 (below): the steel curves exactly as the rock does, which looks
+unnatural. To be grilled again.*
 
 Built supports, not rock pillars (those are a room-and-pillar working; not here). Steel only where the
 rock needs it, which gives it its value: **two rounds at each mouth and junction, and faults** (the
@@ -158,7 +161,7 @@ crystals that heal the Nihilanth. **Amber is the crystal; green is kept for tele
 green the player sees is the swap. Needs code: a *float* spawnflag on the item (every `CItem` drops to
 the floor at spawn, `dlls/items.cpp:91`), and a slow turn or pulse.
 
-**The blast.** The player brings **satchels from `mines1`'s explosives room**, places them on the face,
+**The blast** (*redesigned on the walk of 2026-12-03, below*). The player brings **satchels from `mines1`'s explosives room**, places them on the face,
 draws back with the crew and **fires them himself** at the foreman's word: the game's first catastrophe
 by his hand. The crew stay outside: no suits, and past the face the radiation is high. The face is a
 `func_breakable` at **100 HP** (a satchel does 150, `sk_plr_satchel`) until a *blast-only* flag
@@ -254,8 +257,60 @@ mine's lamps"). The gauge-36 sketch before the lamps is backed up in
 **The hum** was a one-shot: `alien_hollow.wav` has no loop cue, so it played once at load. It is
 `alien_powernode.wav` now, at the same three points and volumes.
 
+## The walk of 2026-12-03
+
+Andrei played `mines1` into `mines2` through the airlock and on to `dark1`
+(`2026-12-03 21-23.mkv`, 4:57; mines2 from about 2:05, at the airlock's door). The seam, the lamps,
+lessons 1 and 2, the −192 level and the chamber's look all worked; the Sample is taken at 4:47, and
+the quake, the blackout and the change to `dark1` all fire. **Overall: "the tone feels kind of
+Quake 2, which is not a bad thing."** What he decided:
+
+**The blast is redesigned** (replaces *The blast* above where they differ). In the walk the crew stood
+at the face, nobody spoke, and the player blew himself up (67 → 51) with blood on the floor after.
+
+- **The satchel is mounted on a wall like the tripmine** (the sticky charge *The blast* had as "later"
+  is now the plan).
+- **The area is redesigned**: the allies are far too close to the blast.
+- **Each NPC gets a script**: they talk, then **run once the satchel is placed**. Their lines say what
+  the blast radius is and what the risks are.
+- **The blast lights the mine's gas** and sets off a second, bigger blast, like the vanilla one where
+  the HECU soldier places a satchel to blow up Gordon. **The player must back off quickly or be in a
+  safe spot.** Afterwards the crew comment on it: unexpectedly large, the gas in the area.
+
+**Side road B, the old drift, doesn't sell the story.** It was too dark to read the fall.
+
+- Make it a bit longer, light it slightly or with a flicker.
+- **A blockage 10–20 m in** (400–800 units): a fence with a fence door, a lock and signs.
+- **Past the blockage, make it uncomfortable to look at or to be in.**
+
+**The large crystals and the Sample scene need work.**
+
+- **The Sample needs the right look**: both a crystal and a rare artifact.
+- **Several scenarios are to be grilled.** Scenario 1: the Sample is mined as **the tip of a bigger
+  crystal**, whose base looks too sturdy to break. The player reaches it by climbing **small floating
+  platforms**. When the quake comes, **the ground he stands on at the top crumbles**, he falls and
+  loses consciousness (in place of the blackout where he stands).
+
+**The whole map.**
+
+- **The walls are to be fixed.**
+- **The supports are to be grilled again.** The steel sets (his "resistance structures") curve exactly
+  as the rock does, which looks unnatural. This reopens *Supports* above.
+- **The tunnels are to be made more complex.** Today each one is a straight line with a point of
+  interest at the end.
+
+Seen in the recording, not commented on: the near-black stretches at 3:06–3:09 and 3:24–3:27 (a
+junction and the ramp down), and the drift back from lesson 2; the pump room's sump water is green, not
+the amber the node wants; the rock-to-`XENO_14` edge shows at 3:15–3:21; lesson 1's miner speaks of
+the old drift rather than telling the player to take a sample; something with four thin legs stood by a
+lit doorway in the chamber wall at 4:21; the chamber floor is a flat field; and the Crew's talk trips
+`ASSERT(pszSentence != nullptr)` (`dlls/subs.cpp:445`) on screen, since `CCrew::TalkInit` nulls the
+sentence groups the base talk code still plays.
+
 ## Open
 
+- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' complexity, the
+  blast's layout and its lines.
 - Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
 - Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.
