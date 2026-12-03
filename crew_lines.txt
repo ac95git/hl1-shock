@@ -1,4 +1,4 @@
-// crew_lines.txt -- what the Crew say (docs/ROADMAP.md, "The Crew").
+// crew_lines.txt -- what the Crew say (docs/design/ROADMAP.md, "The Crew").
 //
 // The repo copy is the source of truth.  Copy it to the mod directory by
 // hand after every change, like records.txt.  It is read by the server

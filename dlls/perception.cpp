@@ -2,7 +2,7 @@
 *
 *	Perception -- Concealment, Suspicion, and the Perception Profile.
 *
-*	See perception.h for the model in a paragraph, docs/PERCEPTION.md for the
+*	See perception.h for the model in a paragraph, docs/monsters/PERCEPTION.md for the
 *	whole of it, and docs/adr/0009-suspicion-gates-the-relationship-bits.md for
 *	why the gate sits where it does.
 *
@@ -91,7 +91,7 @@ void CBaseMonster::SuspicionJump(float flValue)
 }
 
 //=========================================================
-// SuspicionNoticePropagate -- 5e, the captain's channel (docs/PERCEPTION.md,
+// SuspicionNoticePropagate -- 5e, the captain's channel (docs/monsters/PERCEPTION.md,
 // "The captain's channel", built 2026-09-20).  Called on the member whose own
 // meter just crossed suspicion_notice.  Its leader lifts every living member
 // below the line up to it -- a lift, never a lowering, through SuspicionJump
@@ -202,7 +202,7 @@ float CBaseMonster::ConcealmentOf(CBaseEntity* pTarget)
 	// --- Light -------------------------------------------------------------
 	// Wired from the first commit and deliberately not dominant: vanilla maps
 	// are lit for readability rather than for hiding, so this term does almost
-	// nothing until there are maps with dark places in them (docs/ROADMAP.md,
+	// nothing until there are maps with dark places in them (docs/design/ROADMAP.md,
 	// Maps).  The muzzle flash arrives free -- CBasePlayer::Illumination()
 	// already folds m_iWeaponFlash in, so firing in the dark lights the player
 	// for about a second and nothing here has to know that.
@@ -294,7 +294,7 @@ bool CBaseMonster::UpdateSuspicion(CBaseEntity* pTarget)
 	// anything, so everything downstream of acquisition is byte-for-byte the
 	// base game.  Dropping an enemy is de-escalation, which is deferred to the
 	// post-aggro step along with the rest of the combat work -- see
-	// docs/ROADMAP.md.  The meter must not quietly become a give-up timer under
+	// docs/design/ROADMAP.md.  The meter must not quietly become a give-up timer under
 	// a monster that is actively being shot at.
 	if (m_hEnemy != NULL && m_hEnemy->IsPlayer())
 	{
@@ -387,7 +387,7 @@ bool CBaseMonster::UpdateSuspicion(CBaseEntity* pTarget)
 }
 
 //=========================================================
-// PerceptionOnKilled -- the cost of a kill.  docs/PERCEPTION.md, "Death,
+// PerceptionOnKilled -- the cost of a kill.  docs/monsters/PERCEPTION.md, "Death,
 // witnesses, and the Disturbance".
 //
 // Player-dealt kills only, for the same reason the damage rule and the gate

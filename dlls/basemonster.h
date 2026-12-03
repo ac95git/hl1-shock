@@ -115,7 +115,7 @@ public:
 
 	// Suspicion -- this monster's own belief that the player is there, 0 to 1.
 	// The only state the perception model adds, and it is saved: a quickload
-	// must not be a "calm everyone down" button.  See docs/PERCEPTION.md.
+	// must not be a "calm everyone down" button.  See docs/monsters/PERCEPTION.md.
 	float m_flSuspicion = 0.0f;
 	float m_flSuspicionTime = 0.0f; // when the meter was last advanced
 
@@ -207,7 +207,7 @@ public:
 	// every save load and would have to be added to the save table to fix.
 	virtual bool CanBackstab() { return true; }
 
-	// Perception -- see docs/PERCEPTION.md part 2 and
+	// Perception -- see docs/monsters/PERCEPTION.md part 2 and
 	// docs/adr/0009-suspicion-gates-the-relationship-bits.md.
 	//
 	// GetPerceptionProfile is a virtual for the same two reasons CanBackstab
@@ -240,13 +240,13 @@ public:
 
 	// The captain's channel (5e).  Called by UpdateSuspicion on the member
 	// whose meter just crossed the notice line; its squad leader, if any,
-	// lifts every other member to that line and speaks.  docs/PERCEPTION.md.
+	// lifts every other member to that line and speaks.  docs/monsters/PERCEPTION.md.
 	void SuspicionNoticePropagate();
 
 	// The cost of a kill.  Called from Killed for player-dealt deaths only:
 	// every hostile with a meter that can see THIS (the victim) becomes a
 	// witness, and the death spot enters the sound list as a Disturbance
-	// unless the killer's Silent Kill applies.  docs/PERCEPTION.md.
+	// unless the killer's Silent Kill applies.  docs/monsters/PERCEPTION.md.
 	void PerceptionOnKilled(entvars_t* pevAttacker);
 
 	// The Search.  Called from GetSchedule in IDLE and ALERT when a
@@ -406,7 +406,7 @@ public:
 	// false for a hit the player's Shield turned away, a Last Stand window, or
 	// a thing that does not take damage at all. The entity is returned either
 	// way, so the blow can still shove -- the Pulse blocks the damage, not the
-	// blow -- while the hit-flesh sound is gated on it (docs/TECH_DEBT.md, "A
+	// blow -- while the hit-flesh sound is gated on it (docs/debt/TECH_DEBT.md, "A
 	// deflected melee attack still reports as a hit to the attacker").
 	CBaseEntity* CheckTraceHullAttack(float flDist, int iDamage, int iDmgType, bool* pbLanded = nullptr);
 	bool FacingIdeal();

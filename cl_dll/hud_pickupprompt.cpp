@@ -4,12 +4,12 @@
 // The Prompt: the text under the crosshair naming what the player is
 // looking at and what a use press does to it.  The Pickup Prompt, for
 // what can be taken, is its oldest case; since 2026-09-17 every ordinary
-// usable entity gets one too (docs/ROADMAP.md, Pillar 1: Records).
+// usable entity gets one too (docs/design/ROADMAP.md, Pillar 1: Records).
 //
 // The server decides what is being looked at and sends only
 // (kind, id, class) -- the text is resolved here from the shared Item Type
 // and Prompt class tables, so no strings cross the wire. See
-// docs/PILLARS.md and
+// docs/design/PILLARS.md and
 // docs/adr/0002-two-identity-spaces-for-weapons-and-items.md.
 //=========================================================
 

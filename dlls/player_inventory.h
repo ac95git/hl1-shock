@@ -171,7 +171,7 @@ int InventoryTakeItem(CBasePlayer* pPlayer, EItemTypeId type, int count = 1);
 
 //=========================================================
 // The three verbs.  Each validates against the server's own state and
-// re-syncs the client on success -- see docs/PILLARS.md.
+// re-syncs the client on success -- see docs/design/PILLARS.md.
 //
 // 'expectedKind'/'expectedId' guard against the client naming an index
 // that shifted underneath it; a mismatch is ignored rather than acted on.

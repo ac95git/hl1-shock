@@ -1,4 +1,4 @@
-// func_deposit -- a crystal deposit (docs/ROADMAP.md, "Mining and crystal
+// func_deposit -- a crystal deposit (docs/design/ROADMAP.md, "Mining and crystal
 // shards").
 //
 // A brush entity the mapper carves where a vein should be: a secret that
@@ -25,7 +25,7 @@
 //
 // An UNSTABLE deposit (spawnflag 8) also discharges, on a free-running
 // cycle, in the mod's one telegraph language: a flash, then the discharge
-// (docs/ROADMAP.md, "The shape of the game").  The flash is small arcs
+// (docs/design/ROADMAP.md, "The shape of the game").  The flash is small arcs
 // crawling over the vein and a light rising around it; the discharge is one
 // arc to every living thing in reach that the vein can see, and the arc is
 // the damage -- what is seen is exactly what hurts, and cover works.  With

@@ -199,7 +199,7 @@ void CZombie::HandleAnimEvent(MonsterEvent_t* pEvent)
 		// The hit sound plays only for a blow that hurt: a Shield's deflect
 		// keeps the shove and the (scaled) kick and is heard as the Pulse's
 		// own clang instead. Same at every melee site below and in the other
-		// melee monsters (docs/TECH_DEBT.md, the deflected-melee entry).
+		// melee monsters (docs/debt/TECH_DEBT.md, the deflected-melee entry).
 		bool bLanded = false;
 		CBaseEntity* pHurt = CheckTraceHullAttack(70, gSkillData.zombieDmgOneSlash, DMG_SLASH, &bLanded);
 		if (pHurt)

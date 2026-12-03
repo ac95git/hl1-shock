@@ -1,7 +1,7 @@
 // The Shield, drawn in first person.
 //
 // See pulse_shield.cpp for what it is and why it is shaped this way, and
-// docs/ROADMAP.md, "The Shield in first person", for the decisions behind it.
+// docs/design/ROADMAP.md, "The Shield in first person", for the decisions behind it.
 //
 // Vocabulary: this is the **Shield** (CONTEXT.md).  Not a bubble, not a
 // barrier, not a forcefield -- those are on that entry's Avoid list, and the

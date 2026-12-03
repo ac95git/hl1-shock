@@ -5,7 +5,7 @@
 # face, the blast opens the chamber, the Heart is cut free, the way back collapses, the old
 # workings climb out in the dark to a gallery above the station, the hoist takes the Heart,
 # the kit is handed in at the dry, and the cage goes up. The ride is map two.
-# docs/ROADMAP.md, "The shape of the game" and "The cold open" have the decisions; this file is
+# docs/design/ROADMAP.md, "The shape of the game" and "The cold open" have the decisions; this file is
 # the layout. Third cut, unattended, 2026-09-19 evening, from Andrei's notes on the second:
 # bigger in both senses -- larger volumes so there is room for storytelling by hand, and more
 # places with a reason each; the dry as the locker room used twice; the road before the miner

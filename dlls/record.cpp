@@ -3,7 +3,7 @@
 //
 // The `record` entity: a Record as it stands in the world.
 //
-// Two forms, one class (docs/ROADMAP.md, "Pillar 1: Records"): a loose
+// Two forms, one class (docs/design/ROADMAP.md, "Pillar 1: Records"): a loose
 // document, which is a model, and a fixed source -- a terminal, a wall
 // notice, a roster -- which is the mapper's brushwork.  Both are read
 // with +use, both stay where they are, and both re-open on every press.
@@ -134,7 +134,7 @@ void CRecord::Spawn()
 	}
 
 	// No model set means the loose form with its stand-in
-	// (docs/ART_DEBT.md): a security card is the flattest thing vanilla
+	// (docs/debt/ART_DEBT.md): a security card is the flattest thing vanilla
 	// ships, and it is meant to look wrong until the document model exists.
 	if (FStringNull(pev->model))
 		pev->model = MAKE_STRING(RECORD_PLACEHOLDER_MODEL);
@@ -306,7 +306,7 @@ void CRecord::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE useTyp
 
 	// A Record's first read can fire a target -- which is how a remembered
 	// global gets set for the endings without any code here knowing that
-	// endings exist (docs/ROADMAP.md, "The tab").  First read only: a
+	// endings exist (docs/design/ROADMAP.md, "The tab").  First read only: a
 	// document that stays in the world is re-readable, and a trigger that
 	// fired every time would make "the player has read this" mean nothing.
 	if (bFirstRead && !FStringNull(pev->target))
@@ -342,7 +342,7 @@ void UpdateRecordGlows(CBasePlayer* pPlayer)
 // how Guidance works: a Guidance line is an ordinary Record in a pinned
 // category, and "done" is a revoke that optionally grants the next one --
 // so there is no second objectives system to save, sync and debug
-// (docs/ROADMAP.md, "The tab").
+// (docs/design/ROADMAP.md, "The tab").
 //
 // NOTHING FAILS.  Granting what is already held, revoking what is not,
 // naming an id records.txt has never heard of: all silent.  A mapper
@@ -433,7 +433,7 @@ void CRecordGrant::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE u
 // record_lock
 //
 // Names a Record and fires its target if the suit has it.  The first
-// reusable form of the soft-gate rule (docs/ROADMAP.md): the intended way
+// reusable form of the soft-gate rule (docs/design/ROADMAP.md): the intended way
 // through is knowing something, and the mapper's vent or window is the
 // alternative.
 //

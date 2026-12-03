@@ -41,7 +41,7 @@ bool PM_GetHullBounds(int hullnumber, float* mins, float* maxs);
 #define OBS_MAP_FREE 5
 #define OBS_MAP_CHASE 6
 
-// The Dash (docs/PILLARS.md, pillar 3).  An impulse rather than a button bit
+// The Dash (docs/design/PILLARS.md, pillar 3).  An impulse rather than a button bit
 // for the Pulse's reason: usercmd_t.buttons has no spare bits, and the impulse
 // rides the same per-tick packet, so the movement code sees it and predicts it.
 #define DASH_IMPULSE 151
@@ -57,7 +57,7 @@ bool PM_GetHullBounds(int hullnumber, float* mins, float* maxs);
 #define DASH_KEY_RECHARGE "dsr" // seconds for one charge to come back; the HUD's fill
 #define DASH_KEY_AIR "dsa"	  // 1 with the Air Dash: the Dash works in the air, along the aim
 
-// Placeholder, precached in ClientPrecache -- docs/ART_DEBT.md, "The Dash -- sound".
+// Placeholder, precached in ClientPrecache -- docs/debt/ART_DEBT.md, "The Dash -- sound".
 // Not the crowbar's miss: the Pulse already borrows that one.
 #define DASH_SOUND "zombie/claw_miss2.wav"
 

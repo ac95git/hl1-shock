@@ -80,7 +80,7 @@ inline CSkillTuning g_tuneCleaveSwingTime = {"cleave_swing_time", 0.0f, nullptr}
 inline CSkillTuning g_tuneKatanaWaveCost = {"katana_wave_cost", 0.0f, nullptr};
 inline CSkillTuning g_tuneEnergyEfficiency = {"skill_energy_efficiency_scale", 1.0f, nullptr};
 
-// The Alien region's Hive nodes (docs/SKILL_TREE.md, "Alien").  Hive
+// The Alien region's Hive nodes (docs/systems/SKILL_TREE.md, "Alien").  Hive
 // Attack Speed multiplies the hivehand's fire interval, which sets
 // m_flNextPrimaryAttack / m_flNextSecondaryAttack and is predicted like
 // Melee Speed.  Hive Replenish and the Hornet Replenish Stat nodes scale

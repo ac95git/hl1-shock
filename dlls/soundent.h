@@ -35,7 +35,7 @@
 // duration, and heard only by Perception Profiles that opt in (soldiers, not
 // zombies).  Classified as a SOUND, not a scent, so that hearing it buys the
 // whole existing hear-and-turn machinery for free; the Search that answers it
-// is the SDK's own investigate schedule.  docs/PERCEPTION.md, "Death,
+// is the SDK's own investigate schedule.  docs/monsters/PERCEPTION.md, "Death,
 // witnesses, and the Disturbance".
 #define bits_SOUND_DISTURBANCE (1 << 7)
 

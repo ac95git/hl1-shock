@@ -142,7 +142,7 @@ bool CBaseMonster::Restore(CRestore& restore)
 		m_afConditions = 0;
 
 	// A level change launders a room's alert state; a plain save/load does
-	// not (docs/PERCEPTION.md, "Losing the player").  The two run through
+	// not (docs/monsters/PERCEPTION.md, "Losing the player").  The two run through
 	// this same Restore and are told apart by the landmark, exactly as
 	// CBasePlayer::Restore tells them apart.  The floor and the meter clear;
 	// the Post (m_vecSearchTarget, m_vecLastSearch) is not saved and so is
@@ -245,7 +245,7 @@ void CBaseMonster::Listen()
 
 	// A body is heard by the profiles that care about bodies, and nobody
 	// else -- the Perception Profile says so, rather than every Trained
-	// monster's ISoundMask having to.  See docs/PERCEPTION.md.
+	// monster's ISoundMask having to.  See docs/monsters/PERCEPTION.md.
 	if (GetPerceptionProfile().bListensForDisturbance)
 		iMySounds |= bits_SOUND_DISTURBANCE;
 
@@ -354,7 +354,7 @@ void CBaseMonster::Look(int iDistance)
 {
 	int iSighted = 0;
 
-	// Suspicion -- see docs/PERCEPTION.md part 2.  The meter has to be
+	// Suspicion -- see docs/monsters/PERCEPTION.md part 2.  The meter has to be
 	// advanced once per Look whether or not the player turns up in the list
 	// below, because a meter that only moved while the player was visible
 	// would never drain.
@@ -2283,7 +2283,7 @@ int CBaseMonster::IRelationship(CBaseEntity* pTarget)
 {
 	// Two columns and rows beyond Valve's fourteen: CLASS_VEHICLE (14, nobody
 	// minds it and it minds nobody) and CLASS_MADDENED (15, the maddened and
-	// the cult -- docs/ROADMAP.md, "The cult and the maddened"): the player,
+	// the cult -- docs/design/ROADMAP.md, "The cult and the maddened"): the player,
 	// every human faction and every Xen creature treat them as enemies, and
 	// they treat all of those the same way; each other they leave alone.
 	static int iEnemy[16][16] =

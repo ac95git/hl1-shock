@@ -7,7 +7,7 @@ The read-back for a hand-edited map. Andrei builds in J.A.C.K. and compiles ther
 often as he likes; this is the check before a commit, when he says "done". Never edit the `.map`
 while J.A.C.K. is open, never run `greybox.py` on a map J.A.C.K. has saved, and never write brushwork
 into a map's text — entities only, and only when he asks, because each text edit costs him a reopen of
-the `.map` to overwrite the `.jmf` (docs/MAP_WORKFLOW.md, "The division of the work"). A map that is
+the `.map` to overwrite the `.jmf` (docs/workflow/MAP_WORKFLOW.md, "The division of the work"). A map that is
 not in the repo can still have its region listed and its log read from `topmod/maps/`; only the diff
 needs a committed baseline.
 
@@ -49,9 +49,9 @@ python ../hl-tools/map/mapcheck.py maps/<name>.map [--region x0 y0 z0 x1 y1 z1] 
 
 What changed, in his terms (the pillar, the unit, the flag), not the script's; anything missing from
 what he described; what the compile said; and what to test in game, as two or three rows. Then wait
-for his verdict before committing — [verify in game before committing](../../../docs/MAP_WORKFLOW.md).
+for his verdict before committing — [verify in game before committing](../../../docs/workflow/MAP_WORKFLOW.md).
 After his yes: commit the exported `.map` (never the `.bsp`), with what was built in the commit
-message, and add learned-only bullets to `docs/CRAFT_LOG.md` if the session taught something.
+message, and add learned-only bullets to `docs/workflow/CRAFT_LOG.md` if the session taught something.
 
 `mapcheck.py` lives in `E:\Projects\hl-tools` (run it from the mod repo's root, as above). Its paths
 are in that repo's `config.toml`: the compilers in `D:\Apps\J.A.C.K\halflife`, the install in

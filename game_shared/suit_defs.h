@@ -22,7 +22,7 @@
 // recolours every save and every compiled model at once.
 //
 // The names are codenames for specializations the suits do not yet
-// have.  They are cosmetic today -- see docs/PILLARS.md -- and the
+// have.  They are cosmetic today -- see docs/design/PILLARS.md -- and the
 // names are here so that they survive the day they are not.
 // ---------------------------------------------------------
 enum class ESuitVariant : int

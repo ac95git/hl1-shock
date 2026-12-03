@@ -62,8 +62,8 @@ namespace
 }
 
 // =====================================================================
-// The region washes -- the nine 5x5 blocks of docs/SKILL_MAP.md, coloured
-// from docs/SKILL_PANEL.md "Regions". col0/row0 is the block's top-left
+// The region washes -- the nine 5x5 blocks of docs/systems/SKILL_MAP.md, coloured
+// from docs/systems/SKILL_PANEL.md "Regions". col0/row0 is the block's top-left
 // cell; every block is 5 steps square. Alphas are FillRGBA's (255 opaque),
 // picked low enough that toggling skilltree_wash off and on again is the
 // only way to be sure they were ever there -- a wash that reads as a panel
@@ -410,7 +410,7 @@ bool CSkillTreeView::IntersectRect(const IRect& r, const IRect& field, IRect& ou
 // RebuildRects -- compute screen-space rect for each node at the current pan
 //
 // The board is fixed at k_BoardCols x k_BoardRows and drawn at 1:1
-// (SKILL_PANEL.md "View", docs/SKILL_MAP.md "Sizes"): m_scale is always 1,
+// (SKILL_PANEL.md "View", docs/systems/SKILL_MAP.md "Sizes"): m_scale is always 1,
 // so a node is the same pixel size on every screen and the field pans
 // across the board instead of shrinking it to fit.
 // =====================================================================
@@ -464,7 +464,7 @@ void CSkillTreeView::RebuildRects(int x0, int y0, int areaW, int areaH)
 // =====================================================================
 // BuildTooltip
 //
-// Name and effect only (docs/SKILL_PANEL.md): the bubble is the one place
+// Name and effect only (docs/systems/SKILL_PANEL.md): the bubble is the one place
 // a Skill's identity lives, and nothing else is said in it -- no Route
 // line, no totals, no requirements, since the board has none.
 // =====================================================================
@@ -513,7 +513,7 @@ void CSkillTreeView::BuildTooltip(int skillId, vgui::Font* titleFont, vgui::Font
 
 // =====================================================================
 // DrawSubstrate -- thin lines at every cell boundary plus a corner dot,
-// under everything (docs/SKILL_PANEL.md "Substrate"). Always the board's own
+// under everything (docs/systems/SKILL_PANEL.md "Substrate"). Always the board's own
 // 15x15 extent, never the (possibly larger) preview grid: the substrate is
 // what the board is printed on, not what a layout experiment adds to it.
 // =====================================================================
@@ -552,7 +552,7 @@ void CSkillTreeView::DrawSubstrate(CInventoryPanel* ctx, const IRect& field) con
 
 // =====================================================================
 // DrawWashes -- the nine region tints, over the substrate and under
-// everything else (docs/SKILL_PANEL.md "Regions"). skilltree_wash 0 hides
+// everything else (docs/systems/SKILL_PANEL.md "Regions"). skilltree_wash 0 hides
 // them outright, so the faintness can be judged both ways.
 // =====================================================================
 void CSkillTreeView::DrawWashes(CInventoryPanel* ctx, const IRect& field) const
@@ -571,7 +571,7 @@ void CSkillTreeView::DrawWashes(CInventoryPanel* ctx, const IRect& field) const
 
 // =====================================================================
 // DrawTraces -- one trace between every orthogonally adjacent pair of
-// nodes, and nowhere else (docs/SKILL_PANEL.md "Traces"). Walking the right
+// nodes, and nowhere else (docs/systems/SKILL_PANEL.md "Traces"). Walking the right
 // and down neighbour of every occupied cell visits each adjacent pair
 // exactly once; SkillIdAtCell is the one lookup the reachability rule
 // itself uses (skill_defs.h), so "what is next to this" cannot disagree
@@ -728,7 +728,7 @@ void CSkillTreeView::DrawNodePins(CInventoryPanel* ctx, const IRect& r, const IR
 
 // =====================================================================
 // DrawNodeFrame -- fill, outline(s), pins, and (Suit only) the inner die.
-// Shape is entirely a function of tier (docs/SKILL_MAP.md "Frames"): Stat is
+// Shape is entirely a function of tier (docs/systems/SKILL_MAP.md "Frames"): Stat is
 // a plain pad, Minor gets two pins each on the left and right, Medium two
 // pins on all four sides, Major and Suit three pins on all four sides plus
 // the double outline, and the Suit alone gets the inset die. The keystone
@@ -803,7 +803,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
     UnpackRGB(lr, lg, lb, RGB_SUIT_LIT);
     UnpackRGB(orr, ogg, obb, RGB_SUIT_OFF);
 
-    // Text drawn before a later sprite pass gets eaten (docs/TECH_DEBT.md,
+    // Text drawn before a later sprite pass gets eaten (docs/debt/TECH_DEBT.md,
     // "VGUI Draw Order"), so every label in this paint -- the gauge strip's,
     // the Reset switch's, the tooltip's -- is collected here and flushed once
     // at the very end, after all fills and sprites.
@@ -862,7 +862,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
     const IRect field{ x0, y0, areaW, areaH };
 
     // ---- The circuit, under the nodes: substrate, washes, then traces
-    // (docs/SKILL_PANEL.md "The board"; draw order per docs/TECH_DEBT.md's
+    // (docs/systems/SKILL_PANEL.md "The board"; draw order per docs/debt/TECH_DEBT.md's
     // "VGUI Draw Order" -- all of this is sprites/fills, none of it text) ----
     DrawSubstrate(ctx, field);
     DrawWashes(ctx, field);
@@ -895,7 +895,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
     }
 
     // ---- Traces: one between every orthogonally adjacent pair of nodes,
-    // over the washes and under the nodes themselves (docs/SKILL_PANEL.md
+    // over the washes and under the nodes themselves (docs/systems/SKILL_PANEL.md
     // "Traces"). The board has no other edges (ADR-0012) -- this is not a
     // prerequisite graph, just the circuit the neighbour rule already implies.
     DrawTraces(ctx, field);
@@ -998,7 +998,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
         // 132px at 2560 lands the same at both. The 640 bucket's 44px is
         // smaller than the room and stays 44px, since the fit is capped at
         // native size. Nothing else is drawn on a node: every node costs one,
-        // so there is no price to print (docs/SKILL_TREE.md).
+        // so there is no price to print (docs/systems/SKILL_TREE.md).
         //
         // Centred from the node's own (unclipped) box, then cut to the
         // node's visible part by the draw, so the centring is undisturbed
@@ -1224,7 +1224,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
         }
     }
 
-    // ---- All text, last (docs/TECH_DEBT.md, "VGUI Draw Order") ----
+    // ---- All text, last (docs/debt/TECH_DEBT.md, "VGUI Draw Order") ----
     if (!deferredLabels.empty())
     {
         vgui::Font* curFont = nullptr;

@@ -12,7 +12,7 @@
 // mark in the middle of the room the player is trying to read.
 //
 // The sprite is a PLACEHOLDER -- the flashlight's own icon.  See
-// docs/ART_DEBT.md, "The Concealment readout -- icon", for what is wrong
+// docs/debt/ART_DEBT.md, "The Concealment readout -- icon", for what is wrong
 // with it and what it should become.
 //
 // The server sends only threshold crossings; this element runs its own
@@ -32,7 +32,7 @@ DECLARE_MESSAGE(m_Conceal, Conceal)
 #define CONCEAL_NOTICED 1
 #define CONCEAL_SPOTTED 2
 
-// Placeholder -- docs/ART_DEBT.md.  Whatever replaces it must exist in EVERY
+// Placeholder -- docs/debt/ART_DEBT.md.  Whatever replaces it must exist in EVERY
 // resolution block of sprites/hud.txt: GetSpriteIndex returns -1 for a missing
 // name, and GetSpriteRect does not check the index it is given.
 static const char* const k_ConcealSprite = "flash_full";

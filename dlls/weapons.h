@@ -102,7 +102,7 @@ public:
 #define SNARK_MAX_CARRY 15
 #define HORNET_MAX_CARRY 8
 #define M203_GRENADE_MAX_CARRY 10
-// Cores, the alien Module's resource (docs/ROADMAP.md, "The alien Module --
+// Cores, the alien Module's resource (docs/design/ROADMAP.md, "The alien Module --
 // settled").  Found in the world only and finite, so the ceiling is low on
 // purpose: a stock, not a supply.  First guess.
 #define CORE_MAX_CARRY 6
@@ -253,7 +253,7 @@ public:
 	// nothing else -- not a blade, not a bullet, not a grenade -- and asks
 	// the striking player's active item this question rather than reading a
 	// damage bit, so a second mining tool is one override and costs no bit
-	// out of the damage word.  See docs/ROADMAP.md, "Mining and crystal
+	// out of the damage word.  See docs/design/ROADMAP.md, "Mining and crystal
 	// shards".
 	virtual bool IsMiningTool() { return false; }
 
@@ -541,7 +541,7 @@ public:
 	void Reload() override;
 	void WeaponIdle() override;
 
-	// The silencer -- the first Evolution (docs/ROADMAP.md, "Weapon
+	// The silencer -- the first Evolution (docs/design/ROADMAP.md, "Weapon
 	// evolutions"), found as item_silencer and permanent: CBasePlayer's
 	// m_bSilencerFound is the durable state, and pev->body is derived from
 	// it on every Deploy.  The submodel, the quiet volume and the dim flash
@@ -619,7 +619,7 @@ public:
 
 protected:
 	// The numbers a weapon on the same swing changes -- the melee roster is
-	// CCrowbar with these overridden and different models (docs/SKILL_TREE.md,
+	// CCrowbar with these overridden and different models (docs/systems/SKILL_TREE.md,
 	// Melee); the Melee Skills, the Stat nodes and the Follow-Up come along
 	// unchanged.
 #ifndef CLIENT_DLL
@@ -629,7 +629,7 @@ protected:
 	virtual float BackstabScale();
 	// The damage type the blade deals to a monster.  The katana's is energy,
 	// which is the type's whole identity: it passes the Gargantua's filter
-	// and the alien grunt's plating (docs/SKILL_TREE.md, Energy).
+	// and the alien grunt's plating (docs/systems/SKILL_TREE.md, Energy).
 	virtual int SwingDamageType() { return DMG_CLUB; }
 	// The type for this victim: SwingDamageType for a monster, DMG_CLUB for
 	// anything else, so a blade through a crate is still the blow Half-Life's
@@ -658,7 +658,7 @@ protected:
 	int CleaveArc(const Vector& vecSrc, float flDamage, bool bBackstabNode);
 
 	// The Follow-Up's attack sound, per roster weapon.  Placeholder
-	// (docs/ART_DEBT.md).  Cleave's is in its event, cl_dll/ev_hldm.cpp.
+	// (docs/debt/ART_DEBT.md).  Cleave's is in its event, cl_dll/ev_hldm.cpp.
 	virtual const char* FollowUpSound() { return "zombie/claw_strike1.wav"; }
 #endif
 	// Multiplies the miss and hit delays.  Predicted, so an override must read
@@ -695,7 +695,7 @@ protected:
 	unsigned short m_usCleave;
 };
 
-// The Gauss Katana.  Two clicks on the crowbar's swing (docs/ROADMAP.md, the
+// The Gauss Katana.  Two clicks on the crowbar's swing (docs/design/ROADMAP.md, the
 // katana rework, first step 2026-09-14): the left is the slash, blade only,
 // full damage, and carries Cleave; the right is the old swing entire, blade
 // at a reduced share and the wave thrown off it, which spends uranium.
@@ -728,7 +728,7 @@ protected:
 #ifndef CLIENT_DLL
 	float BaseDamage() override;
 	float BladeDamageScale() override;
-	// Always energy, slash and wave alike (docs/SKILL_TREE.md, Energy): a
+	// Always energy, slash and wave alike (docs/systems/SKILL_TREE.md, Energy): a
 	// node that made the blade energy was rejected as leaving the katana
 	// half a weapon until bought.
 	int SwingDamageType() override { return DMG_ENERGYBEAM; }
@@ -752,7 +752,7 @@ private:
 	unsigned short m_usKatanaArc;
 };
 
-// The Carbon Pickaxe (docs/ROADMAP.md, "The Carbon Pickaxe"): the miner's
+// The Carbon Pickaxe (docs/design/ROADMAP.md, "The Carbon Pickaxe"): the miner's
 // tool, and the third weapon on the crowbar's swing.  Heavier, slower, hits
 // harder -- 25 at ~0.75s against the crowbar's 10 at 0.5s, so it beats the
 // crowbar on burst and on sustained damage both, which it must, because the
@@ -784,13 +784,13 @@ protected:
 };
 
 // The summon weapon, v1 -- the alien Module's first Core weapon
-// (docs/ROADMAP.md, "The summon weapon -- settled").  The classname and the
+// (docs/design/ROADMAP.md, "The summon weapon -- settled").  The classname and the
 // display name are provisional; the design leaves both open.
 //
 // Left click summons one ghost for one Core, on a cooldown, up to a maximum
 // out at once.  Right click is the ultimate and is NOT built: it plays the
 // idle and spends nothing.  The models, the sounds and the HUD sprites are
-// the hivehand's, all of them stand-ins (docs/ART_DEBT.md).
+// the hivehand's, all of them stand-ins (docs/debt/ART_DEBT.md).
 class CSummon : public CBasePlayerWeapon
 {
 public:

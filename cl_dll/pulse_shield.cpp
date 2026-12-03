@@ -5,7 +5,7 @@
 // fallback).  Andrei, 2026-09-20: "instead of 'seeing blue' like the current
 // functionality, a Shield rapidly forming around you and vanishing is much
 // cooler."  The motion is the whole point; the colour and the (absent) texture
-// are not.  docs/ROADMAP.md, "The Shield in first person", has every decision.
+// are not.  docs/design/ROADMAP.md, "The Shield in first person", has every decision.
 //
 // Vocabulary: this is the **Shield** (CONTEXT.md), whose Avoid list includes
 // bubble, barrier and forcefield.  The geometry below really is a sphere, so
@@ -130,7 +130,7 @@ float g_flRight = 0;
 
 // Unit sphere directions, built once.  World axes, so the poles are up and down
 // in the world -- which is free with no texture, and is the reason the texture
-// entry in docs/ART_DEBT.md flags pole distortion as a problem for later.
+// entry in docs/debt/ART_DEBT.md flags pole distortion as a problem for later.
 Vector g_dirs[kVerts];
 bool g_bBuilt = false;
 
@@ -170,7 +170,7 @@ void RegisterCvars()
 	// 1s since 2026-09-23, and 0.5 is still exactly half of that: out for half,
 	// back for half, no hold.  Anything under 0.5 now buys a hold -- 0.25 stands
 	// the Shield for half a second -- which is the "fixed sweep, variable hold"
-	// shape (docs/ROADMAP.md) this was designed as.  Judged by eye, so left.
+	// shape (docs/design/ROADMAP.md) this was designed as.  Judged by eye, so left.
 	g_pCvarSweep = CVAR_CREATE("pulse_shield_sweep", "0.5", FCVAR_ARCHIVE);
 	// Brightness of the Shield's body where it is fully dense.
 	g_pCvarAlpha = CVAR_CREATE("pulse_shield_alpha", "0.55", FCVAR_ARCHIVE);
@@ -189,7 +189,7 @@ void RegisterCvars()
 	// in world space at the press, so turning during the sweep leaves it where
 	// it started.  Andrei took live on the grounds that the Pulse is over too
 	// quickly for a turn to matter; this exists so that can be judged rather
-	// than argued.  See docs/ROADMAP.md.
+	// than argued.  See docs/design/ROADMAP.md.
 	g_pCvarLive = CVAR_CREATE("pulse_shield_live", "1", FCVAR_ARCHIVE);
 }
 

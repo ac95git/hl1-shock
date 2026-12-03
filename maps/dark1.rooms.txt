@@ -1,5 +1,5 @@
 # dark1 -- the old workings. A STUB, 2026-12-02: only so the chapter plays through, mines1 to mines2
-# to here to mines1, until dark1's own grill (docs/SCRIPT.md, map 5). Everything but the two ends is
+# to here to mines1, until dark1's own grill (docs/design/SCRIPT.md, map 5). Everything but the two ends is
 # a placeholder: one way out, climbing in four legs, no beats.
 #
 # Coordinates: the chamber where mines2 had it until 2026-12-03, when mines2 moved 256 east (its

@@ -1,7 +1,7 @@
 //=========================================================
 // player_infusion.cpp
 //
-// The Infusion.  See player_infusion.h and docs/PILLARS.md pillar 3.
+// The Infusion.  See player_infusion.h and docs/design/PILLARS.md pillar 3.
 //=========================================================
 
 #include "extdll.h"
@@ -32,7 +32,7 @@
 static constexpr float k_InfusionTickInterval = 0.25f;
 
 // Placeholder assets -- all stock Half-Life, pending the mod's own.
-// See docs/ART_DEBT.md.
+// See docs/debt/ART_DEBT.md.
 //
 // medshot4 is the health charger's hypodermic hiss, which reads as an
 // injection and is deliberately NOT the medkit's smallmedkit1: the two items
@@ -227,7 +227,7 @@ void CPlayerInfusion::Think(CBasePlayer* pPlayer)
 		// second, the same window.
 		float flTick = infusion_rate.value * PlayerHealingScale(pPlayer) * k_InfusionTickInterval;
 
-		// Last Stand and Glass Cannon (docs/SKILL_TREE.md, "The keystone")
+		// Last Stand and Glass Cannon (docs/systems/SKILL_TREE.md, "The keystone")
 		// double an Infusion's healing below the low-health threshold -- at
 		// Glass Cannon's 50 max health that threshold is always true, which
 		// is the keystone's second life.

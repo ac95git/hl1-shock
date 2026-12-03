@@ -5,7 +5,7 @@
 //
 // The Pulse is an impulse, not a button bit: usercmd_t.buttons is an
 // unsigned short and common/in_buttons.h already spends all 16 usable
-// bits (docs/TECH_DEBT.md).  An impulse rides the same per-tick packet,
+// bits (docs/debt/TECH_DEBT.md).  An impulse rides the same per-tick packet,
 // so its timing is a button's, but it is edge-triggered and carries no
 // release -- and the Defense Matrix (the Juggernaut Route) needs to know
 // how long the key is HELD.  So the key is a +pulse / -pulse pair on the

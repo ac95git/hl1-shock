@@ -121,7 +121,7 @@ bool CHgun::GetItemInfo(ItemInfo* p)
 	// PlayerHornetMaxCarry.  This registry value still governs ammo BOXES
 	// (CBasePlayerWeapon::ExtractAmmo/AddPrimaryAmmo) and the world pickup
 	// gate (CGameRules::CanHaveAmmo) -- Hive Capacity does not raise those,
-	// a known gap, see the Alien table in docs/SKILL_TREE.md.
+	// a known gap, see the Alien table in docs/systems/SKILL_TREE.md.
 	p->iMaxAmmo1 = HORNET_MAX_CARRY;
 	p->pszAmmo2 = NULL;
 	p->iMaxAmmo2 = -1;
@@ -195,7 +195,7 @@ void CHgun::PrimaryAttack()
 	// Hive Attack Speed.  Only the delay before the next shot is allowed
 	// shortens -- the fire event and the player's attack animation are not
 	// sped up, so an unlocked player can out-fire them; a visible gap, see
-	// the Alien table in docs/SKILL_TREE.md.
+	// the Alien table in docs/systems/SKILL_TREE.md.
 	const float flSpeed = HiveAttackSpeedScale(m_pPlayer);
 	m_flNextPrimaryAttack = GetNextAttackDelay(0.25 * flSpeed);
 

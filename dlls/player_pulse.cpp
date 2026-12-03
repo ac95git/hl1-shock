@@ -1,7 +1,7 @@
 //=========================================================
 // player_pulse.cpp
 //
-// The Pulse.  See player_pulse.h and docs/PILLARS.md pillar 2.
+// The Pulse.  See player_pulse.h and docs/design/PILLARS.md pillar 2.
 //=========================================================
 
 #include "extdll.h"
@@ -84,7 +84,7 @@ static const char* const k_PulseSoundsDeflect[] =
 	"weapons/cbar_hit2.wav",
 };
 
-// The Defense Matrix's sounds, placeholders too (docs/ART_DEBT.md, "The Pulse
+// The Defense Matrix's sounds, placeholders too (docs/debt/ART_DEBT.md, "The Pulse
 // -- sounds").  The slave's zap for the field coming up and going down: an
 // electrical timbre, which the Pulse set gave up because a deflect landed a
 // tenth of a second after it.  The Matrix has no such neighbour -- it comes up
@@ -204,7 +204,7 @@ static int PulseMaxRebounds(const CBasePlayer* pPlayer)
 // first-person overlay fundamentally cannot do.  Losing it would leave the
 // Pulse with no physical presence in the room at all.
 //
-// docs/ROADMAP.md, "The Shield in first person", has the reasoning.
+// docs/design/ROADMAP.md, "The Shield in first person", has the reasoning.
 //=========================================================
 static void DrawShieldEffect(CBasePlayer* pPlayer, int r, int g, int b)
 {
@@ -370,7 +370,7 @@ bool PulseTakeCrowbarFollowUp(CBasePlayer* pPlayer, float& flDamage)
 //
 // A primed Follow-Up shows at the screen edge the way a ready Cleave does,
 // so the player knows the next swing is the big one without counting.
-// Placeholder sprite: the Follow-Up's own tree icon.  docs/ART_DEBT.md.
+// Placeholder sprite: the Follow-Up's own tree icon.  docs/debt/ART_DEBT.md.
 //=========================================================
 void CPlayerPulse::SyncFollowUpIcon(CBasePlayer* pPlayer)
 {
@@ -445,7 +445,7 @@ void PulseCrowbarFollowUpKnockback(CBaseEntity* pTarget, const Vector& vecDir)
 // taken, and monsters set punchangle off that return value. Since 2026-09-20
 // it also reports whether the blow landed (pbLanded), and the melee monsters
 // gate their hit sound on that -- but the kick deliberately stays, scaled, so
-// a deflect reads as a blow glancing off (docs/TECH_DEBT.md, the
+// a deflect reads as a blow glancing off (docs/debt/TECH_DEBT.md, the
 // deflected-melee entry). By the time TryNegate runs, the kick has not been
 // applied yet.
 //
@@ -614,8 +614,8 @@ void CPlayerPulse::Think(CBasePlayer* pPlayer)
 //=========================================================
 // The Defense Matrix
 //
-// The Juggernaut Route's stance (docs/SKILL_TREE.md, "Juggernaut"; the
-// reasoning in docs/ROADMAP.md).  Hold the Pulse key for a second and it
+// The Juggernaut Route's stance (docs/systems/SKILL_TREE.md, "Juggernaut"; the
+// reasoning in docs/design/ROADMAP.md).  Hold the Pulse key for a second and it
 // comes up: armour takes a far larger share of every hit (the split itself
 // is in CBasePlayer::TakeDamage, which reads MatrixUp()), the player is
 // slowed, and the Major grants decaying armour above the cap.  It drops on

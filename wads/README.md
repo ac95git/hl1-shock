@@ -1,1 +1,1 @@
-The mod's WAD, `topmod.wad`, built by `hl-tools/map/wadpack.py` from the painted PNGs in `E:\Projects\hl-materials\textures\wad\` and copied to `topmod/` by hand, like `models/`. See docs/MAP_WORKFLOW.md, *The mod's WAD*. Empty until the first texture is painted.
+The mod's WAD, `topmod.wad`, built by `hl-tools/map/wadpack.py` from the painted PNGs in `E:\Projects\hl-materials\textures\wad\` and copied to `topmod/` by hand, like `models/`. See docs/workflow/MAP_WORKFLOW.md, *The mod's WAD*. Empty until the first texture is painted.

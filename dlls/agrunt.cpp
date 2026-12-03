@@ -28,7 +28,7 @@
 #include "player.h"
 
 // A deflected punch still shoves -- the Pulse blocks the damage, not the
-// blow (docs/ROADMAP.md, "Melee alien grunt") -- but plays no hit sound and
+// blow (docs/design/ROADMAP.md, "Melee alien grunt") -- but plays no hit sound and
 // draws no blood on a player it did not hurt.  Whether it hurt comes back
 // from CheckTraceHullAttack's pbLanded, the same answer every melee monster
 // reads now; until 2026-09-20 this file asked the Shield directly instead.
@@ -1182,7 +1182,7 @@ Schedule_t* CAGrunt::GetScheduleOfType(int Type)
 }
 
 //=========================================================
-// The melee alien grunt, v1 (docs/ROADMAP.md, "Melee alien grunt",
+// The melee alien grunt, v1 (docs/design/ROADMAP.md, "Melee alien grunt",
 // shaped 2026-09-13).  The alpha's chainsaw grunt brought back in two
 // stages; this is the first, a bare-handed brawler on the animations the
 // stock grunt already has.  Monster variety, not a replacement: melee and

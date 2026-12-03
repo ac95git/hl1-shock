@@ -386,7 +386,7 @@ class CItemAntidote : public CItem
 			return false;
 
 		// Announced, but the Antidote has no HUD sprite, so the history shows
-		// nothing for it yet -- see docs/ART_DEBT.md.
+		// nothing for it yet -- see docs/debt/ART_DEBT.md.
 		AnnouncePickup(pPlayer, true);
 		pPlayer->SetSuitUpdate("!HEV_DET4", false, SUIT_NEXT_IN_1MIN);
 		return true;
@@ -427,7 +427,7 @@ LINK_ENTITY_TO_CLASS(item_security, CItemSecurity);
 // Infusion it starts; as a pickup it is an ordinary CItem.
 //
 // w_syringe.mdl is the mod's own: a one-bone model made by
-// hl-tools/model/blender/syringe_world.py (docs/MODEL_WORKFLOW.md),
+// hl-tools/model/blender/syringe_world.py (docs/workflow/MODEL_WORKFLOW.md),
 // lying on the floor with the needle along the entity's forward axis.
 //=========================================================
 class CItemSyringe : public CItem
@@ -467,7 +467,7 @@ LINK_ENTITY_TO_CLASS(item_syringe, CItemSyringe);
 
 //=========================================================
 // A Crystal Shard -- what a Deposit breaks into, and what a Station
-// takes in (docs/ROADMAP.md, "Mining and crystal shards").  An
+// takes in (docs/design/ROADMAP.md, "Mining and crystal shards").  An
 // ordinary Item Type, walk-over like every pickup (ADR-0011); a full
 // Grid refuses it and it stays on the floor.  func_deposit scatters
 // these one per Shard, and dropping a Stack from the Grid does the same.
@@ -511,7 +511,7 @@ LINK_ENTITY_TO_CLASS(item_shard, CItemShard);
 
 //=========================================================
 // The Heart -- the purest crystal of the anchor, cut free in the cold open
-// and carried to the hoist (docs/ROADMAP.md, "The cold open").  Walk-over
+// and carried to the hoist (docs/design/ROADMAP.md, "The cold open").  Walk-over
 // like every pickup; a full Grid refuses it and it stays on the seat.  It
 // fires its target when taken, which is how shaft1's quake starts.
 //
@@ -562,8 +562,8 @@ LINK_ENTITY_TO_CLASS(item_heart, CItemHeart);
 // Reset Token from the Upgrades tab, and a Row Grant spends itself.
 //
 // The three models are the mod's own, one-bone props authored by
-// hl-tools/model/blender/progression_world.py (docs/MODEL_WORKFLOW.md).
-// The pickup sound is still borrowed -- see docs/ART_DEBT.md.
+// hl-tools/model/blender/progression_world.py (docs/workflow/MODEL_WORKFLOW.md).
+// The pickup sound is still borrowed -- see docs/debt/ART_DEBT.md.
 //=========================================================
 
 // The three read as one family, and apart from equipment, by each glowing in
@@ -647,7 +647,7 @@ LINK_ENTITY_TO_CLASS(item_resettoken, CItemResetToken);
 //=========================================================
 // The Row Grant -- a permanent +1 to the Inventory's Row count.
 //
-// Named item_rowgrant, not item_inventory_upgrade as docs/MAP_BRIEF.md
+// Named item_rowgrant, not item_inventory_upgrade as docs/workflow/MAP_BRIEF.md
 // proposed: CONTEXT.md settles the term as "Row Grant" and lists
 // "upgrade" among the words to avoid for it.
 //
@@ -750,7 +750,7 @@ LINK_ENTITY_TO_CLASS(item_longjump, CItemLongJump);
 
 // ---------------------------------------------------------
 // The Night Vision Module -- the fifth Module, and the reveal gate for the
-// Stealth region (docs/SKILL_TREE.md, "The Night Vision Module"). Adapted
+// Stealth region (docs/systems/SKILL_TREE.md, "The Night Vision Module"). Adapted
 // from Opposing Force's: the flashlight stays until this is found, and then
 // this replaces it, closing the flashlight hole in the light term -- no more
 // EF_DIMLIGHT, so a lit corridor and a dark one finally conceal the same.
@@ -805,7 +805,7 @@ class CItemNightVision : public CItem
 LINK_ENTITY_TO_CLASS(item_nightvision, CItemNightVision);
 
 // ---------------------------------------------------------
-// The silencer -- the first Evolution, settled 2026-09-17 (docs/ROADMAP.md,
+// The silencer -- the first Evolution, settled 2026-09-17 (docs/design/ROADMAP.md,
 // "Weapon evolutions"), pulled forward by the Stealth pillar because the
 // predator loop's intended play -- stab, swap, silenced headshot on the
 // witness -- has no second half without it.  Found, and permanent: the
@@ -857,7 +857,7 @@ LINK_ENTITY_TO_CLASS(item_silencer, CItemSilencer);
 
 // ---------------------------------------------------------
 // The alien Module -- the fourth Module, and the reveal gate for the whole
-// Alien Route, Hive nodes included (docs/ROADMAP.md, "The alien Module --
+// Alien Route, Hive nodes included (docs/design/ROADMAP.md, "The alien Module --
 // settled").  It is a platform: what it grants is access to weapons that run
 // on Cores, and the summon weapon is the first of them, handed over with it
 // so that no verb of the Module reads as broken on the day it is found.

@@ -12,7 +12,7 @@
 //   The reader: a Record's title, its source line and its body, drawn
 //   into a rectangle.
 //
-//   ONE reader serves the world and the tab (docs/ROADMAP.md, "Pillar 1:
+//   ONE reader serves the world and the tab (docs/design/ROADMAP.md, "Pillar 1:
 //   Records").  It is a plain helper rather than a panel, like
 //   CStatusView, so the world's reader panel and the Records tab draw
 //   exactly the same thing with exactly the same code -- a second
@@ -85,7 +85,7 @@ void CRecordReaderView::Paint(THost* ctx, int x0, int y0, int w, int h,
 	const int innerW = w - pad * 2;
 
 	// Every label is collected and drawn after the fills
-	// (docs/TECH_DEBT.md, "VGUI Draw Order").
+	// (docs/debt/TECH_DEBT.md, "VGUI Draw Order").
 	struct RLabel
 	{
 		int x, y;

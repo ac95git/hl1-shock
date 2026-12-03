@@ -86,7 +86,7 @@ public:
 
 	// What makes a slave the player's, in one place.  The summon weapon's
 	// ghost is the first customer; the freed alien slave on the roster
-	// (docs/ROADMAP.md, "friendly alien slave") is the second, and the design
+	// (docs/design/ROADMAP.md, "friendly alien slave") is the second, and the design
 	// says the ally half is shared between them and built once, so it lives
 	// here rather than in whatever creates the slave.
 	//
@@ -330,7 +330,7 @@ void CISlave::Vanish()
 	ClearBeams();
 
 	// Quake's teleport splash, which needs no sprite of its own; a look of
-	// the mod's own is an ART_DEBT entry (docs/ART_DEBT.md).
+	// the mod's own is an ART_DEBT entry (docs/debt/ART_DEBT.md).
 	MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, pev->origin);
 	WRITE_BYTE(TE_TELEPORT);
 	WRITE_COORD(pev->origin.x);
@@ -408,7 +408,7 @@ void CISlave::HandleAnimEvent(MonsterEvent_t* pEvent)
 	{
 		// SOUND HERE!
 		// The hit sound only for a blow that hurt; a deflect keeps the kick
-		// (scaled) and is heard as the Pulse's clang (docs/TECH_DEBT.md).
+		// (scaled) and is heard as the Pulse's clang (docs/debt/TECH_DEBT.md).
 		bool bLanded = false;
 		CBaseEntity* pHurt = CheckTraceHullAttack(70, gSkillData.slaveDmgClaw, DMG_SLASH, &bLanded);
 		if (pHurt)
@@ -960,7 +960,7 @@ void CISlave::ClearBeams()
 // monster_ghost_slave -- what the summon weapon summons.
 //
 // The stock alien slave on the player's side, with a lifetime and no corpse
-// (docs/ROADMAP.md, "The summon weapon -- settled").  It fights what it sees;
+// (docs/design/ROADMAP.md, "The summon weapon -- settled").  It fights what it sees;
 // the timer ends it, and death ends it early with no refund.  Following the
 // player at a distance when idle is the design and is NOT built: that is
 // CTalkMonster's behaviour and pulling CTalkMonster in for it would make a
@@ -1083,7 +1083,7 @@ int SummonCountGhosts(CBasePlayer* pOwner)
 //=========================================================
 // monster_alien_slave_boss -- the alien slave boss.
 //
-// The design is docs/ROADMAP.md, "The alien slave boss"; the words are
+// The design is docs/design/ROADMAP.md, "The alien slave boss"; the words are
 // CONTEXT.md's.  In short:
 //
 //   - The Ward, a green glow shell, takes every blow -- melee included --
@@ -1139,7 +1139,7 @@ static constexpr float k_BossHoldFrame = 128.0f;
 static constexpr float k_BossShotTime = 24.0f / 15.0f;
 static constexpr int k_BossOverchargeBolts = 8; // exactly ISLAVE_MAX_BEAMS: the shot clears the channel's beams first
 
-// Stand-ins, all stock, each in its own timbre (docs/ART_DEBT.md, "The alien
+// Stand-ins, all stock, each in its own timbre (docs/debt/ART_DEBT.md, "The alien
 // slave boss -- sounds"), Andrei's picks after the first play: the tripmine's
 // arming whine for the Overcharge, a Nihilanth ball attack for the volley, a
 // crack for a Binding.

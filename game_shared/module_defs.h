@@ -6,7 +6,7 @@
 // ESlot
 //
 // Where a Module sits on the suit, as the Status page draws it
-// (docs/STATUS_PANEL.md).  A Slot is a place, not a choice: each
+// (docs/systems/STATUS_PANEL.md).  A Slot is a place, not a choice: each
 // Module always sits in its own, and nothing is put in or taken out.
 // Presentation only -- nothing is saved or sent by Slot.
 // ---------------------------------------------------------
@@ -34,7 +34,7 @@ struct ModuleDef
 	ESlot       slot;        // where it sits on the doll
 	const char* name;        // tooltip title
 	const char* description; // tooltip body, one sentence
-	const char* spriteName;  // HUD sprite standing in for the glyph (docs/ART_DEBT.md)
+	const char* spriteName;  // HUD sprite standing in for the glyph (docs/debt/ART_DEBT.md)
 	const char* command;     // what its key is bound to, looked up live; nullptr for none
 };
 
@@ -42,7 +42,7 @@ struct ModuleDef
 // when the pickup opens EGate::NightVision, or skill_open_gates does the
 // same as a cheat. Its key is the flashlight's, which it replaces.
 // The Alien Module is carried as a weapon, so its key is settled when
-// it is built (docs/STATUS_PANEL.md, "Open").
+// it is built (docs/systems/STATUS_PANEL.md, "Open").
 inline constexpr ModuleDef k_ModuleDefs[] =
 {
 	//  gate                  slot              name            description                                                                    sprite           command

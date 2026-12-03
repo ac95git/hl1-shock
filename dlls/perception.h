@@ -3,7 +3,7 @@
 *	Perception -- how a monster comes to notice the player.
 *
 *	The whole model, and the base SDK behaviour it sits on top of, is in
-*	docs/PERCEPTION.md.  Where the meter gates and why nothing downstream of
+*	docs/monsters/PERCEPTION.md.  Where the meter gates and why nothing downstream of
 *	acquisition changes is docs/adr/0009-suspicion-gates-the-relationship-bits.md.
 *
 *	In one paragraph: Concealment is what the player IS, Suspicion is what a

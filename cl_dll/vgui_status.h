@@ -36,7 +36,7 @@ struct SkillStatsView
 // CStatusView
 //   Plain C++ helper, not a VGUI panel -- the Status tab's view, owned
 //   by CInventoryPanel like the Grid and the Skill Tree.  The design is
-//   docs/STATUS_PANEL.md: the Modules as fixed Slots on a doll of the
+//   docs/systems/STATUS_PANEL.md: the Modules as fixed Slots on a doll of the
 //   suit on the left, the build's final numbers on the right.
 // =====================================================================
 class CStatusView
@@ -73,7 +73,7 @@ private:
     ModuleSprite m_sprites[k_NumModuleDefs] = {};
 
     // The frames are drawn boxes until the suit silhouette exists
-    // (docs/ART_DEBT.md, "The Status page").
+    // (docs/debt/ART_DEBT.md, "The Status page").
     static constexpr int k_SlotSize = 72;
     static constexpr int k_SlotGap  = 14;
     static constexpr int k_IconPad  = 10;
@@ -81,7 +81,7 @@ private:
     // Both Module stats have their effects since 2026-09-16 (the
     // Concealment Stat nodes in UpdateSuspicion, the Hornet Replenish nodes
     // in CHgun::Reload), so their lines show once the gate is open
-    // (docs/STATUS_PANEL.md).  Kept as flags so a stat can be hidden again
+    // (docs/systems/STATUS_PANEL.md).  Kept as flags so a stat can be hidden again
     // without touching the draw.
     static constexpr bool k_ConcealmentBuilt    = true;
     static constexpr bool k_HornetReplenishBuilt = true;

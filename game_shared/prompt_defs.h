@@ -5,7 +5,7 @@
 // to it.
 //
 // Everything that can be interacted with says so on screen -- a title,
-// and the action under it (docs/ROADMAP.md, Pillar 1: Records).  The
+// and the action under it (docs/design/ROADMAP.md, Pillar 1: Records).  The
 // Pickup Prompt is the oldest case and names what it shows from the
 // Item Type and weapon tables; this table is for everything else a use
 // press can act on.
@@ -110,7 +110,7 @@ struct PromptClassDef
 	const char* action; // follows the bound use key: "[E] Press"
 
 	// A state line, drawn INSTEAD of the key and action: how a hard gate
-	// looks impassable (docs/ROADMAP.md, "The Prompt").  A door that offers
+	// looks impassable (docs/design/ROADMAP.md, "The Prompt").  A door that offers
 	// "[E] Open" and then does nothing teaches the player that use presses
 	// are unreliable; one that says "Code required" teaches them to go and
 	// find the code.  nullptr on everything that simply works.
@@ -187,7 +187,7 @@ static const char* const k_PromptTakeAction = "Take";
 //
 // A default by class gets a Prompt onto everything for free, but it can
 // only ever say what the CLASS is -- and a pump control is not a "Button",
-// nor is its action "Press" (docs/ROADMAP.md, "The Prompt").  So any
+// nor is its action "Press" (docs/design/ROADMAP.md, "The Prompt").  So any
 // entity takes prompt_title and prompt_action, and the server sends the
 // override in place of the table's row.
 //

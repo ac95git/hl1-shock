@@ -11,7 +11,7 @@
 // A Record's text is read HERE and nowhere else.  It never crosses the
 // wire: a user message caps at 192 bytes, and prose gets rewritten
 // constantly, which must not cost a rebuild of two DLLs.  So the server
-// sends a bitmask and the client owns every word (docs/ROADMAP.md,
+// sends a bitmask and the client owns every word (docs/design/ROADMAP.md,
 // "Pillar 1: Records").
 //
 // The file is the repo's records.txt, copied to the mod directory by

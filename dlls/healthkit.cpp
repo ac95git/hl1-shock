@@ -31,7 +31,7 @@ class CHealthKit : public CItem
 	bool MyTouch(CBasePlayer* pPlayer) override;
 
 	// Walking over it uses it when that wastes none of its healing, and
-	// carries it otherwise. See docs/PILLARS.md.
+	// carries it otherwise. See docs/design/PILLARS.md.
 	bool ConsumeOnContact(CBasePlayer* pPlayer) override;
 
 	/*

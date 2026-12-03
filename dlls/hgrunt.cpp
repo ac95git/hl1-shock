@@ -128,7 +128,7 @@ public:
 	int Classify() override;
 	int ISoundMask() override;
 	// A trained soldier: quicker to notice, slower to forget. One of the four
-	// primaries stealth is tuned against -- see docs/PERCEPTION.md.
+	// primaries stealth is tuned against -- see docs/monsters/PERCEPTION.md.
 	const PerceptionProfile& GetPerceptionProfile() override { return g_ProfileTrained; }
 
 	// The Search's three lines, all composed from words the grunt already
@@ -368,7 +368,7 @@ void CHGrunt::JustSpoke()
 }
 
 //=========================================================
-// The Search's lines (docs/PERCEPTION.md, "The captain's channel").  Each
+// The Search's lines (docs/monsters/PERCEPTION.md, "The captain's channel").  Each
 // goes through the shared speaking gate like every other grunt line, so of
 // three grunts reacting in the same second, one is heard -- vanilla's rule.
 //=========================================================
@@ -658,7 +658,7 @@ void CHGrunt::TraceAttack(entvars_t* pevAttacker, float flDamage, Vector vecDir,
 	// check for helmet shot
 	if (ptr->iHitgroup == 11)
 	{
-		// Headhunter ignores the helmet (docs/SKILL_TREE.md, "Stealth",
+		// Headhunter ignores the helmet (docs/systems/SKILL_TREE.md, "Stealth",
 		// settled 2026-09-17): without this a 9mm round at 8 ricochets off
 		// the 20 the helmet absorbs and the stab-then-silenced-headshot play
 		// leaves a live grunt.  The one head armour in the roster, so the

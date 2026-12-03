@@ -1,4 +1,4 @@
-// func_station -- a Station (docs/ROADMAP.md, "Stations").
+// func_station -- a Station (docs/design/ROADMAP.md, "Stations").
 //
 // A brush the mapper builds into a wall, on func_recharge's shape: a use
 // press, a finite budget, a sound.  What is new is that the press is a

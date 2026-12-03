@@ -15,7 +15,7 @@
 // the suit at the centre is held from the first moment, and any
 // node opens from any owned orthogonal neighbour.  There are no
 // prerequisites; empty cells are the walls.  The board is
-// docs/SKILL_MAP.md, cell by cell.
+// docs/systems/SKILL_MAP.md, cell by cell.
 //
 // Vocabulary here follows CONTEXT.md: Skill, Skill Point, Skill Tree.
 // Header-only so neither project file needs to change.
@@ -37,7 +37,7 @@
 // ---------------------------------------------------------
 enum class ENodeTier : uint8_t
 {
-	Stat   = 0, // smallest -- a Stat node: one flat bonus, the roads between Skills (docs/SKILL_TREE.md)
+	Stat   = 0, // smallest -- a Stat node: one flat bonus, the roads between Skills (docs/systems/SKILL_TREE.md)
 	Minor  = 1, // small chip  -- the hub's rim Skills and each Route's entry
 	Medium = 2, // medium chip -- mid-region Skills
 	Major  = 3, // large chip  -- a region's Major, and the four big Skills kept large by decision
@@ -75,7 +75,7 @@ enum class ESkillId : int
 {
 	None = 0,
 
-	// ---- The Melee Route (docs/SKILL_TREE.md) ----
+	// ---- The Melee Route (docs/systems/SKILL_TREE.md) ----
 	// Named for the crowbar until 2026-09-14; the enumerators and display
 	// names changed for the melee roster, the ids did not.
 	MeleeReach          = 1,  // swings connect from further      (was CrowbarRange)
@@ -94,7 +94,7 @@ enum class ESkillId : int
 	MoreHealth          = 8,  // max health +25     (Fortitude, the hub's north rim)
 	ArmorEfficiency     = 9,  // armor absorbs 10% more damage
 
-	// ---- Cut, 2026-09-13.  Ids reserved forever; see docs/SKILL_TREE.md ----
+	// ---- Cut, 2026-09-13.  Ids reserved forever; see docs/systems/SKILL_TREE.md ----
 	// Four Skills were cut when the tree became Routes, for two reasons.
 	// Regeneration and Battery Regen rewarded standing still.  High Jump and
 	// Sprint Speed altered the normal movement rules, which is a Module's job
@@ -120,11 +120,11 @@ enum class ESkillId : int
 	// ---- The Infusion ----
 	MedExpert           = 19, // longer Infusion from a Health Syringe
 
-	// ---- The Alien region (docs/SKILL_TREE.md), gate EGate::AlienModule ----
+	// ---- The Alien region (docs/systems/SKILL_TREE.md), gate EGate::AlienModule ----
 	HiveCapacity        = 20, // Hivehand holds more hornets.  The region's root
 	HiveRegrowth        = 21, // hornets replenish faster; display name "Hive Replenish"
 
-	// ---- The Stealth region (docs/SKILL_TREE.md), gate EGate::NightVision ----
+	// ---- The Stealth region (docs/systems/SKILL_TREE.md), gate EGate::NightVision ----
 	// Renamed from StealthReserved1/2 on 2026-09-15 when the region was built;
 	// the numbers did not move.
 	Ambush              = 22, // the all-weapons unaware damage multiplier
@@ -145,7 +145,7 @@ enum class ESkillId : int
 	StatMelee09         = 32,
 	// 33 is Backstab and 34 is Cleave, above.
 
-	// ---- The Weapon Specialist Route (docs/SKILL_TREE.md) ----
+	// ---- The Weapon Specialist Route (docs/systems/SKILL_TREE.md) ----
 	// Fast Reload (3) and Weapon Mastery (4) belong to it too; their ids
 	// predate it.  Built node by node from 2026-09-14.
 	Marksman            = 35, // bullets hit harder; the hub's east rim since 2026-09-15
@@ -162,7 +162,7 @@ enum class ESkillId : int
 	StatBullet06        = 45,
 	StatBullet07        = 46,
 
-	// ---- The Medical Route (docs/SKILL_TREE.md) ----
+	// ---- The Medical Route (docs/systems/SKILL_TREE.md) ----
 	// Med Expert (19) is its entry; the id predates it.  No passive healing
 	// anywhere in it.
 	Overheal            = 47, // a Syringe at full health heals above the maximum, decaying back
@@ -174,7 +174,7 @@ enum class ESkillId : int
 	StatHeal03          = 52,
 	StatHeal04          = 53,
 
-	// ---- The Energy Route (docs/SKILL_TREE.md) ----
+	// ---- The Energy Route (docs/systems/SKILL_TREE.md) ----
 	// Energy is DMG_ENERGYBEAM and nothing else: the katana, the egon, the
 	// Discharge.
 	EnergyDamage        = 54, // energy hits harder; the entry
@@ -189,7 +189,7 @@ enum class ESkillId : int
 	StatEnergy03        = 62,
 	StatEnergy04        = 63,
 
-	// ---- The Juggernaut Route (docs/SKILL_TREE.md) ----
+	// ---- The Juggernaut Route (docs/systems/SKILL_TREE.md) ----
 	// Fortitude (8), Armor Expert (9), Battery Capacity (13) are the hub's
 	// now; the four Pulse Skills are the region's far side.
 	Ricochet            = 64, // a chance per bullet to bounce it back at the attacker
@@ -197,7 +197,7 @@ enum class ESkillId : int
 	// ---- The suit: the one start (ADR-0012), 2026-09-15 ----
 	Suit                = 65, // held from spawn and through a Reset, never bought
 
-	// ---- The board's extra roads, 2026-09-15 (docs/SKILL_MAP.md) ----
+	// ---- The board's extra roads, 2026-09-15 (docs/systems/SKILL_MAP.md) ----
 	// The 15x15 board has more Stat cells per region than the 2026-09-14
 	// columns did.  Numbered as they were placed, never by position.
 	StatMelee10         = 66,
@@ -244,7 +244,7 @@ enum class ESkillId : int
 	StatArmour13        = 103,
 	StatArmour14        = 104,
 
-	// ---- The keystone, 2026-09-15 (docs/SKILL_TREE.md, "The keystone") ----
+	// ---- The keystone, 2026-09-15 (docs/systems/SKILL_TREE.md, "The keystone") ----
 	// Max health becomes 50 -- the ceiling AFTER every other health bonus --
 	// and Last Stand is armed permanently, no damage multiplier of any kind.
 	// Drawn Major-sized with a RED frame by the client.
@@ -252,10 +252,10 @@ enum class ESkillId : int
 
 	// ---- Melee's top-road Stat cell, un-islanded by Glass Cannon ----
 	// (1,5) was deliberately left empty until Glass Cannon existed to fill
-	// (0,5) beside it; see docs/SKILL_MAP.md.
+	// (0,5) beside it; see docs/systems/SKILL_MAP.md.
 	StatMelee12         = 106,
 
-	// ---- The Shinobi region, 2026-09-15 (docs/SKILL_MAP.md), gate EGate::DashModule ----
+	// ---- The Shinobi region, 2026-09-15 (docs/systems/SKILL_MAP.md), gate EGate::DashModule ----
 	DashReach           = 107, // the Dash goes further
 	DashRecovery        = 108, // the Skill at (4,4); the Dash comes back sooner
 	SecondWind          = 109, // a second Dash charge
@@ -278,7 +278,7 @@ enum class ESkillId : int
 	StatDash12          = 124,
 	StatDash13          = 125,
 
-	// ---- The Stealth region, 2026-09-15 (docs/SKILL_MAP.md), gate EGate::NightVision ----
+	// ---- The Stealth region, 2026-09-15 (docs/systems/SKILL_MAP.md), gate EGate::NightVision ----
 	// Ambush (22) and Phantom (23) are above, at their frozen ids.
 	SoftStep            = 126, // the entry: crouched and walking body noise halved again
 	Nightfall           = 127, // darkness conceals twice as much
@@ -298,7 +298,7 @@ enum class ESkillId : int
 	StatConceal09       = 139,
 	StatConceal10       = 140,
 
-	// ---- The Alien region, 2026-09-15 (docs/SKILL_MAP.md), gate EGate::AlienModule ----
+	// ---- The Alien region, 2026-09-15 (docs/systems/SKILL_MAP.md), gate EGate::AlienModule ----
 	// Hive Capacity (20) and Hive Replenish (21) are above, at their frozen ids.
 	HiveAttackSpeed     = 141, // the Hivehand fires faster
 	Pack                = 142, // more ghosts out at once
@@ -319,7 +319,7 @@ enum class ESkillId : int
 	StatHornet10        = 155,
 	StatHornet11        = 156,
 
-	// ---- The Juggernaut's Matrix, 2026-09-15 (docs/SKILL_MAP.md), gate EGate::PulseModule ----
+	// ---- The Juggernaut's Matrix, 2026-09-15 (docs/systems/SKILL_MAP.md), gate EGate::PulseModule ----
 	// The Pulse Module is open by default (dlls/player_skills.cpp), so these
 	// are shown and buyable today like the rest of the Pulse's nodes.
 	DefenseMatrix       = 157, // hold the Pulse key: armour absorbs far more, slowed, on a cooldown
@@ -339,7 +339,7 @@ enum class ESkillId : int
 // has one of these and nothing else, and every node of the same
 // stat adds the same amount (a cvar in game.cpp), so the effect
 // is a count of unlocked nodes of that stat.  The full set, one
-// per region plus the hub's two, is in docs/SKILL_TREE.md ("The
+// per region plus the hub's two, is in docs/systems/SKILL_TREE.md ("The
 // road stats"); adding one is adding it here and to the place its
 // effect is computed.
 // ---------------------------------------------------------
@@ -376,7 +376,7 @@ inline constexpr int k_MaxSkills = static_cast<int>(ESkillId::_Count);
 // Do not lower this: the save format is written against it.
 //
 // Raised from 96 to 256 on 2026-09-14 for the matrix tree, whose
-// Stat nodes each take an id (docs/SKILL_TREE.md).  The saved array
+// Stat nodes each take an id (docs/systems/SKILL_TREE.md).  The saved array
 // changed name with it (dlls/player_skills.cpp), so a 96-entry save
 // resets its tree rather than over-reading.
 // ---------------------------------------------------------
@@ -399,7 +399,7 @@ inline constexpr int k_SkillMaskBytes = (k_SkillIdCeiling + 7) / 8;
 // both DLLs agree on it.
 inline constexpr int k_SkillStatsBytes = 14 * 2;
 
-// The board is 15x15 (docs/SKILL_MAP.md).  Cells are checked against
+// The board is 15x15 (docs/systems/SKILL_MAP.md).  Cells are checked against
 // this so a typo cannot place a node off the board; the reachability
 // flood fill below is sized by it too.
 inline constexpr int k_BoardCols = 15;
@@ -487,11 +487,11 @@ struct SkillDef
 // Indexed by ESkillId, so entry [n] is always the Skill with id n.
 //
 // Every node costs ONE point except the Suit, which costs nothing and is
-// never bought: under the board (docs/SKILL_TREE.md) the price of a Skill
+// never bought: under the board (docs/systems/SKILL_TREE.md) the price of a Skill
 // is the road of nodes to it, and a static_assert below holds every row
 // to that.
 //
-// The board, from docs/SKILL_MAP.md.  Nine 5x5 regions: the hub in the
+// The board, from docs/systems/SKILL_MAP.md.  Nine 5x5 regions: the hub in the
 // centre, Melee W, Medical N, Weapon Specialist E, Juggernaut S on the
 // edges, Shinobi NW, Stealth NE, Alien SE, Energy SW in the corners.
 // Cells whose Skill is not built are empty.  The three hidden regions --
@@ -528,7 +528,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	{ ESkillId::MeleeForce,      "Melee Force",      "+50% melee damage",                                 "d_skull",        5,  7,  1,  ENodeTier::Minor,  EStat::None,  EGate::None },
 
 	// 3-4: the Weapon Specialist's two older Skills.  Mastery keeps the
-	// Major-sized frame by decision (docs/SKILL_MAP.md, Sizes).
+	// Major-sized frame by decision (docs/systems/SKILL_MAP.md, Sizes).
 	{ ESkillId::FastReload,      "Fast Reload",      "-20% reload time, shotgun included", "d_9mmhandgun", 12, 9,  1,  ENodeTier::Medium, EStat::None,  EGate::None },
 	{ ESkillId::ExtraDamage,     "Weapon Mastery",   "+10% all damage",               "d_shotgun",      14, 7,  1,  ENodeTier::Major,  EStat::None,  EGate::None },
 
@@ -550,7 +550,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 
 	// 12: the Pulse, in the Juggernaut's far corner.  Gated on the Pulse
 	// Module.  Inert since 2026-09-23, when the window became one second for
-	// everyone; it waits here for the Skill-gated parry window (docs/ROADMAP.md,
+	// everyone; it waits here for the Skill-gated parry window (docs/design/ROADMAP.md,
 	// "The Pulse's timing").
 	{ ESkillId::PulseWindow,     "Pulse Window",     "No effect yet: the window is fixed at 1 s",                           "autoaim_c",      6,  12, 1,  ENodeTier::Minor,  EStat::None,  EGate::PulseModule },
 
@@ -565,7 +565,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	// The Pulse block moved to the region's west side on 2026-09-16 -- Window
 	// and Recharge down column 6, Rebound under them, Discharge east of
 	// Rebound -- and no longer touches the Matrix trio, which is the armour
-	// road's alone now (docs/SKILL_MAP.md).
+	// road's alone now (docs/systems/SKILL_MAP.md).
 	{ ESkillId::PulseRecharge,   "Pulse Recharge",   "-33% Pulse recharge",                 "flash_empty",    6,  13, 1,  ENodeTier::Medium, EStat::None,  EGate::PulseModule },
 	// 16 retired 2026-09-23: the Discharge is the Pulse's own now, on slave
 	// beams only (docs/adr/0016).  Its cell (7, 14) is a dead end and waits for
@@ -582,19 +582,19 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	{ ESkillId::MedExpert,       "Med Expert",       "+5 s Infusion",                          "item_syringe",   7,  2,  1,  ENodeTier::Medium, EStat::None,  EGate::None },
 
 	// 20-21: the Alien region's root and its first road-mate, 2026-09-15
-	// (docs/SKILL_MAP.md).  Gated on EGate::AlienModule with the rest of
+	// (docs/systems/SKILL_MAP.md).  Gated on EGate::AlienModule with the rest of
 	// the region, placed further down the table at ids 141-156.
 	{ ESkillId::HiveCapacity,    "Hive Capacity",    "Bigger hornet capacity.",                            "d_hornet",       12, 10, 1,  ENodeTier::Minor,  EStat::None,  EGate::AlienModule },
 	{ ESkillId::HiveRegrowth,    "Hive Replenish",   "+50% hornet replenish rate",                               "d_hornet",       13, 11, 1,  ENodeTier::Medium, EStat::None,  EGate::AlienModule },
 
 	// 22-23: the Stealth region's unaware-damage pair, 2026-09-15
-	// (docs/SKILL_MAP.md).  Ambush and Assassinate were one verb, merged the
-	// day they were proposed (docs/SKILL_TREE.md, Stealth).  Gated on
+	// (docs/systems/SKILL_MAP.md).  Ambush and Assassinate were one verb, merged the
+	// day they were proposed (docs/systems/SKILL_TREE.md, Stealth).  Gated on
 	// EGate::NightVision with the rest of the region below.
 	{ ESkillId::Ambush,          "Ambush",           "Hits on a monster that has not Spotted you x1.25, not Noticed you x1.5.", "d_skull", 12, 4, 1, ENodeTier::Medium, EStat::None, EGate::NightVision },
 	{ ESkillId::Phantom,         "Phantom",          "A Backstab kill on an unaware monster: 4 s at x1.5 speed, all movement silent.", "flash_beam", 10, 2, 1, ENodeTier::Medium, EStat::None, EGate::NightVision },
 
-	// 24-32: the Melee Route's roads (docs/SKILL_MAP.md, Melee)
+	// 24-32: the Melee Route's roads (docs/systems/SKILL_MAP.md, Melee)
 	STAT_MELEE(StatMelee01, 4, 7),
 	STAT_MELEE(StatMelee02, 2, 7),
 	STAT_MELEE(StatMelee03, 0, 7),
@@ -629,7 +629,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	// specialist juggles weapons and every swap is a hit.
 	{ ESkillId::SwapSurge,       "Swap Surge",       "After a weapon swap, x1.5 damage for 2 s; 6 s cooldown.", "d_bolt", 14, 9, 1, ENodeTier::Major, EStat::None, EGate::None },
 
-	// 40-46: the Weapon Specialist's roads (docs/SKILL_MAP.md, Specialist)
+	// 40-46: the Weapon Specialist's roads (docs/systems/SKILL_MAP.md, Specialist)
 	STAT_BULLET(StatBullet01, 10, 7),
 	STAT_BULLET(StatBullet02, 12, 7),
 	STAT_BULLET(StatBullet03, 13, 7),
@@ -649,10 +649,10 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	// 49: Last Stand, the Medical major, Medical's top cell.  Fires from
 	// CBasePlayer::TakeDamage (dlls/player.cpp); the doubled healing below
 	// 50 is CPlayerInfusion::Think (dlls/player_infusion.cpp).  Glass Cannon
-	// (105) arms the same effect permanently; see docs/SKILL_TREE.md, "The keystone".
+	// (105) arms the same effect permanently; see docs/systems/SKILL_TREE.md, "The keystone".
 	{ ESkillId::LastStand,       "Last Stand",       "A lethal hit leaves 1 HP, 3 s invulnerable, and fires a Syringe; Infusions x2 below 50 HP; 60 s cooldown.", "dmg_heat", 7, 0, 1, ENodeTier::Major, EStat::None, EGate::None },
 
-	// 50-53: the Medical Route's roads (docs/SKILL_MAP.md, Medical)
+	// 50-53: the Medical Route's roads (docs/systems/SKILL_MAP.md, Medical)
 	STAT_HEAL(StatHeal01, 7, 4),
 	STAT_HEAL(StatHeal02, 7, 3),
 	STAT_HEAL(StatHeal03, 6, 2),
@@ -683,7 +683,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	// armour column's foot.  Energy attacks drain armour for bonus damage.
 	{ ESkillId::EnergyMajor,     "Overdraw",         "Energy attacks drain 0.5 AP per uranium down to 20 AP; x1.5 energy damage above 20 AP.", "item_battery", 4, 14, 1, ENodeTier::Major, EStat::None, EGate::None },
 
-	// 60-63: the Energy Route's roads (docs/SKILL_MAP.md, Energy)
+	// 60-63: the Energy Route's roads (docs/systems/SKILL_MAP.md, Energy)
 	STAT_ENERGY(StatEnergy01, 0, 10),
 	STAT_ENERGY(StatEnergy02, 0, 11),
 	STAT_ENERGY(StatEnergy03, 0, 13),
@@ -742,7 +742,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_MELEE(StatMeleeHub, 6, 7),
 	STAT_BULLET(StatBulletHub, 8, 7),
 
-	// 95-104: the Juggernaut's armour column and its top rows (docs/SKILL_MAP.md, Juggernaut)
+	// 95-104: the Juggernaut's armour column and its top rows (docs/systems/SKILL_MAP.md, Juggernaut)
 	STAT_ARMOUR(StatArmour05, 7, 10),
 	STAT_ARMOUR(StatArmour06, 5, 10),
 	STAT_ARMOUR(StatArmour07, 9, 11), // (9,10) until 2026-09-16, when it swapped with Ricochet
@@ -754,7 +754,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_ARMOUR(StatArmour13, 5, 13),
 	STAT_ARMOUR(StatArmour14, 5, 14),
 
-	// 105: Glass Cannon, the tree's one keystone (docs/SKILL_TREE.md, "The
+	// 105: Glass Cannon, the tree's one keystone (docs/systems/SKILL_TREE.md, "The
 	// keystone"), on the Melee-Dash seam.  Max health becomes 50 -- the
 	// ceiling AFTER every other health bonus (ApplySkillHealthBonus,
 	// dlls/player_skills.cpp) -- and Last Stand is permanently armed
@@ -764,11 +764,11 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	{ ESkillId::GlassCannon,     "Glass Cannon",     "Max HP fixed at 50. Last Stand always armed.", "d_skull", 0, 5, 1, ENodeTier::Major, EStat::None, EGate::None },
 
 	// 106: Melee's top-road Stat cell, deliberately left empty until Glass
-	// Cannon existed to un-island it (docs/SKILL_MAP.md).
+	// Cannon existed to un-island it (docs/systems/SKILL_MAP.md).
 	STAT_MELEE(StatMelee12, 1, 5),
 
-	// ---- 107-125: the Shinobi region, 2026-09-15 (docs/SKILL_MAP.md,
-	// docs/SKILL_TREE.md "Shinobi -- the Dash Route").  Every row here is
+	// ---- 107-125: the Shinobi region, 2026-09-15 (docs/systems/SKILL_MAP.md,
+	// docs/systems/SKILL_TREE.md "Shinobi -- the Dash Route").  Every row here is
 	// EGate::DashModule: a blank pad until the Dash Module is found
 	// (ADR-0012, "Hidden means impassable").  No effect is implemented yet --
 	// a hidden node cannot be bought either way.
@@ -794,8 +794,8 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_DASH(StatDash12, 1, 4),
 	STAT_DASH(StatDash13, 3, 4),
 
-	// ---- 126-140: the Stealth region, 2026-09-15 (docs/SKILL_MAP.md,
-	// docs/SKILL_TREE.md "Stealth").  Ambush (22) and Phantom (23) are
+	// ---- 126-140: the Stealth region, 2026-09-15 (docs/systems/SKILL_MAP.md,
+	// docs/systems/SKILL_TREE.md "Stealth").  Ambush (22) and Phantom (23) are
 	// already placed above, at their frozen ids; every row here is
 	// EGate::NightVision, same as they are.
 	{ ESkillId::SoftStep,        "Soft Step",        "-50% body noise crouched or walking",     "flash_empty",    10, 4, 1, ENodeTier::Minor,  EStat::None, EGate::NightVision },
@@ -816,8 +816,8 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_CONCEAL(StatConceal09, 11, 4),
 	STAT_CONCEAL(StatConceal10, 14, 4),
 
-	// ---- 141-156: the Alien region, 2026-09-15 (docs/SKILL_MAP.md,
-	// docs/SKILL_TREE.md "Alien").  Hive Capacity (20) and Hive Replenish
+	// ---- 141-156: the Alien region, 2026-09-15 (docs/systems/SKILL_MAP.md,
+	// docs/systems/SKILL_TREE.md "Alien").  Hive Capacity (20) and Hive Replenish
 	// (21) are already placed above, at their frozen ids; every row here is
 	// EGate::AlienModule, same as they are.
 	{ ESkillId::HiveAttackSpeed, "Hive Attack Speed", "Faster Hivehand fire.",                                "d_hornet",       10, 12, 1, ENodeTier::Medium, EStat::None, EGate::AlienModule },
@@ -840,8 +840,8 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_HORNET(StatHornet10, 14, 13),
 	STAT_HORNET(StatHornet11, 13, 14),
 
-	// ---- 157-159: the Juggernaut's Matrix, 2026-09-15 (docs/SKILL_MAP.md,
-	// docs/SKILL_TREE.md "Juggernaut").  EGate::PulseModule, opened by the
+	// ---- 157-159: the Juggernaut's Matrix, 2026-09-15 (docs/systems/SKILL_MAP.md,
+	// docs/systems/SKILL_TREE.md "Juggernaut").  EGate::PulseModule, opened by the
 	// Pulse Module's pickup since 2026-09-16 (dlls/items.cpp), so these hide
 	// with the rest of the Pulse's nodes until it is found.
 	// The trio runs down the east column since 2026-09-16 -- Matrix, Matrix on
@@ -891,7 +891,7 @@ constexpr bool SkillDefsCostOne()
 	return true;
 }
 
-static_assert(SkillDefsCostOne(), "every node in the Skill Tree costs one point, and the Suit costs none; see docs/SKILL_TREE.md");
+static_assert(SkillDefsCostOne(), "every node in the Skill Tree costs one point, and the Suit costs none; see docs/systems/SKILL_TREE.md");
 
 // Exactly one Suit, and it is ESkillId::Suit.
 constexpr bool SkillDefsOneSuit()

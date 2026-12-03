@@ -1,7 +1,7 @@
 // The summon weapon, v1 -- the alien Module's first Core weapon.
 //
 // The Module is a platform and this is the first thing on it
-// (docs/ROADMAP.md, "The alien Module -- settled"): gaining the Module grants
+// (docs/design/ROADMAP.md, "The alien Module -- settled"): gaining the Module grants
 // access to alien weapons that run on Cores, and Cores are a real ammo type,
 // so the HUD readout, the carry ceiling and the pickup all come from the
 // engine's ammo path rather than from anything of ours.
@@ -22,7 +22,7 @@
 // on either side for a refused summon: the client never spends at all, and
 // the server spends only after the ghost stands.
 //
-// Placeholders, all for docs/ART_DEBT.md: the hivehand's viewmodel, world
+// Placeholders, all for docs/debt/ART_DEBT.md: the hivehand's viewmodel, world
 // model and player model; the hivehand's HUD sprites (sprites/weapon_summon.txt,
 // copied from the base game's weapon_hornetgun.txt) with the gauss's ammo icon
 // standing in for a Core; the slave's zap sounds; and the Quake teleport splash
@@ -162,7 +162,7 @@ void CSummon::PrimaryAttack()
 
 void CSummon::SecondaryAttack()
 {
-	// The ultimate is the next slice (docs/ROADMAP.md, "The summon weapon --
+	// The ultimate is the next slice (docs/design/ROADMAP.md, "The summon weapon --
 	// settled"): fill the pack, hold the charge, fire the volley.  Until it
 	// exists the right click spends nothing and summons nothing; it falls to
 	// the idle, so a leaned-on button reads as a weapon doing nothing rather
@@ -200,7 +200,7 @@ void CSummon::WeaponIdle()
 bool CSummon::TrySummon()
 {
 	// Pack raises the cap by a whole ghost rather than a scale: the design's
-	// 1 -> 2 -> 3 ranks are one node in the tree today (docs/SKILL_TREE.md).
+	// 1 -> 2 -> 3 ranks are one node in the tree today (docs/systems/SKILL_TREE.md).
 	int iMax = static_cast<int>(summon_max_ghosts.value);
 	if (m_pPlayer->m_skills.HasSkill(ESkillId::Pack))
 		iMax += static_cast<int>(skill_pack_bonus.value);
@@ -299,7 +299,7 @@ bool CSummon::FindGhostSpot(Vector& vecSpot)
 // that green on the client (cl_dll/entity.cpp, ProgressionLight), as the
 // battery does in its own teal.
 //
-// Cores are found in the world only and are finite (docs/ROADMAP.md): one
+// Cores are found in the world only and are finite (docs/design/ROADMAP.md): one
 // pickup is one Core, and the carry ceiling is CORE_MAX_CARRY.  Nothing makes
 // them, so there is no place the player treks back to for more.
 //=========================================================

@@ -4,7 +4,7 @@
 *
 *	Half-Life's cut Panthereye, on the model and sounds HL: Extended ships.
 *	Its AI there exists only compiled, so this is written new, from the
-*	behaviour settled in docs/ROADMAP.md (Pillar 2: Monsters and bosses,
+*	behaviour settled in docs/design/ROADMAP.md (Pillar 2: Monsters and bosses,
 *	Panthereye): the v1 scope grilled on 2026-09-18 and the menace rework
 *	grilled on 2026-09-23.
 *
@@ -27,7 +27,7 @@
 *	Andrei's test (2026-09-23) -- the path reads wrong and the spine bone is
 *	not the right one to turn -- so all of it is behind panther_circling, off
 *	by default.  Off, the stalk and the chase run straight and the pounce is
-*	taken anywhere in the band, as v1.  See docs/ROADMAP.md.
+*	taken anywhere in the band, as v1.  See docs/design/ROADMAP.md.
 *
 *	The Wall Pounce passed the same test: it leaps at a wall, tilts in the
 *	air to stand on it, replays crouch_to_jump there and pushes off at the
@@ -266,7 +266,7 @@ const char* CPanthereye::pIdleSounds[] =
 };
 
 // The growl.  An idle pitched down, standing in until a real one exists --
-// docs/ART_DEBT.md.
+// docs/debt/ART_DEBT.md.
 static const char* PANTHER_GROWL_SOUND = "panthereye/pa_idle3.wav";
 
 const char* CPanthereye::pAlertSounds[] =
@@ -1246,7 +1246,7 @@ void CPanthereye::UpdateWallTilt()
 void CPanthereye::Claw()
 {
 	// The hit sound only for a blow that hurt; a deflect keeps the (scaled)
-	// kick and is heard as the Pulse's clang (docs/TECH_DEBT.md).
+	// kick and is heard as the Pulse's clang (docs/debt/TECH_DEBT.md).
 	bool bLanded = false;
 	CBaseEntity* pHurt = CheckTraceHullAttack(PANTHER_CLAW_REACH, gSkillData.panthereyeDmgClaw, DMG_SLASH, &bLanded);
 

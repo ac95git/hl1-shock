@@ -12,7 +12,7 @@
 using namespace vgui;
 
 // =====================================================================
-// Formatting (docs/STATUS_PANEL.md, the stats column)
+// Formatting (docs/systems/STATUS_PANEL.md, the stats column)
 //
 // ASCII "x" rather than a multiplication sign: the scheme fonts print a
 // byte at a time, and the Skill descriptions already write "x1.5".
@@ -87,7 +87,7 @@ void CStatusView::Paint(CInventoryPanel* ctx,
     int x0, int y0, int areaW, int areaH,
     vgui::Font* smallFont, vgui::Font* titleFont)
 {
-    // Chrome only, in the suit colour (docs/STATUS_PANEL.md, "Theme").
+    // Chrome only, in the suit colour (docs/systems/STATUS_PANEL.md, "Theme").
     int sr, sg, sb, dr, dg, db, lr, lg, lb, orr, ogg, obb;
     UnpackRGB(sr, sg, sb, RGB_SUIT);
     UnpackRGB(dr, dg, db, RGB_SUIT_DIM);
@@ -100,7 +100,7 @@ void CStatusView::Paint(CInventoryPanel* ctx,
     ctx->drawOutlinedRect(x0, y0, x0 + areaW, y0 + areaH);
 
     // Every label is collected and drawn after the fills and sprites
-    // (docs/TECH_DEBT.md, "VGUI Draw Order").
+    // (docs/debt/TECH_DEBT.md, "VGUI Draw Order").
     struct DeferredLabel { int x, y; std::string text; int r, g, b; };
     std::vector<DeferredLabel> labels;
 

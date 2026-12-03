@@ -514,7 +514,7 @@ cvar_t inv_rows_max = {"inv_rows_max", "9"};
 // waiting for a use press, refused) and when a dropped item re-arms.
 cvar_t item_debug = {"item_debug", "0"};
 
-// Records (docs/ROADMAP.md, "Pillar 1: Records").
+// Records (docs/design/ROADMAP.md, "Pillar 1: Records").
 //
 // An unread Record GLOWS -- the word was settled 2026-09-18, after "glint"
 // was tried and found to describe the wrong thing: a glint is a spark
@@ -542,13 +542,13 @@ cvar_t record_read_range = {"record_read_range", "112"};
 // Reset Token is found in the world.  Deliberately uncapped -- the ceiling on
 // each is how many pickups a map places, and a cap would let a found pickup
 // silently do nothing.  Raise skill_points_start to work on the tree UI
-// without hunting for pickups first.  See docs/PILLARS.md pillar 4.
+// without hunting for pickups first.  See docs/design/PILLARS.md pillar 4.
 cvar_t skill_points_start = {"skill_points_start", "0"};
 cvar_t skill_reset_tokens_start = {"skill_reset_tokens_start", "0"};
 // Debugging aid: while set, every Skill in the tree is held, cost and
 // prerequisites ignored.  It writes into the same unlocked array a purchase
 // does, so it saves, and setting it back to 0 does not take anything away --
-// a Reset Token does, or a new game.  See docs/PILLARS.md pillar 4.
+// a Reset Token does, or a new game.  See docs/design/PILLARS.md pillar 4.
 cvar_t skill_unlock_all = {"skill_unlock_all", "0"};
 
 // Skill effects.  Every one is a starting guess to be judged in play, and each
@@ -669,7 +669,7 @@ cvar_t panther_debug = {"panther_debug", "0"};
 // panther_circling 0 (the default) turns off the whole sneak-around layer --
 // Circling in both modes and the upper-body turn -- because it did not play
 // well in Andrei's test (2026-09-23) and needs heavy rework; see
-// docs/ROADMAP.md.  Off, it stalks and chases straight and pounces anywhere in
+// docs/design/ROADMAP.md.  Off, it stalks and chases straight and pounces anywhere in
 // the leap band, as v1 did.
 // panther_wall_only 1 is for testing it: no claws, no straight pounce, and
 // with no wall in reach it goes on Circling.
@@ -705,7 +705,7 @@ cvar_t katana_wave_cost = {"katana_wave_cost", "5"};
 // multiply it.
 cvar_t katana_wave_blade_damage = {"katana_wave_blade_damage", "10"};
 cvar_t skill_weapon_damage_scale = {"skill_weapon_damage_scale", "1.1"};
-// The Weapon Specialist Route (docs/SKILL_TREE.md).  Marksman multiplies
+// The Weapon Specialist Route (docs/systems/SKILL_TREE.md).  Marksman multiplies
 // player bullet damage; each Bullet Damage Stat node adds this to one
 // multiplier on it, the Melee Damage nodes' shape.  First guesses.
 cvar_t skill_marksman_scale = {"skill_marksman_scale", "1.15"};
@@ -725,7 +725,7 @@ cvar_t skill_headhunter_scale = {"skill_headhunter_scale", "1.5"};
 cvar_t skill_swap_surge_scale = {"skill_swap_surge_scale", "1.5"};
 cvar_t skill_swap_surge_window = {"skill_swap_surge_window", "2"};
 cvar_t skill_swap_surge_cooldown = {"skill_swap_surge_cooldown", "6"};
-// The Medical Route (docs/SKILL_TREE.md).  Each Healing Stat node adds this
+// The Medical Route (docs/systems/SKILL_TREE.md).  Each Healing Stat node adds this
 // to one multiplier on an Infusion's rate and a medkit's heal; Leech heals
 // this fraction of a melee hit's damage.  First guesses.
 cvar_t skill_stat_healing = {"skill_stat_healing", "0.1"};
@@ -734,7 +734,7 @@ cvar_t skill_leech_fraction = {"skill_leech_fraction", "0.1"};
 // excess drains, per second, once the Infusion ends.  First guesses.
 cvar_t skill_overheal_cap = {"skill_overheal_cap", "50"};
 cvar_t skill_overheal_decay = {"skill_overheal_decay", "2"};
-// The Energy Route (docs/SKILL_TREE.md).  Energy Damage multiplies player
+// The Energy Route (docs/systems/SKILL_TREE.md).  Energy Damage multiplies player
 // DMG_ENERGYBEAM; each Energy Damage Stat node adds to one multiplier on it;
 // Energy Efficiency scales the interval between the egon's ammo ticks (above
 // 1 is slower) and divides the katana's wave's uranium cost (read from both
@@ -764,7 +764,7 @@ cvar_t skill_last_stand_cooldown = {"skill_last_stand_cooldown", "60"};
 cvar_t skill_last_stand_low_health = {"skill_last_stand_low_health", "50"};
 cvar_t skill_last_stand_heal_scale = {"skill_last_stand_heal_scale", "2"};
 cvar_t skill_glass_cannon_max_health = {"skill_glass_cannon_max_health", "50"};
-// The Dash (docs/PILLARS.md, pillar 3) and the Shinobi Route that grows it.
+// The Dash (docs/design/PILLARS.md, pillar 3) and the Shinobi Route that grows it.
 // The burst's speed in units per second and its length in seconds, the time
 // one charge takes to come back; Dash Reach scales the length, Dash Recovery
 // and each Dash Recovery Stat node take a fraction off the recharge.  First
@@ -780,7 +780,7 @@ cvar_t skill_stat_dash_recovery = {"skill_stat_dash_recovery", "0.05"};
 // the delay it sets is m_flNextAttack, which the client predicts.
 cvar_t skill_reload_time_scale = {"skill_reload_time_scale", "0.8"};
 
-// The Pulse.  Tuning knobs -- see docs/PILLARS.md pillar 2.  The Recharge is
+// The Pulse.  Tuning knobs -- see docs/design/PILLARS.md pillar 2.  The Recharge is
 // deliberately asymmetric: a Shield that negated something recovers faster than
 // one that negated nothing, so good reads chain and whiffs strand you.
 //
@@ -789,7 +789,7 @@ cvar_t skill_reload_time_scale = {"skill_reload_time_scale", "0.8"};
 // It is the same second a hold takes to raise the Defense Matrix, so the two
 // are one motion.  The tail that used to fill 0.25-1.0 s at half damage is
 // gone with it, and so is Pulse Window's bonus: a shorter, Skill-gated parry
-// window with bonuses of its own is for later (docs/ROADMAP.md, "The Pulse's
+// window with bonuses of its own is for later (docs/design/ROADMAP.md, "The Pulse's
 // timing").
 cvar_t pulse_window = {"pulse_window", "1.0"};
 cvar_t pulse_recharge_hit = {"pulse_recharge_hit", "1.5"};
@@ -807,7 +807,7 @@ cvar_t pulse_discharge_max = {"pulse_discharge_max", "60"};
 // first-person Shield could be seen next to them.  Andrei: "they are ugly
 // compared to what we have on our hand."  The Shield's world presence is now a
 // dlight and nothing more; its real presentation is cl_dll/pulse_shield.cpp,
-// whose numbers are client cvars.  See docs/ROADMAP.md, "The Shield in first
+// whose numbers are client cvars.  See docs/design/ROADMAP.md, "The Shield in first
 // person".
 // How much of a melee attacker's view kick survives a deflect. 1 is untouched,
 // 0 removes it entirely. Deliberately not 0: a blow that glances off the Shield
@@ -820,7 +820,7 @@ cvar_t pulse_followup_time = {"pulse_followup_time", "2.0"};
 cvar_t pulse_followup_damage = {"pulse_followup_damage", "3.0"};
 cvar_t pulse_followup_knockback = {"pulse_followup_knockback", "500"};
 
-// The Defense Matrix -- the Juggernaut Route's stance (docs/SKILL_TREE.md).
+// The Defense Matrix -- the Juggernaut Route's stance (docs/systems/SKILL_TREE.md).
 // Hold the Pulse key for skill_matrix_hold seconds and it comes up; while it
 // is up, armour takes a far larger share of every hit and the player is
 // slowed.  It drops on release, at skill_matrix_duration, or at zero armour,
@@ -843,7 +843,7 @@ cvar_t skill_matrix_kill_armor = {"skill_matrix_kill_armor", "15"};
 // rate is derived, not a knob.  100 was set "to be toned down".
 cvar_t skill_matrix_grant = {"skill_matrix_grant", "100"};
 
-// The alien slave boss (docs/ROADMAP.md, "The alien slave boss").  Every number
+// The alien slave boss (docs/design/ROADMAP.md, "The alien slave boss").  Every number
 // is a first guess.  His health is sized against the arena's ammunition -- a
 // player who deflects every Overcharge must always free him first -- and his
 // Ward against a magazine or two.  The Overcharge's eight bolts together land
@@ -860,7 +860,7 @@ cvar_t slaveboss_volley_gap = {"slaveboss_volley_gap", "1.0"};
 // Freed, he stands this long from the collar breaking before he teleports out.
 cvar_t slaveboss_freed_linger = {"slaveboss_freed_linger", "5"};
 
-// The Infusion -- see docs/PILLARS.md pillar 3.  40 HP over 10 seconds is more
+// The Infusion -- see docs/design/PILLARS.md pillar 3.  40 HP over 10 seconds is more
 // than two medkits, and the duration is what pays for it: none of it lands if
 // the player does not survive the ten seconds, and it cannot answer burst
 // damage the way an instant medkit can.
@@ -882,7 +882,7 @@ cvar_t backstab_damage_scale = {"backstab_damage_scale", "3"};
 // units, so lower is a NARROWER rear arc.  -0.5 is the rear 120 degrees.
 cvar_t backstab_arc_dot = {"backstab_arc_dot", "-0.5"};
 
-// Concealment and Suspicion -- see docs/PERCEPTION.md part 2 and
+// Concealment and Suspicion -- see docs/monsters/PERCEPTION.md part 2 and
 // docs/adr/0009-suspicion-gates-the-relationship-bits.md.  Every one of these
 // is a first guess and none has been judged in play.
 //
@@ -908,7 +908,7 @@ cvar_t suspicion_drain = {"suspicion_drain", "0.35"};
 cvar_t suspicion_notice = {"suspicion_notice", "0.35"};
 cvar_t suspicion_acquire = {"suspicion_acquire", "1.0"};
 
-// The post-aggro step, settled 2026-09-17 (docs/ROADMAP.md).  A monster that
+// The post-aggro step, settled 2026-09-17 (docs/design/ROADMAP.md).  A monster that
 // watches a squadmate die jumps to this -- Noticed, not Spotted: in the open
 // the difference from acquisition is a sixth of a second, from cover it is the
 // beat the predator loop is made of.
@@ -949,7 +949,7 @@ cvar_t conceal_light_dark = {"conceal_light_dark", "0.5"};
 cvar_t noise_stance_duck = {"noise_stance_duck", "0.3"};
 cvar_t noise_stance_walk = {"noise_stance_walk", "0.6"};
 
-// The Stealth region -- docs/SKILL_TREE.md, "Stealth".  Every number a first
+// The Stealth region -- docs/systems/SKILL_TREE.md, "Stealth".  Every number a first
 // guess, set 2026-09-16 from the design's own words.
 //
 // Each Concealment Stat node makes every monster's meter fill this much
@@ -968,7 +968,7 @@ cvar_t skill_slip_away_fraction = {"skill_slip_away_fraction", "0.33"};
 // off the victim's own meter.  Below suspicion_acquire the first; below
 // suspicion_notice the second instead, not on top.  1.25 / 1.5 until
 // 2026-09-17; raised so a silenced round in the head of a witness at Noticed
-// (8 x 3 head x 1.5 Headhunter x 1.5) kills a grunt -- docs/SKILL_TREE.md.
+// (8 x 3 head x 1.5 Headhunter x 1.5) kills a grunt -- docs/systems/SKILL_TREE.md.
 cvar_t skill_ambush_spotted_scale = {"skill_ambush_spotted_scale", "1.5"};
 cvar_t skill_ambush_noticed_scale = {"skill_ambush_noticed_scale", "2.0"};
 // Shroud: a flat multiplier on the fill for the holder -- the ten Concealment
@@ -981,13 +981,13 @@ cvar_t skill_shroud_scale = {"skill_shroud_scale", "0.8"};
 cvar_t skill_phantom_duration = {"skill_phantom_duration", "4"};
 cvar_t skill_phantom_speed_scale = {"skill_phantom_speed_scale", "1.5"};
 
-// The Alien region's Hive nodes -- docs/SKILL_TREE.md, "Alien".  First guesses.
+// The Alien region's Hive nodes -- docs/systems/SKILL_TREE.md, "Alien".  First guesses.
 cvar_t skill_hive_capacity_bonus = {"skill_hive_capacity_bonus", "4"};
 cvar_t skill_hive_replenish_scale = {"skill_hive_replenish_scale", "1.5"};
 cvar_t skill_hive_attack_speed_scale = {"skill_hive_attack_speed_scale", "0.75"};
 cvar_t skill_stat_hornet_replenish = {"skill_stat_hornet_replenish", "0.05"};
 
-// The summon weapon and its ghosts -- docs/ROADMAP.md, "The summon weapon --
+// The summon weapon and its ghosts -- docs/design/ROADMAP.md, "The summon weapon --
 // settled".  First guesses, every one; the Route sells more ghosts, longer,
 // sooner, so the three Skills below are the three numbers above.  Pack is a
 // count rather than a scale because the design's 1 -> 2 -> 3 ranks are one

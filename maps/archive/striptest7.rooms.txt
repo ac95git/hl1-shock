@@ -1,4 +1,4 @@
-# Test strip 7, 2026-12-02: the mine's texture theme (docs/TEXTURE_THEME.md) and its two eras. HAUL_A
+# Test strip 7, 2026-12-02: the mine's texture theme (docs/maps/TEXTURE_THEME.md) and its two eras. HAUL_A
 # is modern: steel sets, bolts and mesh, the modern track (creosoted sleepers, clean ballast, polished
 # rail heads). HAUL_B is old: timber sets at its mouths and across the fault, no bolts or mesh, and an
 # old track (dry sleepers, muddy ballast, rusted rails), severed at the junction. The floor is mn_floor.

@@ -148,10 +148,10 @@ void CFuncWallToggle::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYP
 // slave's beam that reaches it goes back to the slave who fired it, with a
 // Stagger.  Back to the shooter rather than anywhere else because a Barrier has
 // no crosshair (docs/adr/0016).  It is how the fight with the slave boss is
-// taught before it (docs/ROADMAP.md, "The Barrier").
+// taught before it (docs/design/ROADMAP.md, "The Barrier").
 //
 // Drawn additive unless the mapper says otherwise; the texture is Andrei's to
-// paint and a stock one stands in (docs/ART_DEBT.md, "The Barrier -- texture").
+// paint and a stock one stands in (docs/debt/ART_DEBT.md, "The Barrier -- texture").
 
 bool SlaveBeamFrom(entvars_t* pevInflictor, int bitsDamageType); // islave.cpp
 void SlaveStagger(CBaseEntity* pEntity);                          // islave.cpp
@@ -234,7 +234,7 @@ void CBarrier::TraceAttack(entvars_t* pevAttacker, float flDamage, Vector vecDir
 	UTIL_EmitAmbientSound(ENT(pev), vecFrom, "weapons/electro6.wav", 0.8, ATTN_NORM, 0, RANDOM_LONG(90, 110));
 
 	// A Stagger only.  Whether a returned beam should also hurt is open
-	// (docs/ROADMAP.md); the teaching scene needs only the flinch.
+	// (docs/design/ROADMAP.md); the teaching scene needs only the flinch.
 	SlaveStagger(pSlave);
 }
 

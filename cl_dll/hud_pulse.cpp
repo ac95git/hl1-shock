@@ -41,7 +41,7 @@ DECLARE_MESSAGE(m_Pulse, PulseHit)
 // identical icons apart.  A cyan HUD would have erased that difference
 // anyway, so the readout gives the colour up and leans on its charge bar,
 // which the armour has no equivalent of.  The real fix is a sprite of its
-// own -- docs/ART_DEBT.md, "The Pulse -- readout icon".
+// own -- docs/debt/ART_DEBT.md, "The Pulse -- readout icon".
 
 bool CHudPulse::Init()
 {

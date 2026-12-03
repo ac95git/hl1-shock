@@ -341,7 +341,7 @@ void CInventoryGridView::Paint(
 
 	// ---- Entries ----
 	// Stack counts are collected during the sprite pass and drawn after it
-	// (vgui_deferred_text.h; docs/TECH_DEBT.md, the VGUI draw-order rule).
+	// (vgui_deferred_text.h; docs/debt/TECH_DEBT.md, the VGUI draw-order rule).
 	CDeferredText deferredCountLabels;
 
 	for (int i = 0; i < (int)entries.size(); ++i)

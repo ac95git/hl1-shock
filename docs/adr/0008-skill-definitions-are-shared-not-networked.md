@@ -19,7 +19,7 @@ copy** of every name and description. Adding a Skill meant editing both tables, 
 it when only one was edited.
 
 Two consequences were already being felt. Adding a second prerequisite was scoped in
-[PILLARS.md](../PILLARS.md) as "6 bytes per node becomes 7 … leaving room for roughly eight more
+[PILLARS.md](../design/PILLARS.md) as "6 bytes per node becomes 7 … leaving room for roughly eight more
 Skills before the message has to be chunked" — a design constraint arising purely from sending
 constants. And the client and server could disagree about how many Skills exist, silently.
 

@@ -1,4 +1,4 @@
-// The Crew -- the friendly humans of the facility (docs/ROADMAP.md, "The Crew
+// The Crew -- the friendly humans of the facility (docs/design/ROADMAP.md, "The Crew
 // -- grilled 2026-09-24").  Four kinds, one classname each, on one talk-
 // monster base: monster_miner, monster_security, monster_construction,
 // monster_technician.
@@ -18,7 +18,7 @@
 // speech -- hello, idle chatter, "stop staring" -- is audio only and never
 // prints: until a pool has recordings in it, that kind is silent unprompted.
 //
-// Bodies, for now (docs/ART_DEBT.md, "The Crew"): the miner is the maddened's
+// Bodies, for now (docs/debt/ART_DEBT.md, "The Crew"): the miner is the maddened's
 // model as it stands, in the five clean hair colours; construction wears the
 // miner's until its own exists; security stands in as Barney until the
 // Barney-rig crew are built; the technician is scientist_suit, the
@@ -806,7 +806,7 @@ MONSTERSTATE CCrew::GetIdealState()
 // The four kinds
 //=========================================================
 
-// The miner: the maddened's body as it stands (docs/MADDENED.md), no mouth,
+// The miner: the maddened's body as it stands (docs/monsters/MADDENED.md), no mouth,
 // the five clean hair colours, at random unless `hair` picks one.  Keyvalue
 // `pick 1` puts the pick in his hand for a scene at a face.
 #define CREW_MINER_MODEL "models/maddened.mdl"

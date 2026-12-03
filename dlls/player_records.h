@@ -28,7 +28,7 @@ struct CPlayerRecords
 	// Which of those arrived by record_grant rather than by being read.
 	//
 	// This is what makes "a found document never leaves the suit's memory"
-	// (docs/ROADMAP.md) true by construction instead of by a rule a mapper
+	// (docs/design/ROADMAP.md) true by construction instead of by a rule a mapper
 	// has to remember: Forget refuses anything not in here, so a revoke
 	// aimed at a real document does nothing at all.  The server cannot ask
 	// records.txt whether a Record is Guidance -- the file is the client's

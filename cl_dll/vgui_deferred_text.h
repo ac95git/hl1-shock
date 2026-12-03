@@ -1,7 +1,7 @@
 // vgui_deferred_text.h -- the one type for the VGUI draw-order workaround.
 //
 // Text drawn from a VGUI paint before a later SPR_DrawAdditive is overwritten
-// by the sprite (docs/TECH_DEBT.md, "VGUI Draw Order: All Sprites, Then All
+// by the sprite (docs/debt/TECH_DEBT.md, "VGUI Draw Order: All Sprites, Then All
 // Text").  The cause is not understood; the workaround is to collect every
 // piece of text during the sprite pass and draw it all at the end of the
 // paint.  Until 2026-09-20 each panel re-invented that as a local struct and

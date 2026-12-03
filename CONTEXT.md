@@ -2,11 +2,11 @@
 
 The custom gameplay layer built on top of the Half-Life SDK: exploration, enhanced combat, custom items,
 skill trees, inventory management, and stealth. This file defines what the words mean. It is a glossary —
-how any of it is built belongs in [docs/PILLARS.md](docs/PILLARS.md) and [docs/adr/](docs/adr/).
+how any of it is built belongs in [docs/design/PILLARS.md](docs/design/PILLARS.md) and [docs/adr/](docs/adr).
 
 Every term here is **settled**: it names something that exists, and code, comments and commits are expected
 to use it. Names for things that are only intended are held separately, as proposals, under
-[Proposed vocabulary](docs/ROADMAP.md#proposed-vocabulary) in the roadmap. A term graduates from there to
+[Proposed vocabulary](docs/design/ROADMAP.md#proposed-vocabulary) in the roadmap. A term graduates from there to
 here when the feature it names is designed.
 
 ## Language
@@ -209,7 +209,7 @@ _Avoid_: parry, block, dodge, guard
 **Shield**:
 The field a Pulse raises around the player. It exists only for the Pulse Window and is gone once that
 closes. In first person it is **drawn as a surface the player is inside**, formed and withdrawn from the
-crosshair (settled 2026-09-20, [ROADMAP.md](docs/ROADMAP.md#the-shield-in-first-person--settled-2026-09-20-built-and-seen)) —
+crosshair (settled 2026-09-20, [ROADMAP.md](docs/design/ROADMAP.md#the-shield-in-first-person--settled-2026-09-20-built-and-seen)) —
 which makes the Avoid list below a live temptation rather than a theoretical one. It is the Shield seen
 from within; it is not a bubble and not a barrier — a **Barrier** is the world entity of the same tech, below.
 _Avoid_: bubble, barrier, aura, forcefield
@@ -293,7 +293,7 @@ _Avoid_: stack, stamina; cooldown for the charges themselves (Recharge is the Pu
 **Status**:
 The Inventory Panel's third tab: the Modules found, as Slots on the suit, and the build's final numbers.
 Every number is what the game actually uses, with every always-on bonus folded in; situational bonuses
-are not on it. Designed 2026-09-16 ([docs/STATUS_PANEL.md](docs/STATUS_PANEL.md)).
+are not on it. Designed 2026-09-16 ([docs/systems/STATUS_PANEL.md](docs/systems/STATUS_PANEL.md)).
 _Avoid_: stats page, character sheet, loadout
 
 **Slot**:
@@ -433,7 +433,7 @@ _Avoid_: ghost slave (the classname says slave once already), pet, minion, summo
 ### The alien slave boss
 
 Settled 2026-09-23 and built the same day (`monster_alien_slave_boss`, verified in game);
-[ROADMAP.md](docs/ROADMAP.md#the-alien-slave-boss) is the design.
+[ROADMAP.md](docs/design/ROADMAP.md#the-alien-slave-boss) is the design.
 
 **Ward**:
 The alien slave boss's protection, the Nihilanth's: a green glow round his body that takes all damage, melee
@@ -458,7 +458,7 @@ _Avoid_: shackles, restraints, chains, collar (for all three)
 Miners degraded by years of exposure to the crystal (since 2026-12-02): replaced, or run off to hide in the
 mine. Victims, not followers. A **maddened miner** is `monster_maddened`, a melee human on the
 player's body who walks, always, and swings a pick; everyone's enemy and his own kind's ally (`CLASS_MADDENED`).
-Built 2026-09-19; [docs/MADDENED.md](docs/MADDENED.md) is the record.
+Built 2026-09-19; [docs/monsters/MADDENED.md](docs/monsters/MADDENED.md) is the record.
 _Avoid_: zombie, infected, thrall, cultist for a maddened miner
 
 **The resistance**:

@@ -622,7 +622,7 @@ void ClientCommand(edict_t* pEntity)
 	else if (FStrEq(pcmd, "inv_addrows"))
 	{
 		// Cheat-gated tuning aid: grow the Grid without needing an upgrade
-		// pickup, so the maximum can be judged by eye. See docs/PILLARS.md.
+		// pickup, so the maximum can be judged by eye. See docs/design/PILLARS.md.
 		if (0 != g_psv_cheats->value)
 		{
 			const int n = (CMD_ARGC() >= 2) ? atoi(CMD_ARGV(1)) : 1;
@@ -683,7 +683,7 @@ void ClientCommand(edict_t* pEntity)
 	{
 		// Cheat-gated testing aid: the alien slave boss on the floor 256 units
 		// ahead, facing the player, so his fight can be played on topmap before
-		// wing one exists (docs/SLAVE_BOSS_CHECKLIST.md).
+		// wing one exists (docs/archive/SLAVE_BOSS_CHECKLIST.md).
 		if (0 != g_psv_cheats->value)
 		{
 			UTIL_MakeVectors(Vector(0, player->pev->v_angle.y, 0));
@@ -837,7 +837,7 @@ void ClientCommand(edict_t* pEntity)
 	else if (FStrEq(pcmd, "skill_addpoints"))
 	{
 		// Cheat-gated tuning aid, mirroring inv_addrows: spend against the
-		// tree without hunting for pickups first. See docs/PILLARS.md.
+		// tree without hunting for pickups first. See docs/design/PILLARS.md.
 		if (0 != g_psv_cheats->value)
 		{
 			const int n = (CMD_ARGC() >= 2) ? atoi(CMD_ARGV(1)) : 1;
@@ -869,7 +869,7 @@ void ClientCommand(edict_t* pEntity)
 		// Cheat-gated tuning aid for the hidden regions: open a gate (or
 		// every gate) without finding its Module first, the way
 		// skill_addpoints skips hunting for pickups.  <n> is the EGate
-		// number (docs/SKILL_TREE.md, "Reveal gates"); "all" opens them all.
+		// number (docs/systems/SKILL_TREE.md, "Reveal gates"); "all" opens them all.
 		if (0 != g_psv_cheats->value && CMD_ARGC() >= 2)
 		{
 			const char* arg = CMD_ARGV(1);
@@ -1256,7 +1256,7 @@ void ClientPrecache()
 	UTIL_PrecacheOther("monster_alien_slave_boss");
 
 	// Cleave's ready cue and the Follow-Up's attack sound, both placeholders
-	// (docs/ART_DEBT.md).  Here rather than on the crowbar because the cue
+	// (docs/debt/ART_DEBT.md).  Here rather than on the crowbar because the cue
 	// plays from the player, whatever is in hand.
 	PRECACHE_SOUND("buttons/blip2.wav");
 	PRECACHE_SOUND("zombie/claw_strike1.wav");

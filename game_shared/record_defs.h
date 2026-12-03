@@ -2,7 +2,7 @@
 
 // ---------------------------------------------------------
 // Records: the documents the player reads in the world and the suit
-// keeps in its memory (docs/ROADMAP.md, "Pillar 1: Records").
+// keeps in its memory (docs/design/ROADMAP.md, "Pillar 1: Records").
 //
 // Nothing about a Record's TEXT lives here.  That is records.txt in the
 // mod directory, read by the client alone -- prose gets rewritten
@@ -70,7 +70,7 @@ inline void RecordMaskSet(unsigned char* mask, int id, bool value)
 
 // ---------------------------------------------------------
 // The stand-in model for a loose document, until the real one exists
-// (docs/ART_DEBT.md).  A security card is the flattest thing vanilla
+// (docs/debt/ART_DEBT.md).  A security card is the flattest thing vanilla
 // ships; it is wrong and is meant to look wrong.  A mapper overrides it
 // with the ordinary "model" keyvalue, and the fixed form -- a terminal, a
 // wall notice, a roster -- is brushwork and uses no model at all.

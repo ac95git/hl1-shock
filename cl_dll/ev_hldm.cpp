@@ -1466,7 +1466,7 @@ void EV_KatanaArc(event_args_t* args)
 // crowbar, 1 gauss-orange for the katana.  Motion is what says "air" and the
 // belly leading is what says it came from the swing.  A stationary gold
 // laser bow was the first build and read as a fence.  Placeholder look,
-// docs/ART_DEBT.md; the mechanism stays.
+// docs/debt/ART_DEBT.md; the mechanism stays.
 static void EV_CleaveThink(struct tempent_s* ent, float frametime, float currenttime)
 {
 	const Vector src = ent->entity.baseline.vuser3;
@@ -1514,7 +1514,7 @@ static void EV_CleaveThink(struct tempent_s* ent, float frametime, float current
 	// A point that has met a wall is dead: it stops there and is not drawn
 	// again, so the wave dies against walls instead of passing through them.
 	// Walls only -- world brushes, doors, crates -- never a monster or a
-	// player.  The damage landed at the swing (docs/PILLARS.md) and each
+	// player.  The damage landed at the swing (docs/design/PILLARS.md) and each
 	// victim shows it in its own blood and flinch; and the bow is born inside
 	// the player's own box, so a trace that could see studio models saw the
 	// player first and killed the wave as it left them.  One bit per point,

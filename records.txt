@@ -1,4 +1,4 @@
-// records.txt -- the mod's Records (docs/ROADMAP.md, "Pillar 1: Records").
+// records.txt -- the mod's Records (docs/design/ROADMAP.md, "Pillar 1: Records").
 //
 // The repo copy is the source of truth.  Copy it to the mod directory by
 // hand after every change, like sprites/hud.txt and the FGD.  It is read

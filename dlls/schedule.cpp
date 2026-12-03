@@ -1417,7 +1417,7 @@ Task_t* CBaseMonster::GetTask()
 //=========================================================
 Schedule_t* CBaseMonster::GetSchedule()
 {
-	// The Search (docs/PERCEPTION.md).  A body in earshot, no enemy, and a
+	// The Search (docs/monsters/PERCEPTION.md).  A body in earshot, no enemy, and a
 	// profile that cares: ask whether this monster is the one to go -- a
 	// loner always is, a squad member only if its leader picks it -- and if
 	// so run the SDK's own investigate schedule to it.  Everyone else falls

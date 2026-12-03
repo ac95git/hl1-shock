@@ -62,7 +62,7 @@ void CCrowbar::Precache()
 	PRECACHE_SOUND("weapons/cbar_hitbod3.wav");
 	PRECACHE_SOUND("weapons/cbar_miss1.wav");
 
-	// Backstab cue. Placeholder -- see docs/ART_DEBT.md.
+	// Backstab cue. Placeholder -- see docs/debt/ART_DEBT.md.
 	PRECACHE_SOUND("debris/bustflesh1.wav");
 	PRECACHE_SOUND("debris/bustflesh2.wav");
 
@@ -656,7 +656,7 @@ bool CCrowbar::Swing(bool fFirst)
 				// EMIT_SOUND does not reach CSoundEnt, so this tells the player
 				// what happened without telling any monster. Weapon noise stays
 				// entirely owned by m_iWeaponVolume below -- see
-				// docs/PERCEPTION.md.
+				// docs/monsters/PERCEPTION.md.
 				if (bBackstab)
 				{
 					EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_VOICE,

@@ -73,7 +73,7 @@ public:
 	// leader; not saved, like the schedule it refers to.
 	EHANDLE m_hSearcher;
 
-	// The leader's half of the Search (docs/PERCEPTION.md): pick the nearest
+	// The leader's half of the Search (docs/monsters/PERCEPTION.md): pick the nearest
 	// free member -- the leader included -- to go and look at a body, hand it
 	// the spot, and return it; NULL when nobody is free or this body has
 	// already been answered.  Called on the leader by whichever member heard,

@@ -37,7 +37,7 @@ public:
 	virtual bool AutoPickupOnTouch(CBasePlayer* pPlayer) { return true; }
 
 	// Used on the spot instead of being carried, when using it now wastes
-	// nothing. Returns true if it was consumed. See docs/PILLARS.md.
+	// nothing. Returns true if it was consumed. See docs/design/PILLARS.md.
 	virtual bool ConsumeOnContact(CBasePlayer* pPlayer) { return false; }
 
 	// Runs MyTouch plus the acquire bookkeeping (targets, respawn, removal).

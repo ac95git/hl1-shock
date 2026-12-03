@@ -5,7 +5,7 @@
 // far harder and swings far slower -- and in the models.  Everything else it
 // inherits, which is the point: one melee rule set, two weapons.
 //
-// Two clicks (docs/ROADMAP.md, the katana rework).  The left is the slash,
+// Two clicks (docs/design/ROADMAP.md, the katana rework).  The left is the slash,
 // blade only, heavy and slow: burst.  The right swings the blade light and
 // fast and throws the wave: CKatanaWave below, an unseen projectile that
 // carries the damage along the flight of the crescent the client draws

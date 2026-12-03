@@ -461,7 +461,7 @@ bool CBasePlayer::TakeDamage(entvars_t* pevInflictor, entvars_t* pevAttacker, fl
 	// needs no state of its own. A dodge, not immunity: falls and drowning
 	// still land, so an Air Dash dive that meets the floor inside its burst is
 	// still a fall, and the dive's damage stays the open review it is
-	// (docs/ROADMAP.md, Shinobi). Everything else is refused, time-based ticks
+	// (docs/design/ROADMAP.md, Shinobi). Everything else is refused, time-based ticks
 	// included -- a poison tick inside a 200 ms burst is noise either way, and
 	// one rule beats a list. After Last Stand, which refuses everything, and
 	// before Ricochet, so no downstream system sees a hit that never landed.
@@ -555,7 +555,7 @@ bool CBasePlayer::TakeDamage(entvars_t* pevInflictor, entvars_t* pevAttacker, fl
 
 	// A hit that actually landed shuts the reader. Reading happens in real
 	// time in an unsafe world, and the Record was registered by the press
-	// that opened it, so nothing is lost by closing it (docs/ROADMAP.md,
+	// that opened it, so nothing is lost by closing it (docs/design/ROADMAP.md,
 	// "Pillar 1: Records"). Below everything that can refuse the damage, so
 	// a Shield or a Ricochet that turned the hit away does not interrupt.
 	CloseRecordReader(this);
@@ -2821,7 +2821,7 @@ void CBasePlayer::UpdatePlayerSound()
 	// now calculate the best target volume for the sound. If the player's weapon
 	// is louder than his body/movement, use the weapon volume, else, use the body volume.
 
-	// Moving quietly on purpose -- see docs/PERCEPTION.md.  Deliberately NOT
+	// Moving quietly on purpose -- see docs/monsters/PERCEPTION.md.  Deliberately NOT
 	// folded into iBodyVolume, because the weapon-versus-body comparison below
 	// is also what decides whether bits_SOUND_COMBAT gets set, and that bit is
 	// what promotes a monster from IDLE to ALERT.  Scale the body volume before
@@ -3453,7 +3453,7 @@ bool CBasePlayer::Save(CSave& save)
 //=========================================================
 
 // Placeholder: the crowbar's death-notice icon, so "ready" reads as
-// "melee".  See docs/ART_DEBT.md.
+// "melee".  See docs/debt/ART_DEBT.md.
 static const char* const k_CleaveIconSprite = "d_crowbar";
 
 bool CBasePlayer::CleaveReady() const
@@ -4069,7 +4069,7 @@ bool CBasePlayer::FlashlightIsOn()
 	return FBitSet(pev->effects, EF_DIMLIGHT) || NightVisionIsOn();
 }
 
-// ---- Phantom (docs/SKILL_TREE.md, "Stealth") ----
+// ---- Phantom (docs/systems/SKILL_TREE.md, "Stealth") ----
 bool CBasePlayer::PhantomActive() const
 {
 	return m_flPhantomUntil > 0 && gpGlobals->time < m_flPhantomUntil;
@@ -4082,7 +4082,7 @@ void CBasePlayer::PhantomStart()
 	// The design asked for a cue at both ends of the window. The start half
 	// lives here, at the one call site (the crowbar's two Backstab branches);
 	// PhantomSync below sees the end. Placeholder -- see the report /
-	// docs/ART_DEBT.md: buttons/blip2.wav, already the Skill Tree's own cue
+	// docs/debt/ART_DEBT.md: buttons/blip2.wav, already the Skill Tree's own cue
 	// for a timed state returning (CleaveThink's cooldown blip), pitched up
 	// here to read as "starting" rather than "ready".
 	EMIT_SOUND_DYN(ENT(pev), CHAN_ITEM, "buttons/blip2.wav", 0.6, ATTN_NORM, 0, 150);
@@ -4138,7 +4138,7 @@ void CBasePlayer::FlashlightTurnOn()
 	if (HasSuit())
 	{
 		// Night Vision replaces the flashlight once its Module is found
-		// (docs/SKILL_TREE.md, "The Night Vision Module"): same key, same
+		// (docs/systems/SKILL_TREE.md, "The Night Vision Module"): same key, same
 		// battery, EF_NIGHTVISION instead of EF_DIMLIGHT so it emits no
 		// light the world -- or a monster -- can see.
 		const bool nightVision = m_skills.IsGateOpen(EGate::NightVision);
@@ -4273,7 +4273,7 @@ void CBasePlayer::ImpulseCommands()
 	}
 	case 100:
 		// The flashlight key. Toggles Night Vision instead once its Module
-		// is found (docs/SKILL_TREE.md, "The Night Vision Module") --
+		// is found (docs/systems/SKILL_TREE.md, "The Night Vision Module") --
 		// FlashlightTurnOn/Off decide which device that is, so this case
 		// never needs to know.
 		if (FlashlightIsOn())
@@ -5589,7 +5589,7 @@ void CBasePlayer::DropPlayerItem(char* pszItemName)
 
 			// Hand the weapon back to the world as an ordinary pickup rather
 			// than a box: a crowbar on the floor should read as a crowbar.
-			// Boxes are for Stacks -- see docs/PILLARS.md.
+			// Boxes are for Stacks -- see docs/design/PILLARS.md.
 			//
 			// RemovePlayerItem also releases the Cells this weapon held.
 			RemovePlayerItem(pWeapon);
@@ -5856,7 +5856,7 @@ void CStripWeapons::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE 
 		return;
 
 	// With the flag, the end of a shift: suit, weapons and everything in the
-	// Grid are handed in (docs/ROADMAP.md, "The cold open").  The Entries go
+	// Grid are handed in (docs/design/ROADMAP.md, "The cold open").  The Entries go
 	// one by one rather than through Clear(), which would also forget the
 	// Rows the player has been granted.
 	const bool bEverything = (pev->spawnflags & SF_STRIP_SUIT_AND_GRID) != 0;

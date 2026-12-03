@@ -296,7 +296,7 @@ float PlayerFallTakenScale(CBasePlayer* pPlayer);
 class CBaseEntity;
 float PlayerAmbushScale(CBasePlayer* pPlayer, CBaseEntity* pVictim);
 
-// Sends the Status page's numbers (docs/STATUS_PANEL.md).  Called at the
+// Sends the Status page's numbers (docs/systems/STATUS_PANEL.md).  Called at the
 // end of SendSkillTreeToClient, since every change that moves a number is
 // already a skill-tree sync.
 void SendSkillStatsToClient(CBasePlayer* pPlayer);
@@ -306,7 +306,7 @@ void SendSkillStatsToClient(CBasePlayer* pPlayer);
 float PlayerMedkitHeal(CBasePlayer* pPlayer);
 
 // =====================================================================
-// The Alien region's Hive nodes (docs/SKILL_TREE.md, "Alien").
+// The Alien region's Hive nodes (docs/systems/SKILL_TREE.md, "Alien").
 //
 // The hornet carry ceiling: HORNET_MAX_CARRY, plus the Hive Capacity
 // bonus if that Skill is held.  Read wherever the ceiling that actually

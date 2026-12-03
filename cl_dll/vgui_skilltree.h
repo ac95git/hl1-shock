@@ -35,7 +35,7 @@ public:
 
     // Apply a server state sync: an unlocked mask (k_SkillMaskBytes long),
     // the player's unspent Skill Points, their banked Reset Tokens, and the
-    // open-gates bitmask (one bit per EGate value; docs/SKILL_TREE.md,
+    // open-gates bitmask (one bit per EGate value; docs/systems/SKILL_TREE.md,
     // "Reveal gates").
     void UpdateState(const unsigned char* unlockedMask, int skillPoints, int resetTokens, unsigned char openGates);
 
@@ -129,7 +129,7 @@ private:
     // segments walking the perimeter. 'alpha' drives the blink once armed.
     void DrawHazardFrame(CInventoryPanel* ctx, const IRect& r, int seg, int alpha) const;
 
-    // ---- The suit's circuit (docs/SKILL_PANEL.md "The board") ----
+    // ---- The suit's circuit (docs/systems/SKILL_PANEL.md "The board") ----
     //
     // Painted in this literal order -- substrate, washes, traces, then the
     // node frames themselves -- each a small helper rather than folding
@@ -272,7 +272,7 @@ private:
     // scaling down to fit anything narrower than ~1600px.
     //
     // Square, since nothing is printed on a node under the board design
-    // (docs/SKILL_TREE.md).  The sizes are docs/SKILL_MAP.md's "Sizes":
+    // (docs/systems/SKILL_TREE.md).  The sizes are docs/systems/SKILL_MAP.md's "Sizes":
     // Stat pad, Minor, Medium, Major, and the Suit's processor.
     static constexpr int k_TierNodeW[(int)ENodeTier::_Count] = { 36, 50, 62, 74, 92 };
     static constexpr int k_TierNodeH[(int)ENodeTier::_Count] = { 36, 50, 62, 74, 92 };
@@ -286,7 +286,7 @@ private:
     static constexpr int k_PinThickness = 2;
 
     // The grid step, both axes: 112 for the 15x15 board at 1:1
-    // (docs/SKILL_MAP.md, Sizes).  skilltree_step overrides it for judging
+    // (docs/systems/SKILL_MAP.md, Sizes).  skilltree_step overrides it for judging
     // by eye; 0 means this.
     static constexpr int k_Step = 112;
     int m_step = k_Step; // as last read from the cvar, part of the cached layout
