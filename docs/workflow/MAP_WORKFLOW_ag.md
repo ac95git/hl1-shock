@@ -184,8 +184,16 @@ steel, rails, the track, entities and notes. Clicking a zone opens its inspector
 how built, what it connects to, what is in it, which textures it shows with their theme slots, and what
 the generator warns about it.
 
-- **It views and discusses; it does not edit.** The spec is the agent's to write, as step 1 says.
-  Dragging rooms is left for later, if notes turn out not to be enough.
+- **It never edits the spec.** The spec is the agent's to write, as step 1 says. What Andrei draws
+  goes in the notes file (grilled 2026-12-04: a sketch layer, no versions, Ctrl+Z / Ctrl+Y for slips).
+- **Sketches** are boxes Andrei drags out (▭ Box or R; snap 64, Shift 16), each `{"id": "s3",
+  "rect": [x0, y0, x1, y1], "z", "h", "label"}` in the notes file's `sketches` list: floor `z`, top
+  `z + h`, height 176 unless he set one. When he says "sketch 3", the agent writes the room line (the
+  label says what it is; profile and options are the agent's call from the map's doc), regenerates,
+  **deletes the sketch from the file**, and tells him "sketch 3 → `ROOM_NAME`".
+- **Numbers never shift**: "note 3" is thread `n3`, "sketch 3" is box `s3`. `"last": {"n", "s"}` holds
+  the highest number given; a deleted number is never reused, so bump `last` when adding one by hand.
+  Pins drag; dropped, a pin re-anchors to the room under it.
 - **Notes live in `maps/<name>.notes.json`**, beside the spec, and are committed with it: threads
   pinned to a room (its name plus an offset, so a pin follows the room when the spec moves it), each
   open or resolved. When Andrei says there are notes, the agent reads the file, changes the spec, and

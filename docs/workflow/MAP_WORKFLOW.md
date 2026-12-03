@@ -17,7 +17,7 @@ starts earlier, as a grill, a spec and 2D plans in the Map Planner. What a map m
 - Replace the placeholder textures `steelset`, `steelclamp`, `faultrock` ([ART_DEBT.md](../debt/ART_DEBT.md)).
 - `era=old` timber sets work on `profile=flat` only so far.
 - The `ditch` line is kept for another try; it was left out of mines2.
-- Map Planner: dragging rooms waits until notes prove not enough.
+- Map Planner: try the sketch boxes, the draggable pins and Ctrl+Z (built 2026-12-04, not tried yet).
 
 ## Agreed
 
@@ -43,7 +43,7 @@ starts earlier, as a grill, a spec and 2D plans in the Map Planner. What a map m
 - The grill is a fixed set: one purpose (at most one secondary), what the player leaves with, four to eight beats, gates, budget, neighbours.
 - No `.map` is generated until Andrei agrees the plans. Layout faults found on the first fullbright walk go back to the spec, and the map is regenerated.
 - J.A.C.K. opens once, for texture, light, detail and non-box shapes; the generator never runs on that map again.
-- The Map Planner views and discusses, it does not edit. Notes live in `maps/<name>.notes.json`; the agent replies in the thread, Andrei resolves.
+- The Map Planner never edits the spec. Andrei pins notes and sketches boxes (a label and a height each) in `maps/<name>.notes.json`; the agent builds a sketch into the spec and deletes it, and replies in a note's thread, which Andrei resolves. "Note 3" and "sketch 3" never change meaning. No versions: the loop is generate → review → repeat, and Ctrl+Z covers a slip.
 - A level change needs its pair: the arriving map has a `trigger_changelevel` back with the same landmark, even for a one-way change.
 - A seam between two maps sits in a sealed box made once in one map and taken into the other by `copy`.
 
