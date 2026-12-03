@@ -17,7 +17,6 @@ starts earlier, as a grill, a spec and 2D plans in the Map Planner. What a map m
 - Replace the placeholder textures `steelset`, `steelclamp`, `faultrock` ([ART_DEBT.md](../debt/ART_DEBT.md)).
 - `era=old` timber sets work on `profile=flat` only so far.
 - The `ditch` line is kept for another try; it was left out of mines2.
-- Map Planner: try the sketch boxes, the draggable pins and Ctrl+Z (built 2026-12-04, not tried yet).
 
 ## Agreed
 
