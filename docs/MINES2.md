@@ -299,13 +299,41 @@ at the face, nobody spoke, and the player blew himself up (67 → 51) with blood
 - **The tunnels are to be made more complex.** Today each one is a straight line with a point of
   interest at the end.
 
-Seen in the recording, not commented on: the near-black stretches at 3:06–3:09 and 3:24–3:27 (a
-junction and the ramp down), and the drift back from lesson 2; the pump room's sump water is green, not
-the amber the node wants; the rock-to-`XENO_14` edge shows at 3:15–3:21; lesson 1's miner speaks of
-the old drift rather than telling the player to take a sample; something with four thin legs stood by a
-lit doorway in the chamber wall at 4:21; the chamber floor is a flat field; and the Crew's talk trips
-`ASSERT(pszSentence != nullptr)` (`dlls/subs.cpp:445`) on screen, since `CCrew::TalkInit` nulls the
-sentence groups the base talk code still plays.
+What the walk showed and Andrei did not comment on is in the action points below, marked S.
+
+### Action points
+
+Marked **A** are Andrei's decisions above; **S** the agent's suggestions for what the walk showed, not
+yet agreed. **G** needs a grill before it can be built. Sizes as in [MINES1_LEFT.md](MINES1_LEFT.md).
+
+| # | Action | Kind | Size |
+| --- | --- | --- | --- |
+| **The blast** | | | |
+| 1 | Grill the face's layout and the scene: where the crew stand, where they run, the player's safe spot, the gas's extent | A, G | — |
+| 2 | **A wall-mounted satchel**: the tripmine's placement (stuck to the surface it is aimed at), fired by the satchel's remote; the placed charge fires a target so the scene can follow | A, code | M |
+| 3 | The crew's lines in `crew_lines.txt`: before (the radius, the risks), on placement (the run), after (the blast too large, the gas) | A | S |
+| 4 | The crew's scripts: talk, then run to their marks when the charge is placed (`scripted_sequence` or a run-to-point on the placement's target) | A | M |
+| 5 | **The gas blast**: the face's charge sets off a second, larger chain (`env_explosion`s, shake, fire, dust) that reaches the player unless he has backed off or taken cover; its damage tuned to kill at the face | A | M |
+| 6 | The face area rebuilt to the grill's layout: the safe spot, the crew's marks, room to back off | A | M |
+| **Side road B** | | | |
+| 7 | Grill what makes the stretch past the fence uncomfortable (dark, sound, the bad air, Xen, the geometry going wrong) | A, G | — |
+| 8 | B lengthened, lit dimly or with a flickering lamp (a light style), the old lamp kept | A | S |
+| 9 | The blockage 400–800 units in: a fence, a fence door with a lock (`func_door`, locked sound), signs | A | M |
+| 10 | Lesson 1's miner gets the "take a sample" line; the old-drift warning moves to someone at B's mouth, where the fence now backs it up | S | S |
+| **The Sample and the chamber** | | | |
+| 11 | Grill the Sample scenarios, scenario 1 first (the tip of a great crystal, floating platforms, the top crumbling, the fall, the blackout) | A, G | — |
+| 12 | The Sample's look: a crystal and a rare artifact at once. A model, in the agent's lane or Andrei's | A | M |
+| 13 | The great crystals reworked to the scenario chosen | A | M |
+| 14 | The chamber's floor dressed: a flat field today (4:24) | S | S |
+| 15 | The three `xen_spore`s: placed where they read as growth, not as a creature at a doorway (4:21) | S | S |
+| **The whole map** | | | |
+| 16 | Grill the supports again: steel that keeps its own shape, not the rock's | A, G | — |
+| 17 | Grill the tunnels' complexity: bends, branches, things met on the way and not only at the end; then the spec reworked | A, G | — |
+| 18 | The walls fixed: what is wrong with them, in Andrei's words, before any work | A, ask | — |
+| 19 | Lamps where the walk went dark: the junction at 3:06–3:09, the ramp down at 3:24–3:27, the drift back from lesson 2 | S | S |
+| 20 | The pump room: a lamp, and the sump's amber glint the node wants (green and dark today) | S | S |
+| 21 | Transition textures between the rock and `XENO_14` (the edge shows at 3:15–3:21; TEXTURE_THEME.md) | S | M |
+| 22 | The inventory at 4:48: one Shard stack apart, an empty cell before it; check whether that is a grid bug | S, check | S |
 
 ## Open
 

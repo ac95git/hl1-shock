@@ -34,6 +34,18 @@ Sample handed in. Today the way in works; nothing after the return does.
 | 11 | `mines2`'s airlock stops cycling after the quake | The way home is shut in the story, open in the map | S | S |
 | 12 | The two Illegal Brushes (the turntable valve's `func_rot_button` and a `func_rotating`) | One brush each with an edge and no face; CSG skips the face | S | S |
 
+## From the recorded walk of 2026-12-03
+
+Read from `2026-12-03 21-23.mkv` (mines1 is 0:00–2:05). The dark rooms (0:48, the climb at 1:00–1:09,
+the suit room at 1:12–1:21) are row 14's; the cycle button's Prompt is row 9.
+
+| # | Item | Why | Size | From |
+| --- | --- | --- | --- | --- |
+| 18 | The cage ride: shorten it, or give it something to pass (open sides, a level going by, the landing's lights coming up) | About 20 s of looking at the grating | S | S |
+| 19 | The ledge over the pit: a rail or a clip along its edge, unless the drop is meant as a route | The walk dropped from it into the pit for 33 damage (1:48–1:52) | S | S |
+| 20 | The sump's water: green today; amber like `mines2`'s pump room, or kept green as the mine before the node | The node's gradient starts with an amber glint in `mines2` | decision | S |
+| 21 | The Crew's talk trips `ASSERT(pszSentence != nullptr)` on screen (`dlls/subs.cpp:445`): drop the assert, as the null check under it already returns | `CCrew::TalkInit` nulls the sentence groups by design; seen at 0:30, 0:57 and at `mines2`'s face | S | S |
+
 ## People
 
 | # | Item | Why | Size | From |
