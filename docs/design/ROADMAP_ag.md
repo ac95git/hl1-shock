@@ -3905,7 +3905,7 @@ and the foreman's office off it; four blind branches behind chainlink and one en
 sets down every drift, timber in the old workings, from a new `sets` line in the generator's grammar; and
 the way back climbing 352 to a gallery over the station's south wall, out through a gate seen locked at
 the start and opened from behind. Props, posters, signage and the non-box shapes are his in J.A.C.K.,
-once the layout stops moving. **Debt it creates** is in [ART_DEBT.md](../debt/ART_DEBT_ag.md#shaft1--the-cold-opens-stand-ins).
+once the layout stops moving. Its stand-ins went with `shaft1`, dropped from concern 2026-12-03.
 
 **The third cut, built unattended the same evening; walked by Andrei on his return and every row below
 confirmed, the hand-in and the strip flag with them. The layout is frozen from here: the map is his in

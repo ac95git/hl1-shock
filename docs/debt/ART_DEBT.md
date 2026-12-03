@@ -14,7 +14,6 @@ One line per open entry; the entry of the same name in the detail file has the b
 - Mine theme: Andrei's painted PNG for every `mn_` slot of TEXTURE_THEME.md, floor and rails first; then `mn_steel`, `mn_clamp`, `mn_fault`.
 - Mine lamps: paint `mn_lamp` and `mn_lamp_dead`; point `LENS`/`DEADLENS` in `greybox.py` and the `light_surface` at them.
 - Barrier: a texture of Andrei's that reads as the Shield's own material.
-- shaft1: the Heart's model and the mine's own WAD (shaft1 is superseded by mines2; see the detail entry).
 - mines2's node: a Sample model and Icon, a layered hum with a loop cue, a hard stop when the beams break.
 
 **Sounds**

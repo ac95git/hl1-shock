@@ -1,6 +1,6 @@
 # mines2 — the working mine
 
-The map after `mines1`, a redo of `shaft1` under its own name: it teaches mining, and its set piece is
+The map after `mines1`: it teaches mining, and its set piece is
 the blast that opens the face and the chamber where the Sample is taken. The mine is closing on a node
 of the crystal network, so the Xen grows toward the face. Generated from `maps/mines2.rooms.txt` over
 five passes and walked whole on 2026-12-03: the seam, the lamps, both lessons, the −192 level and the

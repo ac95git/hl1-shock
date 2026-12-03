@@ -45,7 +45,7 @@ are designed last.
 - Friendly alien slave: build him. Decide what he hands over and when, and what happens if the player arrives mid-hand-over.
 - Alien slave boss (built): how the lab slave's items arrive; whether a Barrier's returned beam hurts; the arena and its ammunition; every number. Later: allies or ghost summons, and Binding bodygroups.
 - The maddened: verify Ivan's body in game. The maddened security member (a loner grunt) is not built.
-- The cult: the ritual as the cultist's own state (shared with Panthereye feeding), a cultist keyvalue for skin and bodygroup, the glyph decal (check whether it forces a `decals.wad`), worn crystal, and the leader's pose. Later grill: beards, helmets, the crystal-trinket disguise, how the axes combine.
+- The cult, **on hold until model work shows the mine society is within grasp** (WORLD.md): the ritual as the cultist's own state (shared with Panthereye feeding), a cultist keyvalue for skin and bodygroup, the glyph decal (check whether it forces a `decals.wad`), worn crystal, and the leader's pose. Later grill: beards, helmets, the crystal-trinket disguise, how the axes combine.
 - Bosses at Idea: the assassin (Predator profile when built; the Dash name clashes), the alien grunt boss, the cult leader, Kingpin.
 - Nihilanth: build the pattern fight. A new model must keep the old sequence names. The finisher as an ending choice is an Idea.
 - Soldiers (Idea): fire on the move, with longer bursts when stationary.

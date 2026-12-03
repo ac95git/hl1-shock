@@ -2,12 +2,12 @@
 
 `monster_maddened`: a miner who heard the voice and broke — the fair melee enemy of the first hour and the
 stealth tutorial before the soldiers arrive. Built 2026-09-19 and verified in game: Ivan in a work-blue
-suit with a pick, runs in the chase, five random hair colours. The first one is shaft1's missing miner at
-the vein. The decisions behind him are in [ROADMAP.md](../design/ROADMAP_ag.md#the-cult-and-the-maddened); the
+suit with a pick, runs in the chase, five random hair colours. The decisions behind him are in [ROADMAP.md](../design/ROADMAP_ag.md#the-cult-and-the-maddened); the
 art stand-ins in [ART_DEBT.md](../debt/ART_DEBT_ag.md#the-maddened-miner--ivan-in-blue-a-black-crowbar-no-flinch).
 
 ## Action points
 
+- **Models good enough to judge the mine society by** (Andrei, 2026-12-03): the maddened, the miner and the cultist have no model or don't look nearly good enough, and the cult's direction waits on them (WORLD.md).
 **To build**
 - The marked skins: five hair colours × marked (cult glyph on the suit, dirt, blood); paint and build.
 - Skin tone and eyes variants; beard shapes as a head bodygroup with a mask each (modelling).

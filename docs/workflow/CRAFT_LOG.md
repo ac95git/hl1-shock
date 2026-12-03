@@ -7,8 +7,8 @@ ranks first, modelling second. Done so far: mapping rung 3 (shapes that are not 
 
 ## Action points
 
-**Mapping, on `shaft1`**
-- 1 — Texture fit and alignment on leg A; first job, the deposits still in purple `CRYS_1A` (re-texture to amber or paste the deposit unit at the abandoned face and the vein).
+**Mapping**
+- 1 — Texture fit and alignment.
 - 2 — Trim and timber in the old workings (clipping tool, bevels, the 16 grid).
 - 4 — Lighting: texture lights, lamp brushes, colour and falloff.
 - 5 — Detail from brushes: the cars, the cage, the ladders; when a brush is `func_wall` or `func_detail`.

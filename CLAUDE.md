@@ -75,6 +75,8 @@ names, paths, procedures, traps. Read the `_ag` before working in its area. When
 action point or a decision goes in the human file, kept short; the detail goes in the `_ag`. History
 is not kept in either: git has it. A link to a section points at whichever file holds the heading.
 The exceptions are `docs/adr/`, `docs/tutorials/` (upstream) and `docs/archive/`, one file each.
+**`docs/design/GAME_VISION.md` has the lowest priority**: where it conflicts with any other doc, the
+other wins.
 
 | File | Read it when |
 | --- | --- |

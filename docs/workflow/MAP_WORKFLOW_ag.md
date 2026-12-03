@@ -244,7 +244,8 @@ scarce on purpose — a mine sets steel only where the rock cannot hold itself: 
 and junction, and faults; elsewhere bare rock (bolts and mesh next). Steel sets are locked for the big
 areas (the flat haulage); arch sets in small drifts are in the backlog (too thick for a tight drift).
 Small drifts keep strip 3's arch, built as a triangle skin for the vertex tool (`skin=`); an eight-sided
-drilled bore was tried and dropped as unrealistic. Rails on the haulage only, at mines1's 96 gauge. **One
+drilled bore was tried and dropped as unrealistic. Rails on the haulage only, at **gauge 36** (`mines2`, since 2026-12-02; `mines1` is still at 96, with
+the 36 trial in `maps/mines1_track.map`). **One
 rock texture for walls and roofs, `-0TNNL_RCK1`** (`-0OUT_RK3` on the roofs was too far from it). The
 textures `steelset`, `steelclamp` and `faultrock` are placeholders derived into `generated\`
 ([ART_DEBT.md](../debt/ART_DEBT.md)).
