@@ -7,6 +7,9 @@ the source now and `maps/mines1.rooms.txt` is the original intent only; nothing 
 plans of that intent are `maps/mines1.plan_floor.png`, `_tier1`, `_tier2`, `_shaft` and the combined
 `mines1.plan.png`; the traffic plans are below.
 
+**The work left is queued in [MINES1_LEFT.md](MINES1_LEFT.md)** (since 2026-12-03); this file stays the
+record of what each room is and why.
+
 **What it is.** The foot of the shaft, built into a worked-out salt chamber 3072 by 2048 and 1536 high,
 on three tiers: the yard on the floor, two terraces above it, each 192 wider than the one below. The
 cage descends through the void in a mesh tower. The cold open passes through it twice: in through the
@@ -428,8 +431,9 @@ until Andrei records.
 
 Every brush entity has a `targetname` that says where and what: `tower_w`, `skip_n`, `t1_rail_e_s`,
 `t2_bridge_rail_n`, `lab_door`, `lab_window_w`, `mag_gate`, `garage_gate`, `store_fence_n`, `lift1`,
-`lift2_call_hi`, `portal_door`, `cl_in`, `save_oldway`. The two doors that open on touch (the airlock's
-inner door, the refuge door) are unnamed on purpose: a named `func_door` stops answering touch. Lights
+`lift2_call_hi`, `portal_door`, `cl_in`, `save_oldway`. The refuge door opens on touch and is unnamed on
+purpose: a named `func_door` stops answering touch. The airlock's doors are named (`air_in`, `air_out`)
+since 2026-12-03, because the logic drives them. Lights
 are never named: a named light is a switchable one and there are 64 styles in the engine. Rooms are
 world brushes and cannot be named, so the generator drops an `info_target` called `room_<NAME>` just
 inside each room's minimum corner; go-to-entity on it lands you in the room.
@@ -440,8 +444,9 @@ inside each room's minimum corner; go-to-entity on it lands you in the room.
   (spawnflags 33), so it spawns at the top, its first trigger brings it down, `wait -1` holds it there,
   and the next trigger takes it up again. The button (master `ride_ok`) sends it up with the player;
   nothing else moves it. Without Toggle a wait -1 door never answers a second trigger: the lifts' fault.
-- The suit gate needs no code: `item_suit` fires its `target` on pickup, lighting the multisource
-  `suit_on` that masters the inner door.
+- The suit gate needs no code: `item_suit` fires its `target` on pickup, `suit_on`, a
+  `multi_manager` that opens the inner door (`air_in`) a second later (2026-12-03; it was the door's
+  `multisource` master).
 - Two leak lessons from its first compile, now in MAP_WORKFLOW: a logic entity above a low room's
   ceiling, and a landmark at exactly floor height, both leak.
 - The two bridge slabs are world brushes and split the chamber for VIS; `func_detail` is the better
