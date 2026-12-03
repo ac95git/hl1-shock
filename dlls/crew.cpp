@@ -18,7 +18,7 @@
 // speech -- hello, idle chatter, "stop staring" -- is audio only and never
 // prints: until a pool has recordings in it, that kind is silent unprompted.
 //
-// Bodies, for now (docs/debt/ART_DEBT.md, "The Crew"): the miner is the maddened's
+// Bodies, for now (docs/debt/ART_DEBT_ag.md, "The Crew"): the miner is the maddened's
 // model as it stands, in the five clean hair colours; construction wears the
 // miner's until its own exists; security stands in as Barney until the
 // Barney-rig crew are built; the technician is scientist_suit, the

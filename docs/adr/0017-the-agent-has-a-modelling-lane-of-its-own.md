@@ -6,7 +6,7 @@ Date: 2026-12-02
 
 Accepted. An exception to [ADR-0015](0015-andrei-builds-the-craft-and-the-agent-reads-back.md), which
 stands for everything Andrei makes by hand. The working detail is in
-[MODEL_WORKFLOW.md](../workflow/MODEL_WORKFLOW.md#the-agents-lane-modelsagentname).
+[MODEL_WORKFLOW.md](../workflow/MODEL_WORKFLOW_ag.md#the-agents-lane-modelsagentname).
 
 ## Context
 

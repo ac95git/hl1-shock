@@ -514,7 +514,7 @@ cvar_t inv_rows_max = {"inv_rows_max", "9"};
 // waiting for a use press, refused) and when a dropped item re-arms.
 cvar_t item_debug = {"item_debug", "0"};
 
-// Records (docs/design/ROADMAP.md, "Pillar 1: Records").
+// Records (docs/design/ROADMAP_ag.md, "Pillar 1: Records").
 //
 // An unread Record GLOWS -- the word was settled 2026-09-18, after "glint"
 // was tried and found to describe the wrong thing: a glint is a spark
@@ -843,7 +843,7 @@ cvar_t skill_matrix_kill_armor = {"skill_matrix_kill_armor", "15"};
 // rate is derived, not a knob.  100 was set "to be toned down".
 cvar_t skill_matrix_grant = {"skill_matrix_grant", "100"};
 
-// The alien slave boss (docs/design/ROADMAP.md, "The alien slave boss").  Every number
+// The alien slave boss (docs/design/ROADMAP_ag.md, "The alien slave boss").  Every number
 // is a first guess.  His health is sized against the arena's ammunition -- a
 // player who deflects every Overcharge must always free him first -- and his
 // Ward against a magazine or two.  The Overcharge's eight bolts together land
@@ -949,7 +949,7 @@ cvar_t conceal_light_dark = {"conceal_light_dark", "0.5"};
 cvar_t noise_stance_duck = {"noise_stance_duck", "0.3"};
 cvar_t noise_stance_walk = {"noise_stance_walk", "0.6"};
 
-// The Stealth region -- docs/systems/SKILL_TREE.md, "Stealth".  Every number a first
+// The Stealth region -- docs/systems/SKILL_TREE_ag.md, "Stealth".  Every number a first
 // guess, set 2026-09-16 from the design's own words.
 //
 // Each Concealment Stat node makes every monster's meter fill this much
@@ -981,7 +981,7 @@ cvar_t skill_shroud_scale = {"skill_shroud_scale", "0.8"};
 cvar_t skill_phantom_duration = {"skill_phantom_duration", "4"};
 cvar_t skill_phantom_speed_scale = {"skill_phantom_speed_scale", "1.5"};
 
-// The Alien region's Hive nodes -- docs/systems/SKILL_TREE.md, "Alien".  First guesses.
+// The Alien region's Hive nodes -- docs/systems/SKILL_TREE_ag.md, "Alien".  First guesses.
 cvar_t skill_hive_capacity_bonus = {"skill_hive_capacity_bonus", "4"};
 cvar_t skill_hive_replenish_scale = {"skill_hive_replenish_scale", "1.5"};
 cvar_t skill_hive_attack_speed_scale = {"skill_hive_attack_speed_scale", "0.75"};

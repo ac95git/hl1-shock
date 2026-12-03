@@ -14,7 +14,7 @@
 // swings from the front, one from behind, which is the stealth lesson of
 // the first hour.
 //
-// Sounds are stand-ins (docs/debt/ART_DEBT.md, "shaft1"): the alien slave's words
+// Sounds are stand-ins (docs/debt/ART_DEBT_ag.md, "shaft1"): the alien slave's words
 // as his mutter, so what the player heard down the old workings is him and
 // it is his tell in the dark; the crowbar's miss and body hit pitched down;
 // Barney's pain and death.

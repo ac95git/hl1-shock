@@ -46,7 +46,7 @@ changes nothing — quickloading is not a "calm everyone down" button.
 
 **Where.** `CBaseMonster::Restore`, `dlls/monsters.cpp` — the landmark branch that already clears the
 meter and the floor says in its own comment that pushing an enemyless monster back to IDLE "is 5g's".
-Spec: [PERCEPTION.md, "Losing the player"](../monsters/PERCEPTION.md#losing-the-player--the-give-up-settled-2026-09-17-not-built),
+Spec: [PERCEPTION.md, "Losing the player"](../monsters/PERCEPTION_ag.md#losing-the-player--the-give-up-settled-2026-09-17-not-built),
 the last paragraph. Also clear the stored Post — whatever the Search remembers (`m_vecLastSearch`,
 `m_vecSearchTarget`), so the far side does not answer a Disturbance from the near side.
 
@@ -86,7 +86,7 @@ monster.
 
 **The bug.** `CBaseMonster::CheckTraceHullAttack` (`dlls/combat.cpp`) calls `TakeDamage`, discards its
 result, and returns the entity it struck. Every caller treats non-null as "I hit them" and plays the hit
-sound. [TECH_DEBT.md](../debt/TECH_DEBT.md#a-deflected-melee-attack-still-reports-as-a-hit-to-the-attacker--mitigated-2026-08-02)
+sound. [TECH_DEBT.md](../debt/TECH_DEBT_ag.md#a-deflected-melee-attack-still-reports-as-a-hit-to-the-attacker--resolved-2026-09-20)
 has the entry.
 
 **The fix.** An optional out-parameter (`bool* pbLanded = nullptr`) on `CheckTraceHullAttack`, set from
@@ -114,7 +114,7 @@ to fix while there" line; PILLARS pillar 2 or 3 wherever the deflect's cues are 
 
 ### R1. 5e — the captain's channel *(reserve)*
 
-Spec: [PERCEPTION.md, "The captain's channel"](../monsters/PERCEPTION.md#the-captains-channel--settled-2026-09-17-not-built),
+Spec: [PERCEPTION.md, "The captain's channel"](../monsters/PERCEPTION_ag.md#the-captains-channel--settled-2026-09-17-not-built),
 first row of the table. When a squad member **crosses** `suspicion_notice` (the edge, not the level —
 `UpdateSuspicion` in `dlls/perception.cpp` already has the notice band), its leader lifts every member
 *below* the line to it (a lift, never a lowering; `SuspicionJump`) and speaks `HG_LOST0`, "stay alert

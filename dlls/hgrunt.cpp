@@ -368,7 +368,7 @@ void CHGrunt::JustSpoke()
 }
 
 //=========================================================
-// The Search's lines (docs/monsters/PERCEPTION.md, "The captain's channel").  Each
+// The Search's lines (docs/monsters/PERCEPTION_ag.md, "The captain's channel").  Each
 // goes through the shared speaking gate like every other grunt line, so of
 // three grunts reacting in the same second, one is heard -- vanilla's rule.
 //=========================================================
@@ -658,7 +658,7 @@ void CHGrunt::TraceAttack(entvars_t* pevAttacker, float flDamage, Vector vecDir,
 	// check for helmet shot
 	if (ptr->iHitgroup == 11)
 	{
-		// Headhunter ignores the helmet (docs/systems/SKILL_TREE.md, "Stealth",
+		// Headhunter ignores the helmet (docs/systems/SKILL_TREE_ag.md, "Stealth",
 		// settled 2026-09-17): without this a 9mm round at 8 ricochets off
 		// the 20 the helmet absorbs and the stab-then-silenced-headshot play
 		// leaves a live grunt.  The one head armour in the roster, so the

@@ -86,7 +86,7 @@ public:
 
 	// What makes a slave the player's, in one place.  The summon weapon's
 	// ghost is the first customer; the freed alien slave on the roster
-	// (docs/design/ROADMAP.md, "friendly alien slave") is the second, and the design
+	// (docs/design/ROADMAP_ag.md, "friendly alien slave") is the second, and the design
 	// says the ally half is shared between them and built once, so it lives
 	// here rather than in whatever creates the slave.
 	//
@@ -1083,7 +1083,7 @@ int SummonCountGhosts(CBasePlayer* pOwner)
 //=========================================================
 // monster_alien_slave_boss -- the alien slave boss.
 //
-// The design is docs/design/ROADMAP.md, "The alien slave boss"; the words are
+// The design is docs/design/ROADMAP_ag.md, "The alien slave boss"; the words are
 // CONTEXT.md's.  In short:
 //
 //   - The Ward, a green glow shell, takes every blow -- melee included --

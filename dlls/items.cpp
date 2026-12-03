@@ -467,7 +467,7 @@ LINK_ENTITY_TO_CLASS(item_syringe, CItemSyringe);
 
 //=========================================================
 // A Crystal Shard -- what a Deposit breaks into, and what a Station
-// takes in (docs/design/ROADMAP.md, "Mining and crystal shards").  An
+// takes in (docs/design/ROADMAP_ag.md, "Mining and crystal shards").  An
 // ordinary Item Type, walk-over like every pickup (ADR-0011); a full
 // Grid refuses it and it stays on the floor.  func_deposit scatters
 // these one per Shard, and dropping a Stack from the Grid does the same.
@@ -511,7 +511,7 @@ LINK_ENTITY_TO_CLASS(item_shard, CItemShard);
 
 //=========================================================
 // The Heart -- the purest crystal of the anchor, cut free in the cold open
-// and carried to the hoist (docs/design/ROADMAP.md, "The cold open").  Walk-over
+// and carried to the hoist (docs/design/ROADMAP_ag.md, "The cold open").  Walk-over
 // like every pickup; a full Grid refuses it and it stays on the seat.  It
 // fires its target when taken, which is how shaft1's quake starts.
 //
@@ -750,7 +750,7 @@ LINK_ENTITY_TO_CLASS(item_longjump, CItemLongJump);
 
 // ---------------------------------------------------------
 // The Night Vision Module -- the fifth Module, and the reveal gate for the
-// Stealth region (docs/systems/SKILL_TREE.md, "The Night Vision Module"). Adapted
+// Stealth region (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"). Adapted
 // from Opposing Force's: the flashlight stays until this is found, and then
 // this replaces it, closing the flashlight hole in the light term -- no more
 // EF_DIMLIGHT, so a lit corridor and a dark one finally conceal the same.

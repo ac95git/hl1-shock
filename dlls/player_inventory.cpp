@@ -995,7 +995,7 @@ void UpdatePickupPrompt(CBasePlayer* pPlayer)
 
 	// Suppression hides the LABEL, never the interaction: an unmarked panel
 	// still opens when pressed, which is the whole point of being able to
-	// hide one (docs/design/ROADMAP.md, "The Prompt"). So it is applied here and
+	// hide one (docs/design/ROADMAP_ag.md, "The Prompt"). So it is applied here and
 	// not in FindLookedAtPickup, which the use press shares.
 	const bool bSuppressed = look.pWinner != nullptr && look.pWinner->m_bPromptSuppress;
 

@@ -306,7 +306,7 @@ void SendSkillStatsToClient(CBasePlayer* pPlayer);
 float PlayerMedkitHeal(CBasePlayer* pPlayer);
 
 // =====================================================================
-// The Alien region's Hive nodes (docs/systems/SKILL_TREE.md, "Alien").
+// The Alien region's Hive nodes (docs/systems/SKILL_TREE_ag.md, "Alien").
 //
 // The hornet carry ceiling: HORNET_MAX_CARRY, plus the Hive Capacity
 // bonus if that Skill is held.  Read wherever the ceiling that actually

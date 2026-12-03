@@ -42,7 +42,7 @@ bool CHudFlashlight::Init()
 	HOOK_MESSAGE(Flashlight);
 	HOOK_MESSAGE(FlashBat);
 
-	// Night Vision (docs/systems/SKILL_TREE.md, "The Night Vision Module"): the
+	// Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"): the
 	// overlay's colour is fixed (green, as Opposing Force's own), alpha and
 	// the dlight's radius are cvars so they can be judged in play.
 	m_pCvarNvOverlay = CVAR_CREATE("nv_overlay", "160", FCVAR_ARCHIVE);
@@ -77,7 +77,7 @@ bool CHudFlashlight::VidInit()
 	m_iWidth = m_prc2->right - m_prc2->left;
 
 	// Loaded by path, not through hud.txt: adapted from Opposing Force's own
-	// Night Vision (docs/systems/SKILL_TREE.md, "The Night Vision Module"); the file
+	// Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"); the file
 	// is sprites/of_nv_b.spr in both the repo and the install.
 	m_hNightVisionOverlay = LoadSprite("sprites/of_nv_b.spr");
 
@@ -147,7 +147,7 @@ bool CHudFlashlight::Draw(float flTime)
 		SPR_DrawAdditive(0, x, y, m_prcBeam);
 
 		// Night Vision draws in place of the beam: no light touches the
-		// world (docs/systems/SKILL_TREE.md, "The Night Vision Module"), so the
+		// world (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"), so the
 		// dark only reads through these two purely client effects.
 		if (m_iMode == 1)
 		{
@@ -171,7 +171,7 @@ bool CHudFlashlight::Draw(float flTime)
 	return true;
 }
 
-// Night Vision (docs/systems/SKILL_TREE.md, "The Night Vision Module"): the overlay
+// Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"): the overlay
 // technique is Opposing Force's own (E:\Projects\halflife-op4-updated\cl_dll\
 // flashlight.cpp, drawNightVision) -- a noise sprite re-picked at random each
 // frame and tiled across the screen with an additive draw, plus an eye-level

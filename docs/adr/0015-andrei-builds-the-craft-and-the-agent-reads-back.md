@@ -5,7 +5,7 @@ Date: 2026-09-20
 ## Status
 
 Accepted, in use from the same day. The running record is [CRAFT_LOG.md](../workflow/CRAFT_LOG.md); the map
-side of the split is in [MAP_WORKFLOW.md](../workflow/MAP_WORKFLOW.md#where-the-agent-stands), the model side in
+side of the split is in [MAP_WORKFLOW.md](../workflow/MAP_WORKFLOW_ag.md#where-the-agent-stands), the model side in
 [MODEL_WORKFLOW.md](../workflow/MODEL_WORKFLOW.md).
 
 ## Context

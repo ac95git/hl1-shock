@@ -5,7 +5,7 @@
 // fallback).  Andrei, 2026-09-20: "instead of 'seeing blue' like the current
 // functionality, a Shield rapidly forming around you and vanishing is much
 // cooler."  The motion is the whole point; the colour and the (absent) texture
-// are not.  docs/design/ROADMAP.md, "The Shield in first person", has every decision.
+// are not.  docs/design/ROADMAP_ag.md, "The Shield in first person", has every decision.
 //
 // Vocabulary: this is the **Shield** (CONTEXT.md), whose Avoid list includes
 // bubble, barrier and forcefield.  The geometry below really is a sphere, so

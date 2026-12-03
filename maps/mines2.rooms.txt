@@ -53,7 +53,7 @@ supports HAUL_1 from=704 to=896 fault=1 every=48
 room B_ROAD     -2688  112    0 -2496  896  160 profile=arch skin=24 jitter=8
 ramp -2656 640 0 -2528 896 72 dir=+y tex=-0TNNL_RCK1
 # The old line: a severed stub from B's mouth to the fall, cut where the main line was relaid.
-# No spill in B: the track bed takes the floor (docs/maps/TEXTURE_THEME.md, "Two eras").
+# No spill in B: the track bed takes the floor (docs/maps/TEXTURE_THEME_ag.md, "Two eras").
 track OLD -2592 112 0 -2592 624 0 era=old gauge=36
 
 # D: the pump room south over its sump; the drift beyond it under water
@@ -117,7 +117,7 @@ track MAIN -3136 0 0  -1792 0 0  -1536 0 -64     0 0 -64   128 -128 -64   128 -6
 # The ends: mines1 behind, the dark map ahead
 # ---------------------------------------------------------------------------
 # The airlock is mines1's, copied whole with its guard post behind the window (grill of 2026-12-03,
-# docs/maps/mines1/MINES1.md "Fix level transition"): the level changes in it with both doors shut. The copy
+# docs/maps/mines1/MINES1_ag.md "Fix level transition"): the level changes in it with both doors shut. The copy
 # brings the doors, lamps, hiss, gate and transition volume, named as in mines1; the logic that
 # drives them is this map's own, below, in the box's air (a point entity in the void leaks), and
 # the copy skips mines1's. Here the outer door (air_out) is the one that opens; the inner (air_in)

@@ -148,7 +148,7 @@ extern cvar_t skill_ricochet_chance;
 class CBasePlayer;
 void OverdrawSpendArmor(CBasePlayer* pPlayer, int uraniumSpent);
 // Last Stand, the Medical major, and Glass Cannon, the keystone that arms it
-// permanently (docs/systems/SKILL_TREE.md, "The keystone").  First guesses.
+// permanently (docs/systems/SKILL_TREE_ag.md, "The keystone").  First guesses.
 extern cvar_t skill_last_stand_invuln;
 extern cvar_t skill_last_stand_cooldown;
 extern cvar_t skill_last_stand_low_health;
@@ -228,7 +228,7 @@ extern cvar_t conceal_stance_duck;
 extern cvar_t conceal_stance_walk;
 extern cvar_t conceal_light_dark;
 
-// The Stealth region (docs/systems/SKILL_TREE.md, "Stealth").  Server-only, like the
+// The Stealth region (docs/systems/SKILL_TREE_ag.md, "Stealth").  Server-only, like the
 // perception cvars they modify: every one of them changes what a monster
 // believes or what the server deals, never anything the client predicts.
 extern cvar_t skill_stat_concealment;     // each Concealment Stat node: fill this much slower
@@ -241,7 +241,7 @@ extern cvar_t skill_shroud_scale;         // Shroud: a flat multiplier on the fi
 extern cvar_t skill_phantom_duration;     // Phantom: seconds of silence and speed after an unseen Backstab
 extern cvar_t skill_phantom_speed_scale;  // Phantom: the player's maxspeed during it
 
-// The Alien region's Hive nodes (docs/systems/SKILL_TREE.md, "Alien").  The capacity
+// The Alien region's Hive nodes (docs/systems/SKILL_TREE_ag.md, "Alien").  The capacity
 // bonus is server-side; the replenish and attack-speed scales are read by the
 // hivehand on both sides through dlls/skill_tuning.h, since its cadence is
 // predicted.  Defined here so the names live in one place.

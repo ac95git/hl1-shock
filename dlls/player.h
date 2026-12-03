@@ -274,7 +274,7 @@ public:
 	bool FlashlightIsOn();
 	void FlashlightTurnOn();
 	void FlashlightTurnOff();
-	// Night Vision (docs/systems/SKILL_TREE.md, "The Night Vision Module") is the
+	// Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module") is the
 	// flashlight's replacement once EGate::NightVision is open: same key,
 	// same battery, EF_NIGHTVISION instead of EF_DIMLIGHT so it lights
 	// nothing in the world. Nothing new needs saving for it -- pev->effects
@@ -485,7 +485,7 @@ public:
 
 	// True if the player holds Last Stand outright, or Glass Cannon, which
 	// arms the same effect permanently with no damage multiplier of any kind
-	// (docs/systems/SKILL_TREE.md, "The keystone").  Every Last Stand check -- the
+	// (docs/systems/SKILL_TREE_ag.md, "The keystone").  Every Last Stand check -- the
 	// invincibility, the trigger, the doubled healing -- goes through this
 	// one spot so Glass Cannon never has to be tested separately.
 	bool LastStandArmed() const

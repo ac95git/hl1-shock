@@ -471,7 +471,7 @@ void CHud::Init()
 	// was drawn with, and every lookup that failed. inv_icon_debug's shape.
 	CVAR_CREATE("skilltree_icon_debug", "0", 0);
 	// Highlights any prerequisite edge whose two ends are not grid-adjacent
-	// (see docs/systems/SKILL_TREE.md, "The matrix") -- the mistake a ~180-row,
+	// (see docs/systems/SKILL_TREE_ag.md, "The matrix") -- the mistake a ~180-row,
 	// hand-placed table will eventually make. Off by default; when on it
 	// draws the offending edge thick and red and lists it to the console
 	// once, not every frame.

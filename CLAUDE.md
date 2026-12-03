@@ -15,7 +15,7 @@ Work happens from two surfaces, and either may pick up where the other left off 
 - **The CLI agent** (Claude Code in a terminal on this machine) — the default for code, builds, commits and the scripted pipelines.
 - **The desktop agent** (the Claude desktop app, Cowork) — used when a session needs **connectors**. Sessions there are also attached to the claude.ai project *hl-shock*.
 
-**Both talk to the Blender MCP** since 2026-09-18 (the CLI too, once `/mcp` shows `blender` connected): the live Blender 5.2 on this machine, for inspecting a scene, running `bpy` against it and taking screenshots of it. See [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW.md#the-blender-mcp-desktop-agent) for what the MCP is for and what it is not. Blender tutoring sessions run from either surface.
+**Both talk to the Blender MCP** since 2026-09-18 (the CLI too, once `/mcp` shows `blender` connected): the live Blender 5.2 on this machine, for inspecting a scene, running `bpy` against it and taking screenshots of it. See [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW_ag.md#the-blender-mcp-desktop-agent) for what the MCP is for and what it is not. Blender tutoring sessions run from either surface.
 
 The desktop agent reaches this folder through a bridge: a shell on this machine when it starts, otherwise by copying files up to its cloud workspace and writing them back. When that shell is unavailable it cannot build, run scripts or commit — it says so and leaves those to the CLI agent.
 
@@ -36,7 +36,7 @@ Each workflow doc below has the rules for its tier.
 **The agent's own models** (since 2026-12-02, [ADR-0017](docs/adr/0017-the-agent-has-a-modelling-lane-of-its-own.md)):
 a headless `bpy` script in `hl-tools/model/agent/<name>.py` is the source, its output is the generated
 tier `E:\Projects\hl-materials\models\agent\<name>\`, and only what Andrei asks for gets made. His tier
-is untouched. See [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW.md#the-agents-lane-modelsagentname).
+is untouched. See [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW_ag.md#the-agents-lane-modelsagentname).
 
 ## Tools and materials: two repos beside this one
 
@@ -67,6 +67,14 @@ The docs here name tools as `hl-tools/<area>/<tool>.py`; the workflow docs still
 Referenced by `00-PROJECT-OVERVIEW.md` but **not yet written**: `10-COMMON-TASKS.md`. Ignore that link until the file exists.
 
 ## Docs
+
+**Every doc is two files** (settled 2026-12-03). `<DOC>.md` is Andrei's: the title, a short
+description, **Action points** (open work, one line each) and **Agreed** (settled calls not already in
+an action point). `<DOC>_ag.md` beside it holds everything agents and tools work from: specs, numbers,
+names, paths, procedures, traps. Read the `_ag` before working in its area. When something changes, an
+action point or a decision goes in the human file, kept short; the detail goes in the `_ag`. History
+is not kept in either: git has it. A link to a section points at whichever file holds the heading.
+The exceptions are `docs/adr/`, `docs/tutorials/` (upstream) and `docs/archive/`, one file each.
 
 | File | Read it when |
 | --- | --- |

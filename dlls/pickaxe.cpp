@@ -6,7 +6,7 @@
 // better sustained damage, because the crowbar is free and this costs Cells.
 //
 // The one thing it does that nothing else does is break a crystal deposit
-// (docs/design/ROADMAP.md, "Mining and crystal shards").  That is answered by
+// (docs/design/ROADMAP_ag.md, "Mining and crystal shards").  That is answered by
 // IsMiningTool() on the item rather than by a damage bit: func_deposit asks
 // the striking player's active item, so a second mining tool later is one
 // override and no bit out of the damage word.

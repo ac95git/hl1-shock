@@ -374,7 +374,7 @@ public:
 	bool MsgFunc_FlashBat(const char* pszName, int iSize, void* pbuf);
 
 private:
-	// Night Vision (docs/systems/SKILL_TREE.md, "The Night Vision Module"): the
+	// Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"): the
 	// full-screen noise overlay and the eye-level dlight that make the dark
 	// readable, since the device itself puts no light in the world.
 	void DrawNightVision();

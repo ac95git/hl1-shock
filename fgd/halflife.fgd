@@ -113,7 +113,7 @@
 	killtarget(target_destination) : "KillTarget" : : "When an entity is triggered, it will remove from the game the entity specified by this property."
 ]
 
-// The Prompt's overrides (docs/design/ROADMAP.md, "The Prompt").
+// The Prompt's overrides (docs/design/ROADMAP_ag.md, "The Prompt").
 //
 // Everything a use press can act on says what it is and what the press will
 // do, defaulting by class -- "Button" / "Press". These three keys override
@@ -1789,7 +1789,7 @@
 // is a stand-in -- w_silencer.mdl reads as a device, but is not this Module's
 // own model; see docs/debt/ART_DEBT.md.
 @PointClass size(-16 -16 0, 16 16 36) base(Weapon, Targetx) studio("models/w_silencer.mdl") = item_nightvision : "Night Vision Module" []
-// The silencer -- the first Evolution (docs/design/ROADMAP.md, "Weapon evolutions").
+// The silencer -- the first Evolution (docs/design/ROADMAP_ag.md, "Weapon evolutions").
 // Found once, permanent: every pistol the player holds from then on fires quiet
 // and dim. Needs nothing, not even the pistol. Placed where the level wants
 // the Stealth loop's second half -- stab, swap, silenced headshot -- to begin.
@@ -1839,7 +1839,7 @@
 ]
 
 //
-// Records (docs/design/ROADMAP.md, "Pillar 1: Records")
+// Records (docs/design/ROADMAP_ag.md, "Pillar 1: Records")
 //
 // A Record read in the world. Two forms, ONE class: leave the model blank
 // for a loose document -- a stand-in world model, until the real one exists
@@ -2624,7 +2624,7 @@
 ]
 
 // Strips weapons and ammunition. With the flag, also the suit and everything in the Grid: the end of a
-// shift at the pithead, where kit and ore are handed in (docs/design/ROADMAP.md, "The cold open").
+// shift at the pithead, where kit and ore are handed in (docs/design/ROADMAP_ag.md, "The cold open").
 @PointClass base(Targetname) size(-16 -16 -16, 16 16 16) = player_weaponstrip : "Strips player's weapons"
 [
 	spawnflags(flags) =

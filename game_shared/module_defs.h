@@ -42,7 +42,7 @@ struct ModuleDef
 // when the pickup opens EGate::NightVision, or skill_open_gates does the
 // same as a cheat. Its key is the flashlight's, which it replaces.
 // The Alien Module is carried as a weapon, so its key is settled when
-// it is built (docs/systems/STATUS_PANEL.md, "Open").
+// it is built (docs/systems/STATUS_PANEL_ag.md, "Open").
 inline constexpr ModuleDef k_ModuleDefs[] =
 {
 	//  gate                  slot              name            description                                                                    sprite           command

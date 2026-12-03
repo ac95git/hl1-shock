@@ -129,7 +129,7 @@ private:
     // segments walking the perimeter. 'alpha' drives the blink once armed.
     void DrawHazardFrame(CInventoryPanel* ctx, const IRect& r, int seg, int alpha) const;
 
-    // ---- The suit's circuit (docs/systems/SKILL_PANEL.md "The board") ----
+    // ---- The suit's circuit (docs/systems/SKILL_PANEL_ag.md "The board") ----
     //
     // Painted in this literal order -- substrate, washes, traces, then the
     // node frames themselves -- each a small helper rather than folding

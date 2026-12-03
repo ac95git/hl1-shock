@@ -752,7 +752,7 @@ private:
 	unsigned short m_usKatanaArc;
 };
 
-// The Carbon Pickaxe (docs/design/ROADMAP.md, "The Carbon Pickaxe"): the miner's
+// The Carbon Pickaxe (docs/design/ROADMAP_ag.md, "The Carbon Pickaxe"): the miner's
 // tool, and the third weapon on the crowbar's swing.  Heavier, slower, hits
 // harder -- 25 at ~0.75s against the crowbar's 10 at 0.5s, so it beats the
 // crowbar on burst and on sustained damage both, which it must, because the

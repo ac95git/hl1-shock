@@ -62,7 +62,7 @@ private:
 //
 //   It takes no input: no cursor, no buttons, nothing to click.  That is
 //   the point -- reading happens in real time in an unsafe world
-//   (docs/design/ROADMAP.md, "Pillar 1: Records"), so the player keeps their
+//   (docs/design/ROADMAP_ag.md, "Pillar 1: Records"), so the player keeps their
 //   mouse, keeps moving and keeps looking while they read, and damage
 //   shuts the page.  The server owns whether it is open; this only draws.
 //

@@ -2,7 +2,7 @@
 
 // ---------------------------------------------------------
 // Records: the documents the player reads in the world and the suit
-// keeps in its memory (docs/design/ROADMAP.md, "Pillar 1: Records").
+// keeps in its memory (docs/design/ROADMAP_ag.md, "Pillar 1: Records").
 //
 // Nothing about a Record's TEXT lives here.  That is records.txt in the
 // mod directory, read by the client alone -- prose gets rewritten

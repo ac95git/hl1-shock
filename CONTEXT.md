@@ -6,7 +6,7 @@ how any of it is built belongs in [docs/design/PILLARS.md](docs/design/PILLARS.m
 
 Every term here is **settled**: it names something that exists, and code, comments and commits are expected
 to use it. Names for things that are only intended are held separately, as proposals, under
-[Proposed vocabulary](docs/design/ROADMAP.md#proposed-vocabulary) in the roadmap. A term graduates from there to
+[Proposed vocabulary](docs/design/ROADMAP_ag.md#proposed-vocabulary) in the roadmap. A term graduates from there to
 here when the feature it names is designed.
 
 ## Language
@@ -209,7 +209,7 @@ _Avoid_: parry, block, dodge, guard
 **Shield**:
 The field a Pulse raises around the player. It exists only for the Pulse Window and is gone once that
 closes. In first person it is **drawn as a surface the player is inside**, formed and withdrawn from the
-crosshair (settled 2026-09-20, [ROADMAP.md](docs/design/ROADMAP.md#the-shield-in-first-person--settled-2026-09-20-built-and-seen)) —
+crosshair (settled 2026-09-20, [ROADMAP.md](docs/design/ROADMAP_ag.md#the-shield-in-first-person--settled-2026-09-20-built-and-seen)) —
 which makes the Avoid list below a live temptation rather than a theoretical one. It is the Shield seen
 from within; it is not a bubble and not a barrier — a **Barrier** is the world entity of the same tech, below.
 _Avoid_: bubble, barrier, aura, forcefield
@@ -433,7 +433,7 @@ _Avoid_: ghost slave (the classname says slave once already), pet, minion, summo
 ### The alien slave boss
 
 Settled 2026-09-23 and built the same day (`monster_alien_slave_boss`, verified in game);
-[ROADMAP.md](docs/design/ROADMAP.md#the-alien-slave-boss) is the design.
+[ROADMAP.md](docs/design/ROADMAP_ag.md#the-alien-slave-boss) is the design.
 
 **Ward**:
 The alien slave boss's protection, the Nihilanth's: a green glow round his body that takes all damage, melee

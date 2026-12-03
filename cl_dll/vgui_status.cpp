@@ -100,7 +100,7 @@ void CStatusView::Paint(CInventoryPanel* ctx,
     ctx->drawOutlinedRect(x0, y0, x0 + areaW, y0 + areaH);
 
     // Every label is collected and drawn after the fills and sprites
-    // (docs/debt/TECH_DEBT.md, "VGUI Draw Order").
+    // (docs/debt/TECH_DEBT_ag.md, "VGUI Draw Order").
     struct DeferredLabel { int x, y; std::string text; int r, g, b; };
     std::vector<DeferredLabel> labels;
 

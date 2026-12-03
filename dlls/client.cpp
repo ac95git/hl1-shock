@@ -869,7 +869,7 @@ void ClientCommand(edict_t* pEntity)
 		// Cheat-gated tuning aid for the hidden regions: open a gate (or
 		// every gate) without finding its Module first, the way
 		// skill_addpoints skips hunting for pickups.  <n> is the EGate
-		// number (docs/systems/SKILL_TREE.md, "Reveal gates"); "all" opens them all.
+		// number (docs/systems/SKILL_TREE_ag.md, "Reveal gates"); "all" opens them all.
 		if (0 != g_psv_cheats->value && CMD_ARGC() >= 2)
 		{
 			const char* arg = CMD_ARGV(1);

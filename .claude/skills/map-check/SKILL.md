@@ -7,7 +7,7 @@ The read-back for a hand-edited map. Andrei builds in J.A.C.K. and compiles ther
 often as he likes; this is the check before a commit, when he says "done". Never edit the `.map`
 while J.A.C.K. is open, never run `greybox.py` on a map J.A.C.K. has saved, and never write brushwork
 into a map's text — entities only, and only when he asks, because each text edit costs him a reopen of
-the `.map` to overwrite the `.jmf` (docs/workflow/MAP_WORKFLOW.md, "The division of the work"). A map that is
+the `.map` to overwrite the `.jmf` (docs/workflow/MAP_WORKFLOW_ag.md, "The division of the work"). A map that is
 not in the repo can still have its region listed and its log read from `topmod/maps/`; only the diff
 needs a committed baseline.
 

@@ -227,7 +227,7 @@ void CPlayerInfusion::Think(CBasePlayer* pPlayer)
 		// second, the same window.
 		float flTick = infusion_rate.value * PlayerHealingScale(pPlayer) * k_InfusionTickInterval;
 
-		// Last Stand and Glass Cannon (docs/systems/SKILL_TREE.md, "The keystone")
+		// Last Stand and Glass Cannon (docs/systems/SKILL_TREE_ag.md, "The keystone")
 		// double an Infusion's healing below the low-health threshold -- at
 		// Glass Cannon's 50 max health that threshold is always true, which
 		// is the keystone's second life.

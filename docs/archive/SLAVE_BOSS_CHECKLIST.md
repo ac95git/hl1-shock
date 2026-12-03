@@ -3,7 +3,7 @@
 Built 2026-09-23 in one session, straight after the boss's grill, one commit per slice, **none verified in
 game** at the time; verified that evening, see the end. Andrei asked for it that way: *"do it all in separate commits, I'll test everything and report
 back."* Each slice has its rows here; write the verdict beside each. The design is
-[ROADMAP.md, "The alien slave boss"](../design/ROADMAP.md#the-alien-slave-boss) and
+[ROADMAP.md, "The alien slave boss"](../design/ROADMAP_ag.md#the-alien-slave-boss) and
 [ADR-0016](../adr/0016-the-discharge-is-innate-and-answers-only-slave-beams.md).
 
 Commits are in build order, so a slice that fails can be reverted without the ones before it.

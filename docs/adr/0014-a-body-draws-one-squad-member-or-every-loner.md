@@ -4,8 +4,8 @@ Date: 2026-09-17
 
 ## Status
 
-Accepted, not built. Part of [the post-aggro step](../design/ROADMAP.md#the-post-aggro-step); the model is in
-[PERCEPTION.md](../monsters/PERCEPTION.md#the-search-is-the-sdks-own--settled-2026-09-17-not-built).
+Accepted, not built. Part of [the post-aggro step](../design/ROADMAP_ag.md#the-post-aggro-step); the model is in
+[PERCEPTION.md](../monsters/PERCEPTION_ag.md#the-search-is-the-sdks-own--settled-and-built-2026-09-17-tested-2026-09-18).
 
 ## Context
 

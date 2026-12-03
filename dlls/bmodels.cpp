@@ -148,7 +148,7 @@ void CFuncWallToggle::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYP
 // slave's beam that reaches it goes back to the slave who fired it, with a
 // Stagger.  Back to the shooter rather than anywhere else because a Barrier has
 // no crosshair (docs/adr/0016).  It is how the fight with the slave boss is
-// taught before it (docs/design/ROADMAP.md, "The Barrier").
+// taught before it (docs/design/ROADMAP_ag.md, "The Barrier").
 //
 // Drawn additive unless the mapper says otherwise; the texture is Andrei's to
 // paint and a stock one stands in (docs/debt/ART_DEBT.md, "The Barrier -- texture").

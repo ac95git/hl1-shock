@@ -3,7 +3,7 @@
 //
 // The `record` entity: a Record as it stands in the world.
 //
-// Two forms, one class (docs/design/ROADMAP.md, "Pillar 1: Records"): a loose
+// Two forms, one class (docs/design/ROADMAP_ag.md, "Pillar 1: Records"): a loose
 // document, which is a model, and a fixed source -- a terminal, a wall
 // notice, a roster -- which is the mapper's brushwork.  Both are read
 // with +use, both stay where they are, and both re-open on every press.
@@ -306,7 +306,7 @@ void CRecord::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE useTyp
 
 	// A Record's first read can fire a target -- which is how a remembered
 	// global gets set for the endings without any code here knowing that
-	// endings exist (docs/design/ROADMAP.md, "The tab").  First read only: a
+	// endings exist (docs/design/ROADMAP_ag.md, "The tab").  First read only: a
 	// document that stays in the world is re-readable, and a trigger that
 	// fired every time would make "the player has read this" mean nothing.
 	if (bFirstRead && !FStringNull(pev->target))
@@ -342,7 +342,7 @@ void UpdateRecordGlows(CBasePlayer* pPlayer)
 // how Guidance works: a Guidance line is an ordinary Record in a pinned
 // category, and "done" is a revoke that optionally grants the next one --
 // so there is no second objectives system to save, sync and debug
-// (docs/design/ROADMAP.md, "The tab").
+// (docs/design/ROADMAP_ag.md, "The tab").
 //
 // NOTHING FAILS.  Granting what is already held, revoking what is not,
 // naming an id records.txt has never heard of: all silent.  A mapper

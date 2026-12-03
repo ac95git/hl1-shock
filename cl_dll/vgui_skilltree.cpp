@@ -410,7 +410,7 @@ bool CSkillTreeView::IntersectRect(const IRect& r, const IRect& field, IRect& ou
 // RebuildRects -- compute screen-space rect for each node at the current pan
 //
 // The board is fixed at k_BoardCols x k_BoardRows and drawn at 1:1
-// (SKILL_PANEL.md "View", docs/systems/SKILL_MAP.md "Sizes"): m_scale is always 1,
+// (SKILL_PANEL.md "View", docs/systems/SKILL_MAP_ag.md "Sizes"): m_scale is always 1,
 // so a node is the same pixel size on every screen and the field pans
 // across the board instead of shrinking it to fit.
 // =====================================================================
@@ -862,7 +862,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
     const IRect field{ x0, y0, areaW, areaH };
 
     // ---- The circuit, under the nodes: substrate, washes, then traces
-    // (docs/systems/SKILL_PANEL.md "The board"; draw order per docs/debt/TECH_DEBT.md's
+    // (docs/systems/SKILL_PANEL_ag.md "The board"; draw order per docs/debt/TECH_DEBT.md's
     // "VGUI Draw Order" -- all of this is sprites/fills, none of it text) ----
     DrawSubstrate(ctx, field);
     DrawWashes(ctx, field);
@@ -1224,7 +1224,7 @@ void CSkillTreeView::Paint(CInventoryPanel* ctx,
         }
     }
 
-    // ---- All text, last (docs/debt/TECH_DEBT.md, "VGUI Draw Order") ----
+    // ---- All text, last (docs/debt/TECH_DEBT_ag.md, "VGUI Draw Order") ----
     if (!deferredLabels.empty())
     {
         vgui::Font* curFont = nullptr;

@@ -5,8 +5,8 @@ What follows is kept as the test it was.
 
 **This list blocked all stealth work.** Nothing in pillar 6 — not 5b, not 5e, not 5g, not a tuning pass, not
 a new node — is touched until every row below has a result from Andrei. Written 2026-09-17, the night 5f
-was built; the design it tests is in [PERCEPTION.md part 2](../monsters/PERCEPTION.md#part-2--the-model-this-mod-adds)
-and [ROADMAP.md](../design/ROADMAP.md#the-post-aggro-step). Report results row by row; a row's letter and number is
+was built; the design it tests is in [PERCEPTION.md part 2](../monsters/PERCEPTION_ag.md#part-2--the-model-this-mod-adds)
+and [ROADMAP.md](../design/ROADMAP_ag.md#the-post-aggro-step). Report results row by row; a row's letter and number is
 its name. "Pass", "fail" and what was seen instead is enough; the readouts below give the numbers.
 
 ## Setup

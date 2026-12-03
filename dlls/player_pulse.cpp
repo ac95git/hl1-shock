@@ -204,7 +204,7 @@ static int PulseMaxRebounds(const CBasePlayer* pPlayer)
 // first-person overlay fundamentally cannot do.  Losing it would leave the
 // Pulse with no physical presence in the room at all.
 //
-// docs/design/ROADMAP.md, "The Shield in first person", has the reasoning.
+// docs/design/ROADMAP_ag.md, "The Shield in first person", has the reasoning.
 //=========================================================
 static void DrawShieldEffect(CBasePlayer* pPlayer, int r, int g, int b)
 {
@@ -614,7 +614,7 @@ void CPlayerPulse::Think(CBasePlayer* pPlayer)
 //=========================================================
 // The Defense Matrix
 //
-// The Juggernaut Route's stance (docs/systems/SKILL_TREE.md, "Juggernaut"; the
+// The Juggernaut Route's stance (docs/systems/SKILL_TREE_ag.md, "Juggernaut"; the
 // reasoning in docs/design/ROADMAP.md).  Hold the Pulse key for a second and it
 // comes up: armour takes a far larger share of every hit (the split itself
 // is in CBasePlayer::TakeDamage, which reads MatrixUp()), the player is

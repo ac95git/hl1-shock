@@ -35,7 +35,7 @@ an early `continue`: the fear case has to keep running.
 `GetEnemy` is also the path by which a monster acquires a *different* hostile, and by which `PopEnemy`
 restores an older one. Gating there would make Suspicion govern monster-versus-monster acquisition as a side
 effect, which is precisely the generalisation
-[PERCEPTION.md deliberately does not make](../monsters/PERCEPTION.md#deliberately-not-generalised) — and would make it
+[PERCEPTION.md deliberately does not make](../monsters/PERCEPTION_ag.md#deliberately-not-generalised) — and would make it
 without the muzzle-flash asymmetry being resolved first.
 
 **Gate `FInViewCone` or `FVisible`.** The most tempting, because "he can't see you" is what the mechanic
@@ -75,7 +75,7 @@ one-function claim above literally true rather than approximately true.
 De-escalation was attempted on 2026-09-02 and reverted the same day, for that reason: giving the meter a
 second job — deciding when a fight *ends* — cost the property that makes this design defensible, inside a
 commit that was supposed to be about detection. It is deferred to
-[the post-aggro step](../design/ROADMAP.md#the-post-aggro-step) with its diagnosis intact. When it is built, what
+[the post-aggro step](../design/ROADMAP_ag.md#the-post-aggro-step) with its diagnosis intact. When it is built, what
 holds an enemy must be **contact** (last sight, or last damage) and not the meter, or a monster under fire
 from an unseen attacker will quietly time out mid-firefight.
 

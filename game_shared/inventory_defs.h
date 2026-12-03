@@ -100,11 +100,11 @@ enum class EItemTypeId : int
 	Syringe  = 5,
 
 	// Crystal Shards: what a Deposit breaks into and what a Station takes in
-	// (docs/design/ROADMAP.md, "Mining and crystal shards").  Carried, not used.
+	// (docs/design/ROADMAP_ag.md, "Mining and crystal shards").  Carried, not used.
 	Shard    = 6,
 
 	// The Heart: the purest crystal of the anchor, cut free in the cold open
-	// and carried to the hoist (docs/design/ROADMAP.md, "The cold open").  Unique,
+	// and carried to the hoist (docs/design/ROADMAP_ag.md, "The cold open").  Unique,
 	// three Cells wide, never dropped -- the one Entry the Grid cannot be
 	// freed of, which is the point of it being big.
 	Heart    = 7,
@@ -154,7 +154,7 @@ inline constexpr ItemTypeDef k_ItemTypes[k_MaxItemTypes] =
 	{ EItemTypeId::Shard,       "item_shard",     "Crystal Shard", "item_shard",  1, 10,   false,  true  },
 	// The Heart.  Three Cells so it is felt; not droppable so it cannot soft-lock
 	// the cold open; no Use, the hoist takes it.  The Shard's sprite stands in
-	// until it has a model (docs/debt/ART_DEBT.md, "shaft1").
+	// until it has a model (docs/debt/ART_DEBT_ag.md, "shaft1").
 	{ EItemTypeId::Heart,       "item_heart",     "The Heart", "item_shard",     3,     1,     false,  false },
 };
 

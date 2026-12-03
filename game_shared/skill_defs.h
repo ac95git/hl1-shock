@@ -244,7 +244,7 @@ enum class ESkillId : int
 	StatArmour13        = 103,
 	StatArmour14        = 104,
 
-	// ---- The keystone, 2026-09-15 (docs/systems/SKILL_TREE.md, "The keystone") ----
+	// ---- The keystone, 2026-09-15 (docs/systems/SKILL_TREE_ag.md, "The keystone") ----
 	// Max health becomes 50 -- the ceiling AFTER every other health bonus --
 	// and Last Stand is armed permanently, no damage multiplier of any kind.
 	// Drawn Major-sized with a RED frame by the client.
@@ -649,7 +649,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	// 49: Last Stand, the Medical major, Medical's top cell.  Fires from
 	// CBasePlayer::TakeDamage (dlls/player.cpp); the doubled healing below
 	// 50 is CPlayerInfusion::Think (dlls/player_infusion.cpp).  Glass Cannon
-	// (105) arms the same effect permanently; see docs/systems/SKILL_TREE.md, "The keystone".
+	// (105) arms the same effect permanently; see docs/systems/SKILL_TREE_ag.md, "The keystone".
 	{ ESkillId::LastStand,       "Last Stand",       "A lethal hit leaves 1 HP, 3 s invulnerable, and fires a Syringe; Infusions x2 below 50 HP; 60 s cooldown.", "dmg_heat", 7, 0, 1, ENodeTier::Major, EStat::None, EGate::None },
 
 	// 50-53: the Medical Route's roads (docs/systems/SKILL_MAP.md, Medical)
@@ -795,7 +795,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_DASH(StatDash13, 3, 4),
 
 	// ---- 126-140: the Stealth region, 2026-09-15 (docs/systems/SKILL_MAP.md,
-	// docs/systems/SKILL_TREE.md "Stealth").  Ambush (22) and Phantom (23) are
+	// docs/systems/SKILL_TREE_ag.md "Stealth").  Ambush (22) and Phantom (23) are
 	// already placed above, at their frozen ids; every row here is
 	// EGate::NightVision, same as they are.
 	{ ESkillId::SoftStep,        "Soft Step",        "-50% body noise crouched or walking",     "flash_empty",    10, 4, 1, ENodeTier::Minor,  EStat::None, EGate::NightVision },
@@ -817,7 +817,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_CONCEAL(StatConceal10, 14, 4),
 
 	// ---- 141-156: the Alien region, 2026-09-15 (docs/systems/SKILL_MAP.md,
-	// docs/systems/SKILL_TREE.md "Alien").  Hive Capacity (20) and Hive Replenish
+	// docs/systems/SKILL_TREE_ag.md "Alien").  Hive Capacity (20) and Hive Replenish
 	// (21) are already placed above, at their frozen ids; every row here is
 	// EGate::AlienModule, same as they are.
 	{ ESkillId::HiveAttackSpeed, "Hive Attack Speed", "Faster Hivehand fire.",                                "d_hornet",       10, 12, 1, ENodeTier::Medium, EStat::None, EGate::AlienModule },
@@ -841,7 +841,7 @@ inline constexpr SkillDef k_SkillDefs[k_MaxSkills] =
 	STAT_HORNET(StatHornet11, 13, 14),
 
 	// ---- 157-159: the Juggernaut's Matrix, 2026-09-15 (docs/systems/SKILL_MAP.md,
-	// docs/systems/SKILL_TREE.md "Juggernaut").  EGate::PulseModule, opened by the
+	// docs/systems/SKILL_TREE_ag.md "Juggernaut").  EGate::PulseModule, opened by the
 	// Pulse Module's pickup since 2026-09-16 (dlls/items.cpp), so these hide
 	// with the rest of the Pulse's nodes until it is found.
 	// The trio runs down the east column since 2026-09-16 -- Matrix, Matrix on

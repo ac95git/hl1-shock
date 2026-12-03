@@ -2,7 +2,7 @@
 
 Built 2026-09-24, straight after the Crew's grill: the four classes on one base, the lines file, the Prompt,
 the FGD. **Not verified in game.** The design and the calls made while building are in
-[ROADMAP.md, "The Crew"](../design/ROADMAP.md#the-crew--grilled-2026-09-24). Write the verdict beside each row.
+[ROADMAP.md, "The Crew"](../design/ROADMAP_ag.md#the-crew--grilled-2026-09-24). Write the verdict beside each row.
 
 **Before testing:** copy `crew_lines.txt` from the repo root to the mod directory (done once by the build
 session, 2026-09-24; again after every edit). The FGD is synced. Place one of each kind in `topmap` or

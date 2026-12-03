@@ -142,7 +142,7 @@ bool CBaseMonster::Restore(CRestore& restore)
 		m_afConditions = 0;
 
 	// A level change launders a room's alert state; a plain save/load does
-	// not (docs/monsters/PERCEPTION.md, "Losing the player").  The two run through
+	// not (docs/monsters/PERCEPTION_ag.md, "Losing the player").  The two run through
 	// this same Restore and are told apart by the landmark, exactly as
 	// CBasePlayer::Restore tells them apart.  The floor and the meter clear;
 	// the Post (m_vecSearchTarget, m_vecLastSearch) is not saved and so is
@@ -2283,7 +2283,7 @@ int CBaseMonster::IRelationship(CBaseEntity* pTarget)
 {
 	// Two columns and rows beyond Valve's fourteen: CLASS_VEHICLE (14, nobody
 	// minds it and it minds nobody) and CLASS_MADDENED (15, the maddened and
-	// the cult -- docs/design/ROADMAP.md, "The cult and the maddened"): the player,
+	// the cult -- docs/design/ROADMAP_ag.md, "The cult and the maddened"): the player,
 	// every human faction and every Xen creature treat them as enemies, and
 	// they treat all of those the same way; each other they leave alone.
 	static int iEnemy[16][16] =

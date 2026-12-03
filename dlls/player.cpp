@@ -4069,7 +4069,7 @@ bool CBasePlayer::FlashlightIsOn()
 	return FBitSet(pev->effects, EF_DIMLIGHT) || NightVisionIsOn();
 }
 
-// ---- Phantom (docs/systems/SKILL_TREE.md, "Stealth") ----
+// ---- Phantom (docs/systems/SKILL_TREE_ag.md, "Stealth") ----
 bool CBasePlayer::PhantomActive() const
 {
 	return m_flPhantomUntil > 0 && gpGlobals->time < m_flPhantomUntil;
@@ -4138,7 +4138,7 @@ void CBasePlayer::FlashlightTurnOn()
 	if (HasSuit())
 	{
 		// Night Vision replaces the flashlight once its Module is found
-		// (docs/systems/SKILL_TREE.md, "The Night Vision Module"): same key, same
+		// (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"): same key, same
 		// battery, EF_NIGHTVISION instead of EF_DIMLIGHT so it emits no
 		// light the world -- or a monster -- can see.
 		const bool nightVision = m_skills.IsGateOpen(EGate::NightVision);
@@ -4273,7 +4273,7 @@ void CBasePlayer::ImpulseCommands()
 	}
 	case 100:
 		// The flashlight key. Toggles Night Vision instead once its Module
-		// is found (docs/systems/SKILL_TREE.md, "The Night Vision Module") --
+		// is found (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module") --
 		// FlashlightTurnOn/Off decide which device that is, so this case
 		// never needs to know.
 		if (FlashlightIsOn())
@@ -5856,7 +5856,7 @@ void CStripWeapons::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE 
 		return;
 
 	// With the flag, the end of a shift: suit, weapons and everything in the
-	// Grid are handed in (docs/design/ROADMAP.md, "The cold open").  The Entries go
+	// Grid are handed in (docs/design/ROADMAP_ag.md, "The cold open").  The Entries go
 	// one by one rather than through Clear(), which would also forget the
 	// Rows the player has been granted.
 	const bool bEverything = (pev->spawnflags & SF_STRIP_SUIT_AND_GRID) != 0;

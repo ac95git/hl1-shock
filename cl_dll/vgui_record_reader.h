@@ -85,7 +85,7 @@ void CRecordReaderView::Paint(THost* ctx, int x0, int y0, int w, int h,
 	const int innerW = w - pad * 2;
 
 	// Every label is collected and drawn after the fills
-	// (docs/debt/TECH_DEBT.md, "VGUI Draw Order").
+	// (docs/debt/TECH_DEBT_ag.md, "VGUI Draw Order").
 	struct RLabel
 	{
 		int x, y;

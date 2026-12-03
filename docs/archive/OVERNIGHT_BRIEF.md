@@ -36,8 +36,8 @@ the editor while it is open silently overwrites.
 
 ## The design, as settled
 
-The source entries are ROADMAP.md's [Mining and crystal shards](../design/ROADMAP.md#mining-and-crystal-shards) and
-[Stations](../design/ROADMAP.md#stations), both shaped 2026-09-17. What this grill added to them:
+The source entries are ROADMAP.md's [Mining and crystal shards](../design/ROADMAP_ag.md#mining-and-crystal-shards) and
+[Stations](../design/ROADMAP_ag.md#stations), both shaped 2026-09-17. What this grill added to them:
 
 ### The mining tool
 

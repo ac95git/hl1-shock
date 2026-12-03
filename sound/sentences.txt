@@ -1379,7 +1379,7 @@ RF_COUNTDOWN vox/ten deeoo(p50) nine deeoo(p51) eight deeoo(p52) seven deeoo(p53
 RF_SUCCESS vox/deeoo satellite rocket away(p97) and accelerating(p105). electromagnetic status acquisition systems acquired and aligned across antenna deeoo deeoo have a(p110) secure(p75) day deeoo(p50)
 
 // TOP MOD -- the Stealth pillar's grunt lines, composed from the words above so no new audio
-// exists (docs/design/ROADMAP.md, "The post-aggro step"; docs/monsters/PERCEPTION.md, "The captain's channel").
+// exists (docs/design/ROADMAP_ag.md, "The post-aggro step"; docs/monsters/PERCEPTION_ag.md, "The captain's channel").
 // A group is consecutive lines with one stem and numeric suffixes -- keep each block together.
 
 // a squadmate saw the kill

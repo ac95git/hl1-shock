@@ -73,7 +73,7 @@ private:
     ModuleSprite m_sprites[k_NumModuleDefs] = {};
 
     // The frames are drawn boxes until the suit silhouette exists
-    // (docs/debt/ART_DEBT.md, "The Status page").
+    // (docs/debt/ART_DEBT_ag.md, "The Status page").
     static constexpr int k_SlotSize = 72;
     static constexpr int k_SlotGap  = 14;
     static constexpr int k_IconPad  = 10;
