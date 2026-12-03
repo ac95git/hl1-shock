@@ -13,6 +13,32 @@ third, *Night vision — imported from Opposing Force*, shipped 2026-09-16.
 Distinct from [TECH_DEBT.md](TECH_DEBT.md): that register is about code that needs fixing. This one is
 about assets that need making.
 
+## The airlock's cycle — hiss and lamps
+
+### Scope
+
+The ventilation cycle in the airlock between `mines1` and `mines2` (docs/MINES1.md, *Fix level
+transition*, 2026-12-03): the air that rushes while both doors are shut, and the lamp over each door
+that says shut (red) or clear (green).
+
+### Current stand-in
+
+- The air: `ambience/steamjet1.wav`, the old decontamination's steam, as `air_hiss`.
+- The lamps: `sprites/glow01.spr` tinted red and green, as `lamp_red` and `lamp_green`, floating over
+  each door with no fixture under them.
+
+### What's wrong with it
+
+Steam is not air: a ventilation lock should sound like a pressure equalising, a hiss rising and then
+dying, with a thud of the seals. The glows hang in the air; a mine's lamp is a caged housing on the
+wall, and no surface catches its colour.
+
+### Done when
+
+A sound of its own in `sounds/src/` (rising then settling, loopable across the 2 s either side of
+the change), and a lamp housing by hand with the glow at its lens, both made in `mines1`, so `mines2`
+takes them by its `copy`.
+
 ## The mine's theme — map textures
 
 ### Scope

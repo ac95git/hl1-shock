@@ -193,6 +193,15 @@ scripted fall, a blackout) still needs a changelevel back in the map it arrives 
 landmark; make it use-only (`spawnflags 2`) with a targetname nothing fires. Without it the player is
 placed about (0, 0, 0) and lands outside the map: the world draws as smear, yet weapons still switch.
 
+**A seam in a sealed box** (2026-12-03, the `mines1`/`mines2` airlock): the change fires while the
+player stands in a room both maps share with every way out shut, so neither map shows what lies past
+it. The room is made once, in one map, and `copy` takes it into the other on every regeneration. Three
+traps found doing it: **a `trigger_transition` named after the landmark**, or everything in the
+landmark's PVS that may cross does (a monster through a shut door); **the world ends at ±4096**, and a
+copy moved by the maps' offset can land past it (the compile warns `origin outside +/-4096`; move the
+generated map, not the copy); **a named `func_door` ignores touch**, so a door the logic drives needs
+a button on each side the player comes from.
+
 ### Planning in the app
 
 Grilled and built 2026-12-02. **The Map Planner** is a page of the tools app
@@ -238,6 +247,7 @@ of `greybox.py`.
 | `pickup CLASS x y z ...`, `encounter CLASS x y z ...` | The same, counted for the brief |
 | `light x y z [R G B BRIGHT] [style=N]` | A `light`; default `255 255 255 200` |
 | `node x y z` | An `info_node`; monsters need them |
+| `copy FILE x0 y0 z0 x1 y1 z1 shift=dx,dy,dz [skip=CLASS,...]` | The box of another `.map` (FILE from the spec's folder), moved by the shift: brushes clipped to the box, point entities inside it, less `skip` (default `info_target,info_node,info_landmark`). The moved box is a room here: the rock closes round it, nothing is laid in it. For a place two maps share across a change, made by hand in one (2026-12-03, `mines2`'s airlock from `mines1`). `mapcopy.py` alone prints the same |
 | `room … profile=arch` | A drift's blasted section, lined inside the room's box as one `func_detail`: an arch of `facets` (4) wedges from `spring` (0.6 of the height) up; per `round` (128) a wall inset each side and a roof drop of 0..`rough` (16) in 8s, so the drift steps round to round. A side road's mouth is kept clear; the ends stay open, framed by the arch. `along=x\|y` if the long side is not the axis |
 | `room … profile=flat` | The same, with rounded shoulders (`shoulder`, 48) and a straight back: the haulage way's section |
 | `room … profile=vault` | A junction's or a bend's roof: the barrels along x and y both, so the roof comes down to all four walls; springs at the highest roof of the rooms meeting it, so every mouth fits under |

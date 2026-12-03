@@ -60,6 +60,52 @@ cage's, so it rises into the shaft and not the rock.
 
 ### Fix level transition
 
+**Grilled 2026-12-03: the seam moves into the airlock.** The level changes while the player stands
+between the two air doors with both shut, so neither map ever shows what lies past the box.
+
+- **The beat is a ventilation cycle split across the change.** In `mines1` the player presses the
+  **cycle button** on the airlock wall: the inner door shuts behind, a warning lamp goes red, a hiss of
+  air rises for about 2 s, and a use-only `cl_in` fires. `mines2` opens in the same sealed box with the hiss
+  running; it dies away, the lamp goes green and the outer door opens onto the transit. The loading hitch
+  falls inside the pause. The decontamination (steam, its text, the 6 s timer) goes, as decided 2026-10-02.
+- **Both ways, any number of times, by the button**, never a walk-in trigger: the player arrives standing
+  in the box, and a trigger there would send them straight back. Coming back from `mines2`, the cycle runs
+  the other way and `mines1`'s inner door opens. The first time, a sign by the button says what it does.
+- **`TRANSIT` is cut to rock.** The outer door never opens in `mines1` again; it stays as a door to look
+  at. `lm_in` moves to the airlock's centre, 1376 0 16; `save_transit` goes, an autosave in the airlock
+  takes its place.
+- **`mines2` copies the box from here.** A `copy` line in its spec pastes every brush and entity of
+  `mines1`'s airlock, moved 5120 west, on every regeneration, so polish done here arrives there and the two
+  cannot drift. `mines1` is the one source of the airlock.
+
+**Built the same night, not verified in game.** Andrei cut `TRANSIT` to rock (a 32 plug behind the
+outer door); the agent wrote the entities. The decontamination is gone. In the box, and copied to
+`mines2` with it: the doors `air_in` and `air_out` (Toggle, `wait -1`, speed 120, driven only by the
+logic), `air_gate` (a `trigger_multiple` over the box's floor, `master air_armed`, fires `depart_mm`),
+`trigger_transition lm_in` (only what stands in the box crosses, never the guard in the dry),
+`air_hiss` (steam jet, a stand-in), and a red and a green `env_sprite` over each door, `lamp_red` and
+`lamp_green`. Each map's own logic sits in the box's air too, at z 96 by the guard window, and the copy
+skips it by class: `cycle_mm` shuts this map's door, turns the lamps red, starts the hiss and at 2.5 s
+arms the gate; the gate fires `depart_mm` only if the player is still in the box, which disarms it,
+puts lamps and hiss back to idle and at 0.1 s fires the use-only `cl_in` (`map mines2`,
+`changetarget arrive_mm`); `arrive_mm` in the other map turns red and hiss on, then at 2 s back to green
+and silent, and at 2.2 s opens that map's door. `lm_in` is 1376 0 16. The changes fire whatever the
+player does in the box; the gate only checks that the player is in it.
+
+**The inner door opens when the suit goes on**, as the guard's door always meant to (Andrei,
+2026-12-03): `suit_on`, which the `item_suit` fires, is a `multi_manager` now (it was the door's
+`multisource` master) and opens `air_in` a second later. A named door ignores touch, so nothing else
+opens it from the dry: it stays open until a cycle shuts it, and every arrival from `mines2` opens it
+again. No call button.
+
+**The cycle button is Andrei's to add**: a `func_button` on the airlock's wall inside the box
+(x 1184–1568, y −128–160, z 0–192), so `mines2` copies it, with `target cycle_mm`, `wait 6` (it cannot
+be pressed again while a cycle runs), and `spawnflags 1` if it should not move. Then `mines2` is
+regenerated to take it.
+
+**Open:** after the quake the airlock in `mines2` should stop cycling (the way home is shut); nothing
+does that yet. The hiss and the lamps are stand-ins, in [ART_DEBT.md](ART_DEBT.md).
+
 **Done 2026-12-02, without `shaft1`:** `cl_in` now changes to `mines2`, whose `TRANSIT` mirrors this
 one about `lm_in`; `cl_old` to `dark1` (a stub until its grill), whose `END` mirrors `OLDWAY` about
 `lm_old`. Only the two `map` keys changed in `mines1.map`. The note below is the old plan, kept for

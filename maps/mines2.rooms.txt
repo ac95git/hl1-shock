@@ -12,8 +12,10 @@
 #   one rock texture, -0TNNL_RCK1, walls and roofs; the floor and the track from the mine's theme
 #   (docs/TEXTURE_THEME.md): modern throughout, one old line (OLD) into the caved drift
 #
-# Coordinates: mines1's TRANSIT shifted 5376 west, so lm_in sits at (-3584, 0, 16) here and at
-# (1792, 0, 16) there. Levels: 0 at the transit, -64, -128, -192 at the face and the chamber.
+# Coordinates: mines1 shifted 5120 west, so lm_in, the airlock's centre, sits at (-3744, 0, 16) here
+# and at (1376, 0, 16) there. The whole map moved 256 east on 2026-12-03 (was 5376), so the copied
+# airlock stays inside the engine's +/-4096. Levels: 0 at the transit, -64, -128, -192 at the face and
+# the chamber.
 
 map mines2
 message mines2 -- the working mine
@@ -43,110 +45,120 @@ gate collapse hard: the blackout ends the map
 # ---------------------------------------------------------------------------
 # Level 0: the transit and the first leg of the haulage way
 # ---------------------------------------------------------------------------
-room OUTERDOOR  -3808  -96    0 -3776   96  160
-room TRANSIT    -3776 -128    0 -3392  128  176
-room HAUL_1     -3392 -112    0 -2048  112  176 profile=flat supports=mouths every=48 rough=8 toe=both
+room TRANSIT   -3520 -128    0 -3136  128  176
+room HAUL_1     -3136 -112    0 -1792  112  176 profile=flat supports=mouths every=48 rough=8 toe=both
 supports HAUL_1 from=704 to=896 fault=1 every=48
 
 # B: the old drift north, caved in: the arch ends in a slope of rubble
-room B_ROAD     -2944  112    0 -2752  896  160 profile=arch skin=24 jitter=8
-ramp -2912 640 0 -2784 896 72 dir=+y tex=-0TNNL_RCK1
+room B_ROAD     -2688  112    0 -2496  896  160 profile=arch skin=24 jitter=8
+ramp -2656 640 0 -2528 896 72 dir=+y tex=-0TNNL_RCK1
 # The old line: a severed stub from B's mouth to the fall, cut where the main line was relaid.
 # No spill in B: the track bed takes the floor (docs/TEXTURE_THEME.md, "Two eras").
-track OLD -2848 112 0 -2848 624 0 era=old gauge=36
+track OLD -2592 112 0 -2592 624 0 era=old gauge=36
 
 # D: the pump room south over its sump; the drift beyond it under water
-room PUMPWAY    -2432 -320    0 -2240 -112  160 profile=arch skin=24 toe=both
-room PUMP       -2560 -832    0 -2112 -320  224 profile=flat along=y rough=8 toe=both
-room SUMP       -2496 -768 -128 -2304 -512    0
-room FLOODED    -2304 -1600 -192 -2112 -832   64
+room PUMPWAY    -2176 -320    0 -1984 -112  160 profile=arch skin=24 toe=both
+room PUMP       -2304 -832    0 -1856 -320  224 profile=flat along=y rough=8 toe=both
+room SUMP       -2240 -768 -128 -2048 -512    0
+room FLOODED    -2048 -1600 -192 -1856 -832   64
 
 # ---------------------------------------------------------------------------
 # Level -64: the second leg
 # ---------------------------------------------------------------------------
-room RAMP_1     -2048 -112  -64 -1792  112  176 profile=flat rough=8
-ramp -2048 -112 -64 -1792 112 0 dir=-x
-room LEG_2      -1792 -112  -64  -256  112  112 profile=flat supports=mouths every=48 rough=8 toe=both
+room RAMP_1     -1792 -112  -64 -1536  112  176 profile=flat rough=8
+ramp -1792 -112 -64 -1536 112 0 dir=-x
+room LEG_2      -1536 -112  -64     0  112  112 profile=flat supports=mouths every=48 rough=8 toe=both
 supports LEG_2 from=704 to=960 fault=1 every=48
 
 # Lesson 1: the working face north, a miner at one stable deposit at the drift's end. The first veins.
-room WF_WAY     -1344  112  -64 -1152 1344   88 profile=arch skin=24 toe=both rock=-0mn_crysrock
+room WF_WAY     -1088  112  -64  -896 1344   88 profile=arch skin=24 toe=both rock=-0mn_crysrock
 
 # C: the ventilation raise south, behind mesh
-room VENTWAY     -792 -320  -64  -616 -112   88 profile=arch skin=24 toe=both
-room VENTRAISE   -896 -640  -64  -512 -320 1024
+room VENTWAY     -536 -320  -64  -360 -112   88 profile=arch skin=24 toe=both
+room VENTRAISE   -640 -640  -64  -256 -320 1024
 
-room BEND_2      -256 -128  -64     0  128  176 profile=vault
-room RAMP_2      -240 -640 -128   -16 -128  112 profile=flat rough=8 rock=-0mn_crysrock
-ramp -240 -640 -128 -16 -128 -64 dir=+y
+room BEND_2         0 -128  -64     256  128  176 profile=vault
+room RAMP_2        16 -640 -128   240 -128  112 profile=flat rough=8 rock=-0mn_crysrock
+ramp   16 -640 -128 240 -128 -64 dir=+y
 
 # ---------------------------------------------------------------------------
 # Level -128: the third leg, south
 # ---------------------------------------------------------------------------
-room LEG_3       -240 -2048 -128  -16 -640   48 profile=flat supports=mouths every=48 rough=8 toe=both rock=XENO_14
+room LEG_3         16 -2048 -128  240 -640   48 profile=flat supports=mouths every=48 rough=8 toe=both rock=XENO_14
 supports LEG_3 from=256 to=448 fault=1 every=48
 
 # Lesson 2 (A): the second working drift west, a dead end at a face with the second deposit
-room A_WAY      -1536 -1536 -128  -240 -1344   24 profile=arch skin=24 toe=both rock=XENO_14
+room A_WAY      -1280 -1536 -128    16 -1344   24 profile=arch skin=24 toe=both rock=XENO_14
 
 # E: the new development heading east, ending in raw rock with the jumbo parked; veins in its face
-room E_WAY        -16 -1216 -128  1152  -960   32 profile=arch skin=24 jitter=12 toe=both rock=XENO_14
+room E_WAY        240 -1216 -128  1408  -960   32 profile=arch skin=24 jitter=12 toe=both rock=XENO_14
 
-room BEND_3      -256 -2304 -128     0 -2048  112 profile=vault rock=XENO_14
-room RAMP_3         0 -2288 -192   256 -2064   48 profile=flat rough=8 rock=XENO_14
-ramp 0 -2288 -192 256 -2064 -128 dir=-x
+room BEND_3         0 -2304 -128     256 -2048  112 profile=vault rock=XENO_14
+room RAMP_3         256 -2288 -192   512 -2064   48 profile=flat rough=8 rock=XENO_14
+ramp 256 -2288 -192 512 -2064 -128 dir=-x
 
 # ---------------------------------------------------------------------------
 # Level -192: the last leg, the face, the chamber, the way on
 # ---------------------------------------------------------------------------
-room LEG_4        256 -2288 -192  1792 -2064  -16 profile=flat supports=mouths every=48 rough=8 toe=both rock=XENO_14
+room LEG_4        512 -2288 -192  2048 -2064  -16 profile=flat supports=mouths every=48 rough=8 toe=both rock=XENO_14
 supports LEG_4 from=640 to=1024 fault=1 every=48
-room FACE        1792 -2368 -192  2048 -1984    0 profile=flat along=x rough=8 toe=both rock=XENO_14
-room BREACH      2048 -2240 -192  2112 -2112  -64
+room FACE        2048 -2368 -192  2304 -1984    0 profile=flat along=x rough=8 toe=both rock=XENO_14
+room BREACH      2304 -2240 -192  2368 -2112  -64
 # The chamber: a geode, its walls and floor fully converted (XENO_16B stands in for mn_conv2).
-room CHAMBER     2112 -2688 -192  3136 -1664  832 tex=XENO_16B profile=geode sides=12 rock=XENO_16B
+room CHAMBER     2368 -2688 -192  3392 -1664  832 tex=XENO_16B profile=geode sides=12 rock=XENO_16B
 
 # ---------------------------------------------------------------------------
 # The track: the haulage way's centre line, transit to the face. No working train in mines2;
 # wagons are props, pasted by hand from prefabs. The path_tracks are laid all the same.
 # ---------------------------------------------------------------------------
-track MAIN -3392 0 0  -2048 0 0  -1792 0 -64  -256 0 -64  -128 -128 -64  -128 -640 -128  -128 -2048 -128  0 -2176 -128  256 -2176 -192  1792 -2176 -192 gauge=36
+track MAIN -3136 0 0  -1792 0 0  -1536 0 -64     0 0 -64   128 -128 -64   128 -640 -128   128 -2048 -128  256 -2176 -128  512 -2176 -192  2048 -2176 -192 gauge=36
 
 # ---------------------------------------------------------------------------
 # The ends: mines1 behind, the dark map ahead
 # ---------------------------------------------------------------------------
-brushent func_wall -3808 -96 0 -3776 96 160 tex=-0OUT_RK4
-point info_landmark -3584 0 16 targetname=lm_in
-brushent trigger_changelevel -3776 -128 0 -3712 128 176 tex=AAATRIGGER map=mines1 landmark=lm_in targetname=cl_back
-point info_player_start -3520 0 36 angles="0 0 0"
+# The airlock is mines1's, copied whole with its guard post behind the window (grill of 2026-12-03,
+# docs/MINES1.md "Fix level transition"): the level changes in it with both doors shut. The copy
+# brings the doors, lamps, hiss, gate and transition volume, named as in mines1; the logic that
+# drives them is this map's own, below, in the box's air (a point entity in the void leaks), and
+# the copy skips mines1's. Here the outer door (air_out) is the one that opens; the inner (air_in)
+# never does. Polish the airlock in mines1, never here.
+copy mines1.map 1152 -192 -32 1600 512 224 shift=-5120,0,0 skip=info_target,info_node,info_landmark,multi_manager,trigger_relay,multisource,trigger_changelevel
+point info_landmark -3744 0 16 targetname=lm_in
+point multi_manager -3808 120 96 targetname=cycle_mm air_out=0 lamp_red=0 lamp_green=0 air_hiss=0 arm_relay=2.5
+point trigger_relay -3776 120 96 targetname=arm_relay target=air_armed triggerstate=2
+point multisource -3744 120 96 targetname=air_armed
+point multi_manager -3712 120 96 targetname=depart_mm arm_relay=0 lamp_red=0 lamp_green=0 air_hiss=0 cl_back=0.1
+point multi_manager -3680 120 96 targetname=arrive_mm lamp_red=0 lamp_green=0 air_hiss=0 "air_hiss#1=2" "lamp_red#1=2" "lamp_green#1=2" air_out=2.2
+brushent trigger_changelevel -3648 128 160 -3616 160 192 tex=AAATRIGGER map=mines1 landmark=lm_in changetarget=arrive_mm spawnflags=2 targetname=cl_back
+point info_player_start -3264 0 36 angles="0 0 0"
 
 # ---------------------------------------------------------------------------
 # The side roads
 # ---------------------------------------------------------------------------
 # D: the pump beside the sump, the water in it, the water filling the drift beyond
-solid -2160 -560 0 -2120 -464 96 tex=METAL_WALL04
-brushent func_water -2496 -768 -128 -2304 -512 -16 tex=!WATER1 skin=-3 WaveHeight=1
-brushent func_water -2304 -1600 -192 -2112 -832 48 tex=!WATER1 skin=-3 WaveHeight=1
-point ambient_generic -2336 -480 80 message=ambience/pumper.wav health=6 spawnflags=4
+solid -1904 -560 0 -1864 -464 96 tex=METAL_WALL04
+brushent func_water -2240 -768 -128 -2048 -512 -16 tex=!WATER1 skin=-3 WaveHeight=1
+brushent func_water -2048 -1600 -192 -1856 -832 48 tex=!WATER1 skin=-3 WaveHeight=1
+point ambient_generic -2080 -480 80 message=ambience/pumper.wav health=6 spawnflags=4
 # Level 0's one sign: the sump's water glints amber, the crystal travelling with the water.
-light -2400 -640 -120 255 170 60 60
+light -2144 -640 -120 255 170 60 60
 
 # C: mesh across the raise's foot, the fan heard from above
-brushent func_wall -792 -324 -64 -616 -320 88 tex={CHAINLINK rendermode=4 renderamt=255
-point ambient_generic -704 -480 900 message=ambience/rotormachine.wav health=5 spawnflags=8
+brushent func_wall -536 -324 -64 -360 -320 88 tex={CHAINLINK rendermode=4 renderamt=255
+point ambient_generic -448 -480 900 message=ambience/rotormachine.wav health=5 spawnflags=8
 
 # E: the jumbo parked short of the face
-solid 768 -1152 -128 1024 -1024 -64 tex=METAL_WALL04
-solid 1024 -1104 -96 1136 -1072 -80 tex=METAL_WALL04
+solid 1024 -1152 -128 1280 -1024 -64 tex=METAL_WALL04
+solid 1280 -1104 -96 1392 -1072 -80 tex=METAL_WALL04
 # E's drilled face: a cluster in the veins, the first organic patch on it with a xen_hair, and beside
 # it the one the militia burned back. The drift's end is the bare box wall at x 1152: the patches are
 # 4-thick skins on it, the crystals stand out of it.
-brushent func_illusionary 1148 -1136 -128 1152 -1072 -56 tex=XENO_MUC1A
-crystals cluster 1152 -1104 -96 normal=-x seed=4
-brushent func_illusionary 1148 -1040 -128 1152 -976 -64 tex=mn_fault
-point xen_hair 1080 -1128 -128
+brushent func_illusionary 1404 -1136 -128 1408 -1072 -56 tex=XENO_MUC1A
+crystals cluster 1408 -1104 -96 normal=-x seed=4
+brushent func_illusionary 1404 -1040 -128 1408 -976 -64 tex=mn_fault
+point xen_hair 1336 -1128 -128
 # The hum starts on this level (placeholder sound: ART_DEBT, "mines2's node").
-point ambient_generic -128 -1344 -80 message=ambience/alien_powernode.wav health=2 spawnflags=4 targetname=hum
+point ambient_generic  128 -1344 -80 message=ambience/alien_powernode.wav health=2 spawnflags=4 targetname=hum
 
 # ---------------------------------------------------------------------------
 # Level -192: the walls shot through. Clusters at the fault and over the last 200 before the face;
@@ -154,19 +166,19 @@ point ambient_generic -128 -1344 -80 message=ambience/alien_powernode.wav health
 # ---------------------------------------------------------------------------
 # The crystals (maps/crystals.txt): set a few units into the lining, so they grow out of the rock
 # whatever its step there. Patches are the flora texture, XENO_MUC1A; the burnt ones mn_fault.
-crystals cluster 1032 -2276 -150 normal=+y seed=1
-crystals tuft    1140 -2076 -150 normal=-y seed=2
-brushent func_illusionary 1176 -2104 -192 1248 -2064 -120 tex=mn_fault
-brushent func_illusionary 1544 -2288 -192 1624 -2252 -104 tex=XENO_MUC1A
-crystals cluster 1600 -2276 -140 normal=+y seed=3
-crystals tuft    1660 -2276 -96  normal=+y seed=4
-brushent func_illusionary 1688 -2104 -192 1768 -2064 -96 tex=XENO_MUC1A
-crystals cluster 1728 -2076 -130 normal=-y seed=5
-crystals tuft    1708 -2176 -24  normal=-z seed=6
-crystals shard   1500 -2252 -192 seed=7
-crystals shard   1760 -2100 -192 seed=8
-point xen_plantlight 1158 -2092 -192
-point ambient_generic 1024 -2176 -100 message=ambience/alien_powernode.wav health=4 spawnflags=4 targetname=hum
+crystals cluster 1288 -2276 -150 normal=+y seed=1
+crystals tuft    1396 -2076 -150 normal=-y seed=2
+brushent func_illusionary 1432 -2104 -192 1504 -2064 -120 tex=mn_fault
+brushent func_illusionary 1800 -2288 -192 1880 -2252 -104 tex=XENO_MUC1A
+crystals cluster 1856 -2276 -140 normal=+y seed=3
+crystals tuft    1916 -2276 -96  normal=+y seed=4
+brushent func_illusionary 1944 -2104 -192 2024 -2064 -96 tex=XENO_MUC1A
+crystals cluster 1984 -2076 -130 normal=-y seed=5
+crystals tuft    1964 -2176 -24  normal=-z seed=6
+crystals shard   1756 -2252 -192 seed=7
+crystals shard   2016 -2100 -192 seed=8
+point xen_plantlight 1414 -2092 -192
+point ambient_generic 1280 -2176 -100 message=ambience/alien_powernode.wav health=4 spawnflags=4 targetname=hum
 
 # ---------------------------------------------------------------------------
 # The lessons
@@ -174,12 +186,12 @@ point ambient_generic 1024 -2176 -100 message=ambience/alien_powernode.wav healt
 # The mineable crystal is a deposit zone (maps/crystals.txt): boulders with chunky mn_crys_ore out
 # of them, props round them. Lesson 1 an a-tier zone on the crystal rock at the drift's end, lesson 2
 # a b-tier at A's end. Crystal rock round lesson 1 carries a few more prop crystals on the floor.
-deposit a -1248 1250 -64 seed=1 radius=36 count=3,4
-point monster_miner -1248 1172 -60 angles="0 90 0" targetname=wf_miner
-crystals tuft  -1310 800 -64 seed=1
-crystals shard -1190 1000 -64 seed=2
-crystals tuft  -1300 1180 -64 seed=3
-deposit b -1470 -1450 -128 seed=2 radius=20
+deposit a  -992 1250 -64 seed=1 radius=36 count=3,4
+point monster_miner  -992 1172 -60 angles="0 90 0" targetname=wf_miner
+crystals tuft  -1054 800 -64 seed=1
+crystals shard  -934 1000 -64 seed=2
+crystals tuft  -1044 1180 -64 seed=3
+deposit b -1214 -1450 -128 seed=2 radius=20
 
 # ---------------------------------------------------------------------------
 # The face: the crew, the foreman's word, the player's satchel. The face is a func_breakable of 100
@@ -187,16 +199,16 @@ deposit b -1470 -1450 -128 seed=2 radius=20
 # glows through its cracks: an amber light just this side of it. (The worried line about the
 # missing man is out until he returns: docs/MINES2.md.)
 # ---------------------------------------------------------------------------
-point monster_miner 1856 -2320 -188 angles="0 0 0" targetname=crew_foreman
-point monster_miner 1824 -2032 -188 angles="0 270 0"
-brushent trigger_once 1760 -2288 -192 1792 -2064 -16 tex=AAATRIGGER target=foreman_line
-point scripted_sentence 1856 -2320 -100 targetname=foreman_line entity=crew_foreman sentence=BA_OK duration=2 attenuation=1
+point monster_miner 2112 -2320 -188 angles="0 0 0" targetname=crew_foreman
+point monster_miner 2080 -2032 -188 angles="0 270 0"
+brushent trigger_once 2016 -2288 -192 2048 -2064 -16 tex=AAATRIGGER target=foreman_line
+point scripted_sentence 2112 -2320 -100 targetname=foreman_line entity=crew_foreman sentence=BA_OK duration=2 attenuation=1
 # Stand-in: the satchels come from mines1's explosives room; here so mines2 plays on its own.
-pickup weapon_satchel 1856 -2240 -188
-pickup weapon_satchel 1856 -2112 -188
-brushent func_breakable 2048 -2240 -192 2112 -2112 -64 tex=XENO_14 targetname=rockface health=100 material=8 target=blast_shake
-point env_shake 1920 -2176 -96 targetname=blast_shake amplitude=16 radius=1500 duration=3 frequency=2.5
-light 2032 -2176 -120 255 170 60 70
+pickup weapon_satchel 2112 -2240 -188
+pickup weapon_satchel 2112 -2112 -188
+brushent func_breakable 2304 -2240 -192 2368 -2112 -64 tex=XENO_14 targetname=rockface health=100 material=8 target=blast_shake
+point env_shake 2176 -2176 -96 targetname=blast_shake amplitude=16 radius=1500 duration=3 frequency=2.5
+light 2288 -2176 -120 255 170 60 70
 
 # ---------------------------------------------------------------------------
 # The chamber: a geode (profile=geode). Four crystal spires on the diagonals are its largest rays;
@@ -206,97 +218,97 @@ light 2032 -2176 -120 255 170 60 70
 # The chamber's crystals (2026-12-02): four great rays, spires aimed 25 degrees at the centre,
 # solid, each rising out of a mass of lesser crystals (not solid); the beams start inside their
 # points.
-crystals spire 2416 -2384 -192 aim=0.299,0.299,0.906 seed=1 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_sw
-crystals spire 2832 -2384 -192 aim=-0.299,0.299,0.906 seed=3 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_se
-crystals spire 2416 -1968 -192 aim=0.299,-0.299,0.906 seed=5 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_nw
-crystals spire 2832 -1968 -192 aim=-0.299,-0.299,0.906 seed=7 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_ne
+crystals spire 2672 -2384 -192 aim=0.299,0.299,0.906 seed=1 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_sw
+crystals spire 3088 -2384 -192 aim=-0.299,0.299,0.906 seed=3 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_se
+crystals spire 2672 -1968 -192 aim=0.299,-0.299,0.906 seed=5 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_nw
+crystals spire 3088 -1968 -192 aim=-0.299,-0.299,0.906 seed=7 herolength=352,368 length=48,240 herothick=0.15,0.195 root=80 lean=0 heroclass=func_detail herotex=CRYS_3B ribbeams=beams tipname=ray_ne
 # The deposits: an s-tier zone round the dais (maps/crystals.txt, zone s), its boulders clear of it.
-deposit s 2624 -2176 -192 seed=1 hole=150 radius=250
+deposit s 2880 -2176 -192 seed=1 hole=150 radius=250
 # The lining (geode_lines2.py): crust twice up every wall face but the breach's, a cluster on each,
 # crust on every face of the dome's lower band and on alternate faces of its upper, clusters hanging
 # from the roof.
-crystals crust 3136 -2236 -130 normal=-1.000,-0.000,0.000 seed=21
-crystals crust 3136 -2116 -10 normal=-1.000,-0.000,0.000 seed=22
-crystals cluster 3136 -2246 -70 normal=-1.000,-0.000,0.000 seed=23
-crystals crust 3101 -2176 256 normal=-0.984,-0.000,-0.176 seed=24
-crystals crust 2939 -2176 588 normal=-0.739,-0.000,-0.673 seed=25
-crystals crust 3097 -1971 -130 normal=-0.866,-0.500,0.000 seed=26
-crystals crust 3037 -1868 -10 normal=-0.866,-0.500,0.000 seed=27
-crystals cluster 3032 -1859 -70 normal=-0.866,-0.500,0.000 seed=28
-crystals crust 3037 -1937 256 normal=-0.853,-0.492,-0.176 seed=29
-crystals crust 2931 -1762 -130 normal=-0.500,-0.866,0.000 seed=30
-crystals crust 2828 -1702 -10 normal=-0.500,-0.866,0.000 seed=31
-crystals cluster 2940 -1767 -70 normal=-0.500,-0.866,0.000 seed=32
-crystals crust 2862 -1762 256 normal=-0.492,-0.853,-0.176 seed=33
-crystals crust 2781 -1903 588 normal=-0.370,-0.640,-0.673 seed=34
-crystals crust 2684 -1664 -130 normal=-0.000,-1.000,0.000 seed=35
-crystals crust 2564 -1664 -10 normal=-0.000,-1.000,0.000 seed=36
-crystals cluster 2554 -1664 -70 normal=-0.000,-1.000,0.000 seed=37
-crystals crust 2624 -1698 256 normal=-0.000,-0.984,-0.176 seed=38
-crystals crust 2419 -1702 -130 normal=0.500,-0.866,0.000 seed=39
-crystals crust 2316 -1762 -10 normal=0.500,-0.866,0.000 seed=40
-crystals cluster 2428 -1697 -70 normal=0.500,-0.866,0.000 seed=41
-crystals crust 2385 -1762 256 normal=0.492,-0.853,-0.176 seed=42
-crystals crust 2466 -1903 588 normal=0.370,-0.640,-0.673 seed=43
-crystals crust 2210 -1868 -130 normal=0.866,-0.500,0.000 seed=44
-crystals crust 2150 -1971 -10 normal=0.866,-0.500,0.000 seed=45
-crystals cluster 2145 -1980 -70 normal=0.866,-0.500,0.000 seed=46
-crystals crust 2210 -1937 256 normal=0.853,-0.492,-0.176 seed=47
-crystals crust 2150 -2380 -130 normal=0.866,0.500,0.000 seed=48
-crystals crust 2210 -2483 -10 normal=0.866,0.500,0.000 seed=49
-crystals cluster 2215 -2492 -70 normal=0.866,0.500,0.000 seed=50
-crystals crust 2210 -2414 256 normal=0.853,0.492,-0.176 seed=51
-crystals crust 2316 -2589 -130 normal=0.500,0.866,0.000 seed=52
-crystals crust 2419 -2649 -10 normal=0.500,0.866,0.000 seed=53
-crystals cluster 2307 -2584 -70 normal=0.500,0.866,0.000 seed=54
-crystals crust 2385 -2589 256 normal=0.492,0.853,-0.176 seed=55
-crystals crust 2466 -2448 588 normal=0.370,0.640,-0.673 seed=56
-crystals crust 2564 -2688 -130 normal=0.000,1.000,0.000 seed=57
-crystals crust 2684 -2688 -10 normal=0.000,1.000,0.000 seed=58
-crystals cluster 2694 -2688 -70 normal=0.000,1.000,0.000 seed=59
-crystals crust 2624 -2653 256 normal=0.000,0.984,-0.176 seed=60
-crystals crust 2828 -2649 -130 normal=-0.500,0.866,0.000 seed=61
-crystals crust 2931 -2589 -10 normal=-0.500,0.866,0.000 seed=62
-crystals cluster 2819 -2654 -70 normal=-0.500,0.866,0.000 seed=63
-crystals crust 2862 -2589 256 normal=-0.492,0.853,-0.176 seed=64
-crystals crust 2781 -2448 588 normal=-0.370,0.640,-0.673 seed=65
-crystals crust 3037 -2483 -130 normal=-0.866,0.500,0.000 seed=66
-crystals crust 3097 -2380 -10 normal=-0.866,0.500,0.000 seed=67
-crystals cluster 3102 -2371 -70 normal=-0.866,0.500,0.000 seed=68
-crystals crust 3037 -2414 256 normal=-0.853,0.492,-0.176 seed=69
-crystals cluster 2534 -2216 729 normal=0.000,0.000,-1.000 seed=70
-crystals cluster 2704 -2246 729 normal=0.000,0.000,-1.000 seed=71
-crystals cluster 2634 -2081 729 normal=0.000,0.000,-1.000 seed=72
-solid 2544 -2256 -192 2704 -2096 -144 tex=XENO_16B
-pickup item_heart 2624 -2176 -140 target=quake_mm
-point info_target 2624 -2176 -112 targetname=sample_pt
-point env_beam 2416 -2384 340 targetname=beams LightningStart=ray_sw LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
-point env_beam 2832 -2384 340 targetname=beams LightningStart=ray_se LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
-point env_beam 2416 -1968 340 targetname=beams LightningStart=ray_nw LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
-point env_beam 2832 -1968 340 targetname=beams LightningStart=ray_ne LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
-point env_sprite 2624 -2176 -112 targetname=sample_glow model=sprites/glow01.spr rendermode=5 renderamt=180 rendercolor="255 170 60" scale=1.5 spawnflags=1
-point xen_spore_small 2280 -2400 -192
-point xen_spore_medium 2944 -2400 -192
-point xen_spore_small 2944 -1952 -192
-point ambient_generic 2624 -2176 200 message=ambience/alien_powernode.wav health=8 spawnflags=8 targetname=hum
+crystals crust 3392 -2236 -130 normal=-1.000,-0.000,0.000 seed=21
+crystals crust 3392 -2116 -10 normal=-1.000,-0.000,0.000 seed=22
+crystals cluster 3392 -2246 -70 normal=-1.000,-0.000,0.000 seed=23
+crystals crust 3357 -2176 256 normal=-0.984,-0.000,-0.176 seed=24
+crystals crust 3195 -2176 588 normal=-0.739,-0.000,-0.673 seed=25
+crystals crust 3353 -1971 -130 normal=-0.866,-0.500,0.000 seed=26
+crystals crust 3293 -1868 -10 normal=-0.866,-0.500,0.000 seed=27
+crystals cluster 3288 -1859 -70 normal=-0.866,-0.500,0.000 seed=28
+crystals crust 3293 -1937 256 normal=-0.853,-0.492,-0.176 seed=29
+crystals crust 3187 -1762 -130 normal=-0.500,-0.866,0.000 seed=30
+crystals crust 3084 -1702 -10 normal=-0.500,-0.866,0.000 seed=31
+crystals cluster 3196 -1767 -70 normal=-0.500,-0.866,0.000 seed=32
+crystals crust 3118 -1762 256 normal=-0.492,-0.853,-0.176 seed=33
+crystals crust 3037 -1903 588 normal=-0.370,-0.640,-0.673 seed=34
+crystals crust 2940 -1664 -130 normal=-0.000,-1.000,0.000 seed=35
+crystals crust 2820 -1664 -10 normal=-0.000,-1.000,0.000 seed=36
+crystals cluster 2810 -1664 -70 normal=-0.000,-1.000,0.000 seed=37
+crystals crust 2880 -1698 256 normal=-0.000,-0.984,-0.176 seed=38
+crystals crust 2675 -1702 -130 normal=0.500,-0.866,0.000 seed=39
+crystals crust 2572 -1762 -10 normal=0.500,-0.866,0.000 seed=40
+crystals cluster 2684 -1697 -70 normal=0.500,-0.866,0.000 seed=41
+crystals crust 2641 -1762 256 normal=0.492,-0.853,-0.176 seed=42
+crystals crust 2722 -1903 588 normal=0.370,-0.640,-0.673 seed=43
+crystals crust 2466 -1868 -130 normal=0.866,-0.500,0.000 seed=44
+crystals crust 2406 -1971 -10 normal=0.866,-0.500,0.000 seed=45
+crystals cluster 2401 -1980 -70 normal=0.866,-0.500,0.000 seed=46
+crystals crust 2466 -1937 256 normal=0.853,-0.492,-0.176 seed=47
+crystals crust 2406 -2380 -130 normal=0.866,0.500,0.000 seed=48
+crystals crust 2466 -2483 -10 normal=0.866,0.500,0.000 seed=49
+crystals cluster 2471 -2492 -70 normal=0.866,0.500,0.000 seed=50
+crystals crust 2466 -2414 256 normal=0.853,0.492,-0.176 seed=51
+crystals crust 2572 -2589 -130 normal=0.500,0.866,0.000 seed=52
+crystals crust 2675 -2649 -10 normal=0.500,0.866,0.000 seed=53
+crystals cluster 2563 -2584 -70 normal=0.500,0.866,0.000 seed=54
+crystals crust 2641 -2589 256 normal=0.492,0.853,-0.176 seed=55
+crystals crust 2722 -2448 588 normal=0.370,0.640,-0.673 seed=56
+crystals crust 2820 -2688 -130 normal=0.000,1.000,0.000 seed=57
+crystals crust 2940 -2688 -10 normal=0.000,1.000,0.000 seed=58
+crystals cluster 2950 -2688 -70 normal=0.000,1.000,0.000 seed=59
+crystals crust 2880 -2653 256 normal=0.000,0.984,-0.176 seed=60
+crystals crust 3084 -2649 -130 normal=-0.500,0.866,0.000 seed=61
+crystals crust 3187 -2589 -10 normal=-0.500,0.866,0.000 seed=62
+crystals cluster 3075 -2654 -70 normal=-0.500,0.866,0.000 seed=63
+crystals crust 3118 -2589 256 normal=-0.492,0.853,-0.176 seed=64
+crystals crust 3037 -2448 588 normal=-0.370,0.640,-0.673 seed=65
+crystals crust 3293 -2483 -130 normal=-0.866,0.500,0.000 seed=66
+crystals crust 3353 -2380 -10 normal=-0.866,0.500,0.000 seed=67
+crystals cluster 3358 -2371 -70 normal=-0.866,0.500,0.000 seed=68
+crystals crust 3293 -2414 256 normal=-0.853,0.492,-0.176 seed=69
+crystals cluster 2790 -2216 729 normal=0.000,0.000,-1.000 seed=70
+crystals cluster 2960 -2246 729 normal=0.000,0.000,-1.000 seed=71
+crystals cluster 2890 -2081 729 normal=0.000,0.000,-1.000 seed=72
+solid 2800 -2256 -192 2960 -2096 -144 tex=XENO_16B
+pickup item_heart 2880 -2176 -140 target=quake_mm
+point info_target 2880 -2176 -112 targetname=sample_pt
+point env_beam 2672 -2384 340 targetname=beams LightningStart=ray_sw LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
+point env_beam 3088 -2384 340 targetname=beams LightningStart=ray_se LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
+point env_beam 2672 -1968 340 targetname=beams LightningStart=ray_nw LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
+point env_beam 3088 -1968 340 targetname=beams LightningStart=ray_ne LightningEnd=sample_pt texture=sprites/laserbeam.spr rendercolor="255 170 60" renderamt=150 BoltWidth=20 NoiseAmplitude=3 life=0 StrikeTime=0 damage=0 spawnflags=3
+point env_sprite 2880 -2176 -112 targetname=sample_glow model=sprites/glow01.spr rendermode=5 renderamt=180 rendercolor="255 170 60" scale=1.5 spawnflags=1
+point xen_spore_small 2536 -2400 -192
+point xen_spore_medium 3200 -2400 -192
+point xen_spore_small 3200 -1952 -192
+point ambient_generic 2880 -2176 200 message=ambience/alien_powernode.wav health=8 spawnflags=8 targetname=hum
 
 # The collapse, scripted (docs/MINES2.md): the beams break, the glow and the chamber's light die,
 # the hum stops dead, the shake, the fade to black that holds; in the black, the change to dark1,
 # which has the chamber at the same place: the player wakes where he fell.
-point multi_manager 2624 -2176 300 targetname=quake_mm beams=0 sample_glow=0.3 hum=0.5 chamber_light=0.8 quake_shake=1 blackout=4 cl_dark=8
-point info_landmark 2624 -2176 -112 targetname=lm_dark
-brushent trigger_changelevel 2592 -2208 640 2656 -2144 672 tex=AAATRIGGER map=dark1 landmark=lm_dark targetname=cl_dark spawnflags=2
-point env_shake 2624 -2176 0 targetname=quake_shake amplitude=24 radius=4096 duration=6 frequency=2
-point env_fade 2624 -2176 100 targetname=blackout duration=3 holdtime=600 rendercolor="0 0 0" renderamt=255
-light 2624 -2176 400 255 170 80 260 targetname=chamber_light
-light 2400 -2176 0 255 170 80 120 targetname=chamber_light
-light 2848 -2176 0 255 170 80 120 targetname=chamber_light
+point multi_manager 2880 -2176 300 targetname=quake_mm beams=0 sample_glow=0.3 hum=0.5 chamber_light=0.8 quake_shake=1 blackout=4 cl_dark=8
+point info_landmark 2880 -2176 -112 targetname=lm_dark
+brushent trigger_changelevel 2848 -2208 640 2912 -2144 672 tex=AAATRIGGER map=dark1 landmark=lm_dark targetname=cl_dark spawnflags=2
+point env_shake 2880 -2176 0 targetname=quake_shake amplitude=24 radius=4096 duration=6 frequency=2
+point env_fade 2880 -2176 100 targetname=blackout duration=3 holdtime=600 rendercolor="0 0 0" renderamt=255
+light 2880 -2176 400 255 170 80 260 targetname=chamber_light
+light 2656 -2176 0 255 170 80 120 targetname=chamber_light
+light 3104 -2176 0 255 170 80 120 targetname=chamber_light
 
 # The crystal emits only where it means something: the chamber's spires (CRYS_3B, the props'
 # CRYS_3A twin) and the mineable crystal. Props don't: a glow the player can't use is a red herring.
 # The spires' edges carry wavering beams (ribbeams), switched off with the Sample's.
-point light_surface 2624 -2176 500 convertto=light _light="255 170 60 120" _tex=CRYS_3B
-point light_surface 1200 -2176 -60 convertto=light _light="255 180 70 140" _tex=mn_crys_ore
+point light_surface 2880 -2176 500 convertto=light _light="255 170 60 120" _tex=CRYS_3B
+point light_surface 1456 -2176 -60 convertto=light _light="255 180 70 140" _tex=mn_crys_ore
 
 # ---------------------------------------------------------------------------
 # Lights: working light, warm, about every 384 down the haulage way, dimmer in the side roads.
@@ -311,51 +323,51 @@ point light_surface 1200 -2176 -60 convertto=light _light="255 180 70 140" _tex=
 # roof to the south ones. The lens glows on its own (light_surface below), the light does the work.
 # Fills, where a spot would not read, are named fill_ and kept at 40 or under.
 # ---------------------------------------------------------------------------
-point light_surface -3584 100 88 convertto=light _light="255 220 170 50" _tex=~LIGHT3B
+point light_surface -3328 100 88 convertto=light _light="255 220 170 50" _tex=~LIGHT3B
 
 # The main cable: transit, HAUL_1, RAMP_1, down to LEG_2, round BEND_2, RAMP_2, down to LEG_3, round
 # BEND_3, RAMP_3, down to LEG_4, and up into the face.
-cable MAIN -3700 100 100  -3400 100 100  -3400 84 100  -1800 84 100  -1800 84 36  -44 84 36  -44 -632 36  -44 -632 -28  -44 -2092 -28  248 -2092 -28  248 -2092 -92  1800 -2092 -92  1800 -2092 -76  1800 -2012 -76  2020 -2012 -76
+cable MAIN -3444 100 100  -3144 100 100  -3144 84 100  -1544 84 100  -1544 84 36  212 84 36  212 -632 36  212 -632 -28  212 -2092 -28  504 -2092 -28  504 -2092 -92  2056 -2092 -92  2056 -2092 -76  2056 -2012 -76  2276 -2012 -76
 
 # The branches. North mouths straight in; south mouths over the roof. B's ends loose at its mouth.
-cable B_FEED   -2848 84 100  -2848 84 118  -2848 140 118  -2848 140 90 side=up
-cable D_FEED   -2336 84 100  -2336 84 134  -2336 -92 134  -2336 -92 118  -2336 -336 118  -2336 -336 148  -2140 -336 148  -2140 -504 148 side=up
-cable WF_FEED  -1248 84 36  -1248 84 50  -1248 1124 50 side=up
-cable C_FEED   -704 84 36  -704 84 70  -704 -92 70  -704 -92 50  -704 -240 50 side=up
-cable E_FEED   -44 -1088 -28  344 -1088 -28 side=up
-cable A_FEED   -44 -1440 -28  -44 -1440 6  -220 -1440 6  -220 -1440 -14  -1404 -1440 -14 side=up
+cable B_FEED   -2592 84 100  -2592 84 118  -2592 140 118  -2592 140 90 side=up
+cable D_FEED   -2080 84 100  -2080 84 134  -2080 -92 134  -2080 -92 118  -2080 -336 118  -2080 -336 148  -1884 -336 148  -1884 -504 148 side=up
+cable WF_FEED   -992 84 36   -992 84 50   -992 1124 50 side=up
+cable C_FEED   -448 84 36  -448 84 70  -448 -92 70  -448 -92 50  -448 -240 50 side=up
+cable E_FEED   212 -1088 -28  600 -1088 -28 side=up
+cable A_FEED   212 -1440 -28  212 -1440 6    36 -1440 6    36 -1440 -14  -1148 -1440 -14 side=up
 
 # The haulage, left wall.
-lamp -3584 110 88 wall=+y
-lamp -3200 90 88 wall=+y
-lamp -2720 90 88 wall=+y
-lamp -2400 90 88 wall=+y
-lamp -1920 90 88 wall=+y
-lamp -1600 90 24 wall=+y
-lamp -1408 90 24 wall=+y
-lamp -832 90 24 wall=+y
-lamp -448 90 24 wall=+y
-lamp -128 110 24 wall=+y
-lamp -30 -384 24 wall=+x
-lamp -30 -920 -40 wall=+x
-lamp -30 -1280 -40 wall=+x
-lamp -30 -1664 -40 wall=+x
-lamp 128 -2080 -40 wall=+y
-lamp 448 -2080 -104 wall=+y
-lamp 832 -2080 -104 wall=+y
-lamp 1280 -2080 -104 wall=+y
-lamp 1600 -2080 -104 wall=+y
-lamp 1920 -2004 -104 wall=+y
+lamp -3328 110 88 wall=+y
+lamp -2944 90 88 wall=+y
+lamp -2464 90 88 wall=+y
+lamp -2144 90 88 wall=+y
+lamp -1664 90 88 wall=+y
+lamp -1344 90 24 wall=+y
+lamp -1152 90 24 wall=+y
+lamp -576 90 24 wall=+y
+lamp -192 90 24 wall=+y
+lamp  128 110 24 wall=+y
+lamp 226 -384 24 wall=+x
+lamp 226 -920 -40 wall=+x
+lamp 226 -1280 -40 wall=+x
+lamp 226 -1664 -40 wall=+x
+lamp 384 -2080 -40 wall=+y
+lamp 704 -2080 -104 wall=+y
+lamp 1088 -2080 -104 wall=+y
+lamp 1536 -2080 -104 wall=+y
+lamp 1856 -2080 -104 wall=+y
+lamp 2176 -2004 -104 wall=+y
 
 # The side roads, at the crown.
-lamp -2336 -216 98 wall=+z bright=110
-lamp -2132 -480 136 wall=+x bright=140
-lamp -1248 600 30 wall=+z bright=110
-lamp -1248 1100 30 wall=+z bright=130
-lamp -704 -216 30 wall=+z bright=100
-lamp 320 -1088 -48 wall=+z bright=110
-lamp -700 -1440 -34 wall=+z bright=110
-lamp -1380 -1440 -34 wall=+z bright=130
+lamp -2080 -216 98 wall=+z bright=110
+lamp -1876 -480 136 wall=+x bright=140
+lamp  -992 600 30 wall=+z bright=110
+lamp  -992 1100 30 wall=+z bright=130
+lamp -448 -216 30 wall=+z bright=100
+lamp 576 -1088 -48 wall=+z bright=110
+lamp -444 -1440 -34 wall=+z bright=110
+lamp -1124 -1440 -34 wall=+z bright=130
 # B: abandoned. Its lamp is dead; one fill lets the fall read.
-lamp -2848 400 100 wall=+z era=old lit=0
-light -2848 600 60 255 200 150 35 targetname=fill_b
+lamp -2592 400 100 wall=+z era=old lit=0
+light -2592 600 60 255 200 150 35 targetname=fill_b

@@ -49,7 +49,13 @@ Crew: `monster_miner` stand-ins. No enemies. Pickups: the Heart; Shards come fro
 
 - **Before: `mines1`.** In through its air doors, the player suited, at `lm_in`. mines2's transit
   mirrors mines1's `TRANSIT` (256 × 176, floor z 0) about the landmark, with the outer air door shut
-  behind; walking back west returns to mines1 until the quake.
+  behind; walking back west returns to mines1 until the quake. **Grilled again 2026-12-03:** the seam
+  is now the airlock itself, both doors shut, a cycle button and a ventilation cycle split across the
+  change; `lm_in` at −3744 0 16, the box copied from `mines1.map` by the spec. `docs/MINES1.md`, *Fix
+  level transition*, has it whole. **The whole map moved 256 east** the same night: copied where it
+  was, the airlock's west end reached x −4224, past the engine's ±4096. Every coordinate in the spec
+  moved with it (geometry checked identical after the move); `dark1` stayed put, its `lm_dark` 256
+  west of mines2's, which the engine does not mind.
 - **After: the dark map** (name open): the old workings and the maddened miner, the mood shift. In at the
   chamber's quake hole, `lm_dark`. It ends at mines1's no-entry gate, `lm_old`, so **mines1's `cl_old`
   must be pointed at that map** when it exists.

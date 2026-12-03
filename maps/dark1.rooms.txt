@@ -2,8 +2,9 @@
 # to here to mines1, until dark1's own grill (docs/SCRIPT.md, map 5). Everything but the two ends is
 # a placeholder: one way out, climbing in four legs, no beats.
 #
-# Coordinates: the chamber where mines2 has it, so lm_dark is the same point in both and the player
-# wakes where he fell; the end vestibule (END) where mines1 has OLDWAY, mirrored about lm_old, so he
+# Coordinates: the chamber where mines2 had it until 2026-12-03, when mines2 moved 256 east (its
+# copied airlock stays inside +/-4096): lm_dark is 2624 here and 2880 there, and the engine needs only
+# the offset about the landmark, so the player still wakes where he fell; the end vestibule (END) where mines1 has OLDWAY, mirrored about lm_old, so he
 # comes out behind mines1's no-entry gate.
 
 map dark1
