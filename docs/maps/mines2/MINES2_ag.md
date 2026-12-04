@@ -205,9 +205,9 @@ stands with a fall from the crystal's top.
   a ring round the dais; none of the chamber's is unstable.
 - **The chamber is lined dense**: crust twice up every wall face, a cluster on each, both bands of the
   dome, clusters hanging from the roof.
-- **Budget:** planes 80 % (the limit now, as props carry no hulls), faces 45 %, clipnodes 54 %. The
-  veins' hitboxes are the first thing to thin if the dressing needs room. 53 "ambiguous leafnode"
-  warnings, all in the deposits' hulls (crystals packed close), harmless so far.
+- **Budget** (2026-12-04, bolts without collision): planes 80 % (the limit now, as props carry no
+  hulls), clipnodes 40 %. The veins' hitboxes are the first thing to thin if the dressing needs room.
+  15 "ambiguous leafnode" warnings, all in the deposits' hulls (crystals packed close), harmless so far.
 - **Open:** the crystals' shapes want more work (the great ones especially); props set into irregular
   lining by eye may float or sink.
 
@@ -359,8 +359,8 @@ light every ~320, all equal. What the build found:
 - **Bends are dear in clipnodes, but only through the bolts.** The rock-bolt plates are a
   `func_illusionary`, which still gets collision hulls of its own; turned, one bent haulage drift's
   plates took 40% of the map's clipnodes, the drift itself 2.7%. Drift bolts are `zhlt_noclip` now.
-  The whole test map: clipnodes 66%, planes 58%, faces 29%. **mines2's rooms' bolts have no noclip
-  either**: setting it would likely free much of its 54%.
+  The whole test map: clipnodes 66%, planes 58%, faces 29%. Rooms' bolts took `zhlt_noclip` too
+  (2026-12-04): mines2's clipnodes 55% → 40%, planes 83% → 80%.
 - **Walked by Andrei the same day: "almost perfect"**: walls, floors and roofs very good; the spill
   at the wall feet looked like broken geometry. Measured: 30–50% of the spill strip was bare (pieces cut
   by a mitre and dropped as slivers) and it stepped up to 4 units at the arches' joints. Rebuilt: the
