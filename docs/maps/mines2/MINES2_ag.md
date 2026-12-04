@@ -309,10 +309,73 @@ yet agreed. **G** needs a grill before it can be built. Sizes as in [MINES1_LEFT
 | 21 | Transition textures between the rock and `XENO_14` (the edge shows at 3:15–3:21; TEXTURE_THEME.md) | S | M |
 | 22 | The inventory at 4:48: one Shard stack apart, an empty cell before it; check whether that is a grid bug | S, check | S |
 
+## The tunnels — grilled 2026-12-04
+
+Action 17, first part: the plan. Today each tunnel is a straight box with a point of interest at its end.
+
+- **All three kinds of complexity:** the plan (bends, kinks, a road that wanders), things met along the
+  way, and the section (swells, pinches, a dropped roof). **And each tunnel shows how it was dug:**
+  drill-and-blast leaves a rough, irregular section with the half-barrels of the drill holes in the
+  walls; a machine (roadheader, borer) a smooth, even one with the cutter's grooves. That goes with the
+  section's grill.
+- **Things met along the way are a grill of their own** (action 23), for the whole map, not only the
+  tunnels: props made or generated into `prefabs.map`.
+- **The plan first, settled on a bend test map**, `maps/bendtest.rooms.txt`, archived when done like the
+  test strips.
+- **A bend is mitred segments, built by the generator**: each a box clipped by two planes at its ends,
+  the section true all round. Floor and roof flat, no steps (a slope is still `ramp`'s). Rough rounds,
+  the arch's triangle skin and the toe are built in each segment's own frame and turned into place; at a
+  mitre the inner side is cut short. Andrei's clip and vertex tools are for polish after the layout
+  freezes: a regeneration wipes hand clips.
+- **The spec line is `drift`**, a centre-line polyline like `track`:
+  `drift NAME x y z  x y z … profile=flat|arch w= h= radius= seg= wander=amplitude,length`. Each corner is
+  rounded by `radius` (long: the sweep; short: the kink); `wander` drifts the line left and right, seeded
+  by name. `room` stays for boxes. The Map Planner learns to draw a drift after the test.
+- **Track round a sweep**: `track` takes only straight or 45° legs; it learns to follow a drift's
+  segments, mitred at each.
+
+**The test strip**, west to east, each piece with straight runs either side, no steel, fill light only,
+`rough=8` and `toe=both` on:
+
+| # | Piece | Numbers | Tests |
+| --- | --- | --- | --- |
+| 1 | Haulage sweep | `profile=flat` 224 × 176, 45° at radius 512, segments 64, track at gauge 36 | the sweep |
+| 2 | Haulage sweep | the same, segments 128 | smooth or faceted, against 1 |
+| 3 | Haulage sweep | 45° at radius 1024, segments 64 | long or short, against 1 |
+| 4 | Side-road kink | `profile=arch` 144 wide, skinned, 35° at radius 64 | the jog |
+| 5 | Side-road wander | the same arch, `wander=32,512` over about 1500 | following a vein |
+
+On a 224-wide road the sight line along the inner wall reaches about 950 at radius 512 and 1350 at
+1024; the legs are 1300–1500, so 512 hides a leg's end and 1024 barely does.
+
+**Built 2026-12-04, not yet walked.** `maps/bendtest.rooms.txt` → `maps/bendtest.map`, compiled clean
+(no leaks, errors or warnings), `map bendtest`. Each sweep is a jog: 45° out and 45° back, so both
+ends meet a station room square. Stations between the pieces (START, ST1, ST2, TURN, ST3, END), fill
+light every ~320, all equal. What the build found:
+
+- **The kink is a sharp mitre, not a curve.** Radius 64 is under half the arch's width plus its rock
+  (128), so a curve's inner wall would cross itself; the generator keeps any such corner as one mitre.
+  A curved kink needs radius 160 or more on that arch.
+- **Bends are dear in clipnodes, but only through the bolts.** The rock-bolt plates are a
+  `func_illusionary`, which still gets collision hulls of its own; turned, one bent haulage drift's
+  plates took 40% of the map's clipnodes, the drift itself 2.7%. Drift bolts are `zhlt_noclip` now.
+  The whole test map: clipnodes 66%, planes 58%, faces 29%. **mines2's rooms' bolts have no noclip
+  either**: setting it would likely free much of its 54%.
+- **Walked by Andrei the same day: "almost perfect"**: walls, floors and roofs very good; the spill
+  at the wall feet looked like broken geometry. Measured: 30–50% of the spill strip was bare (pieces cut
+  by a mitre and dropped as slivers) and it stepped up to 4 units at the arches' joints. Rebuilt: the
+  spill is now laid along the bent line, corners on the joints, never cut (0% bare on the haulage,
+  steps under 1.3); a flat drift's rounds end clear of its joints; the spill's inner edge stands 2 over
+  the floor (a zero-high wedge off the grid is an illegal brush). Compiled clean; clipnodes 52%.
+  Walked again: "perfection". The bend is settled.
+
+**Next grills, in order:** the section and how a tunnel was dug; the supports (action 16); the props
+(action 23).
+
 ## Open
 
-- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' complexity, the
-  blast's layout and its lines.
+- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' section and how
+  each was dug, the props along the way, the blast's layout and its lines.
 - Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
 - Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.

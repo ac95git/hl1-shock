@@ -1,0 +1,86 @@
+# bendtest -- the bend test map, from the tunnels grill of 2026-12-04 (docs/maps/mines2/MINES2_ag.md,
+# "The tunnels"). Five bends to walk and judge, each with straight runs either side; to maps/archive/
+# once settled. No steel, no lamps: fill light only, so the shape is all there is to judge.
+#
+#   1  HAUL_A   haulage sweep, flat 224 x 176, 45 degrees at radius 512, segments 64  (a jog left and back)
+#   2  HAUL_B   the same, segments 128                                                (a jog right and back)
+#   3  HAUL_C   45 degrees at radius 1024, segments 64                                (a jog left and back)
+#   4  KINK     side-road arch, box 192 x 160 (arch 144 x 136), skinned, 35 degrees at radius 64
+#   5  WANDER   the same arch, wander=32,512, about 1500 long
+#
+# The rooms between are stations to stand in and compare: the haulage ones lined as the haulage is.
+
+map bendtest
+message bendtest -- the bends
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief Settle the bend: the haulage's sweep (radius, segment length) and a side road's kink and wander.
+entrance None: a test map, `map bendtest`.
+exit None.
+
+# ---------------------------------------------------------------------------
+# Row 1: the haulage, west to east
+# ---------------------------------------------------------------------------
+room START  -3840 -112 0 -3584 112 176 profile=flat rough=8 toe=both
+drift HAUL_A  -3584 0 0  -2992 0 0  -2416 576 0  -1824 576 0 profile=flat w=224 h=176 radius=512 seg=64 rough=8 toe=both track=TA
+room ST1    -1824 464 0 -1568 688 176 profile=flat rough=8 toe=both
+track ST1T  -1824 576 0 -1568 576 0 gauge=36
+drift HAUL_B  -1568 576 0  -976 576 0  -400 0 0  192 0 0 profile=flat w=224 h=176 radius=512 seg=128 rough=8 toe=both track=TB
+room ST2     192 -112 0 448 112 176 profile=flat rough=8 toe=both
+track ST2T   192 0 0 448 0 0 gauge=36
+drift HAUL_C  448 0 0  1264 0 0  2144 880 0  2960 880 0 profile=flat w=224 h=176 radius=1024 seg=64 rough=8 toe=both track=TC
+room TURN   2960 720 0 3280 1040 176
+
+# ---------------------------------------------------------------------------
+# Row 2: the side road, north out of TURN, then west
+# ---------------------------------------------------------------------------
+drift KINK  3120 1040 0  3120 1424 0  2864 1792 0  2864 2176 0 profile=arch w=192 h=160 skin=24 jitter=8 toe=both radius=64
+room ST3    2736 2176 0 2992 2432 176
+drift WANDER  2736 2304 0  1200 2304 0 profile=arch w=192 h=160 skin=24 jitter=8 toe=both wander=32,512 seg=64
+room END     944 2176 0 1200 2432 176
+
+point info_player_start -3776 0 36 angles="0 0 0"
+
+# ---------------------------------------------------------------------------
+# Fill light: one every ~320 down each centre line and one in each room, all the same, so no bend
+# reads better for its lighting. (Placed from the drifts' own centre lines, 2026-12-04.)
+# ---------------------------------------------------------------------------
+light -3421 0 120 255 220 170 110
+light -3096 12 120 255 220 170 110
+light -2819 173 120 255 220 170 110
+light -2589 403 120 255 220 170 110
+light -2312 564 120 255 220 170 110
+light -1987 576 120 255 220 170 110
+light -1405 576 120 255 220 170 110
+light -1081 564 120 255 220 170 110
+light -803 403 120 255 220 170 110
+light -573 173 120 255 220 170 110
+light -295 12 120 255 220 170 110
+light 29 0 120 255 220 170 110
+light 603 0 120 255 220 170 110
+light 913 3 120 255 220 170 110
+light 1214 71 120 255 220 170 110
+light 1481 226 120 255 220 170 110
+light 1704 440 120 255 220 170 110
+light 1927 654 120 255 220 170 110
+light 2194 809 120 255 220 170 110
+light 2495 877 120 255 220 170 110
+light 2805 880 120 255 220 170 110
+light 3120 1192 104 255 220 170 110
+light 3079 1483 104 255 220 170 110
+light 2905 1733 104 255 220 170 110
+light 2864 2024 104 255 220 170 110
+light 2581 2301 104 255 220 170 110
+light 2276 2318 104 255 220 170 110
+light 1966 2318 104 255 220 170 110
+light 1660 2286 104 255 220 170 110
+light 1355 2310 104 255 220 170 110
+light -3712 0 120 255 220 170 110
+light -1696 576 120 255 220 170 110
+light 320 0 120 255 220 170 110
+light 3120 880 120 255 220 170 110
+light 2864 2304 120 255 220 170 110
+light 1072 2304 120 255 220 170 110
