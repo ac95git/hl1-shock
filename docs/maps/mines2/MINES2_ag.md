@@ -369,13 +369,30 @@ light every ~320, all equal. What the build found:
   the floor (a zero-high wedge off the grid is an illegal brush). Compiled clean; clipnodes 52%.
   Walked again: "perfection". The bend is settled.
 
-**Next grills, in order:** the section and how a tunnel was dug; the supports (action 16); the props
-(action 23).
+### How a tunnel was dug — grilled 2026-12-04/05
+
+- **Drill and blast throughout** (a jumbo, as at E's heading); no roadheader.
+- The signs that read as blasted, shown on `maps/blasttest` (three headings off one hall):
+  - **The lookout sawtooth**: room key `lookout=N` (flat, or an unskinned arch), `dug=lo|hi` the end
+    it was driven from. Each round gets a wedge per wall, N thick at its collar and nothing at its far
+    end, chamfered 2:1 under the shoulder; the spill leans with it. **At 6 it reads well** (Andrei,
+    2026-12-05).
+  - **The drilled face**: room key `face=lo|hi` puts infodecals of valve's `{GAUSSSHOT1` on that end in
+    a round's pattern (burn cut round a relief hole, two squares of helpers, stoping rows centred on the
+    cut, contour holes inside the outline, lifters), about 46 on a 224 x 176 face. Decals, on Andrei's
+    call: they lie on the real rock, jagged or not. A decal lands within 5 units of its origin, so each
+    stands 2 off the face. First tried as a texture on a plate (`mn_drillface`, dropped), then with
+    `{BIGSHOT1-5`, which barely showed on the rock. **`{GAUSSSHOT1` reads good** (Andrei, 2026-12-05).
+    A hole of our own would mean shipping a `decals.wad` of our own with valve's in it.
+  - **Half-barrels: tried and dropped** (2026-12-05). A groove texture, then placed round by round;
+    at this resolution it read as stripes, not drill marks, and the other two signs tell the story.
+    Don't bring it back.
+
+**Next grills, in order:** the rest of the section (its size and shape per kind of tunnel); the supports (action 16); the props (action 23).
 
 ## Open
 
-- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' section and how
-  each was dug, the props along the way, the blast's layout and its lines.
+- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' section, the props along the way, the blast's layout and its lines.
 - Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
 - Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.

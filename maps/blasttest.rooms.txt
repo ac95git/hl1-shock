@@ -1,0 +1,48 @@
+# blasttest -- the blast test map, from the section grill of 2026-12-04 (docs/maps/mines2/MINES2_ag.md,
+# "The tunnels"). Three straight headings side by side off one hall, each 1024 long, flat 224 x 176,
+# rounds of 128, dug from the hall (west) toward the east, each a dead end. To maps/archive/ once settled.
+# No steel, no lamps: fill light only.
+#
+#   A  PLAIN    today's drift: rough=8, the rounds stepping in or out at random      (the control)
+#   B  LOOKOUT  the sawtooth: each round 6 wider at its far end, stepping back in   (sign 1)
+#   D  ALL      lookout, and the face at its end drilled for a round: infodecals    (signs 1 and 3)
+#               of valve's {BIGSHOT holes in the round's pattern (face=hi)
+#
+# Sign 2, the half-barrels, was tried as a texture (C, between B and D) and dropped by Andrei on
+# 2026-12-05: it read as stripes, not drill marks.
+
+map blasttest
+message blasttest -- drill and blast
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief Show what makes a drift read as blasted: the lookout sawtooth and the drilled face.
+entrance None: a test map, `map blasttest`.
+exit None.
+
+room HALL    -320 -112 0 0 1264 176
+room PLAIN      0 -112 0 1024 112 176 profile=flat rough=8 toe=both
+room LOOKOUT    0  272 0 1024 496 176 profile=flat rough=8 toe=both lookout=6
+room ALL        0 1040 0 1024 1264 176 profile=flat rough=8 toe=both lookout=6 face=hi
+
+
+point info_player_start -160 576 36 angles="0 0 0"
+
+# Fill light: the hall, and one every 256 down each heading.
+light -160 0 120 255 220 170 110
+light -160 576 120 255 220 170 110
+light -160 1152 120 255 220 170 110
+light 128 0 120 255 220 170 110
+light 384 0 120 255 220 170 110
+light 640 0 120 255 220 170 110
+light 896 0 120 255 220 170 110
+light 128 384 120 255 220 170 110
+light 384 384 120 255 220 170 110
+light 640 384 120 255 220 170 110
+light 896 384 120 255 220 170 110
+light 128 1152 120 255 220 170 110
+light 384 1152 120 255 220 170 110
+light 640 1152 120 255 220 170 110
+light 896 1152 120 255 220 170 110
