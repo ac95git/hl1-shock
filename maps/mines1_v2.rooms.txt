@@ -1,0 +1,178 @@
+# mines1_v2 -- the Junction. An exploration of mines1's ideal layout, grilled 2026-12-05
+# (docs/maps/mines1/MINES1_ag.md, "The Junction"). mines1 itself is untouched: this map exists to walk the
+# rail layout, and wins or loses against it.
+#
+# The floor in full, the tiers as bare ledges at their heights. The yard's shell is mines1's
+# (x -1632..1152, y -1280..1280); the north-east corner and the south-west hold the medical bay and the
+# magazine as blocks. Every line is a straight spoke off the turntable at (-608, 0) except the workshop
+# line, which leaves at 45 degrees and curves level:
+#   east   mines2's line, level along y 0, through the airlock (one door for wagons and people)
+#   north  in from the district: two of its wagons stand waiting
+#   south  out to processing, under the sampler
+#   beside it, the empties back from processing into the return yard, and up a spoke to the deck
+#   south-east  the workshop line: the workshop (pit, gantry, the mining machine), then the garage dock
+# The cage stands in the west wall where the sump and the fan room were, its landing a passage under
+# the ledges.
+#
+# What runs: the cage comes down at the start; one ore wagon comes in through the airlock, rides the
+# turntable round to the south and goes out to processing; the valve turns the turntable, and sounds
+# the alarm when a wagon is in its way. Every other wagon, the sampler, the machine and the crane are
+# blocks. Not here: the technician who turns the deck back, the airlock's cycle and level change.
+#
+# Numbers (grill, Q27): a wagon 160 x 80 x 64 on gauge 36; the deck 320 square, its swing 226, so every
+# line's rails start 272 out and its stop node 400 out; tunnel mouths 128 x 144, 320 deep and dark;
+# the airlock 384 x 192, its doors 128 x 144.
+
+map mines1_v2
+message mines1_v2 -- the Junction
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief The Junction: the district's rail interchange at the foot of the shaft. Wagons from mines2 and
+  from the district meet on one turntable and are sent on: ore south to processing, crew and supplies
+  through the workshop to the garage, empties back into the return yard. A test of the layout.
+entrance By the cage, down the shaft in the west wall.
+exit None: a test map.
+
+gate valve soft: intended the turntable turns for the wagons, alternative the player turns it and a wagon waits
+
+# ---------------------------------------------------------------------------
+# The chamber: the yard and the two tiers as ledges
+# ---------------------------------------------------------------------------
+room YARD       -1632  -256    0  1152  1280  512
+room SOUTHYARD  -1632 -1280    0     0  -256  512
+room APRON          0  -640    0   240  -256  256
+room TIER1      -1824 -1472  512  1344  1472 1024
+room TIER2      -2016 -1664 1024  1536  1664 1536
+
+# The turntable's pit: the deck sinks 16 into the floor and stands 11 proud, level with the rails' heads.
+room DECKPIT     -768  -160  -16  -448   160    0
+
+# ---------------------------------------------------------------------------
+# The cage, in the west wall: the shaft behind the tiers' walls, its landing a passage under the ledges
+# ---------------------------------------------------------------------------
+room SHAFT      -2272   -96    0 -2080    96 1728
+room CAGEWAY    -2080   -96    0 -1632    96  160
+door -2272 -96 1544 -2080 96 1552 tex=CRETE3_FLR04 targetname=cage angles="0 -2 0" lip=-1536 speed=128 spawnflags=32
+point info_player_start -2176 0 1588 angles="0 0 0"
+
+# ---------------------------------------------------------------------------
+# The tunnel mouths: 128 x 144, 320 deep, dark
+# ---------------------------------------------------------------------------
+room NORTHMOUTH  -672  1280    0  -544  1600  144
+room PROCMOUTH   -672 -1600    0  -544 -1280  144
+room RETMOUTH    -344 -1600    0  -216 -1280  144
+
+# ---------------------------------------------------------------------------
+# The airlock: one door for wagons and people, mines2 beyond
+# ---------------------------------------------------------------------------
+room DOOR_IN     1152   -64    0  1184    64  144
+room AIRLOCK     1184   -96    0  1568    96  192
+room DOOR_OUT    1568   -64    0  1600    64  144
+room TRANSIT     1600   -96    0  2048    96  176
+door 1152 -64 12 1184 64 144 tex=GENERIC007 targetname=air_in spawnflags=32
+door 1568 -64 12 1600 64 144 tex=GENERIC007 targetname=air_out spawnflags=32
+
+# ---------------------------------------------------------------------------
+# The workshop line: the workshop, a through-bay, then the garage and its dock; explosives off the dock
+# ---------------------------------------------------------------------------
+room WORKSHOP     240  -625    0   640  -325  256
+room GARAGE       640  -645    0  1152  -305  256
+room EXPDOOR      800  -709    0   864  -645  112
+room EXPLOSIVES   704 -1024    0  1088  -709  160
+# The mining machine beside the track in the workshop; the dock and its jib crane in the garage.
+solid  300  -620    0   600  -530   96 tex=NGIN_TOP
+solid  940  -645    0  1120  -530   40 tex=CRETE3_FLR04
+solid 1000  -600   40  1016  -584  200 tex=GENERIC46
+solid 1016  -600  184  1104  -584  200 tex=GENERIC46
+
+# ---------------------------------------------------------------------------
+# Blocks standing in for rooms kept as they are in mines1
+# ---------------------------------------------------------------------------
+solid   384   640    0  1152  1280  256 tex=-0CRETE4_WALL01
+solid -1500 -1200    0 -1150  -900  192 tex=-0CRETE4_WALL01
+
+# ---------------------------------------------------------------------------
+# The track, gauge 36. Each line's path ends (or starts) on a path_track at the pivot, past the rails.
+# ---------------------------------------------------------------------------
+# East: in from mines2. e_01 is the stop, e_02 the gate.
+track e  1950 0 0  -208 0 0  -336 0 0 gauge=36 then=e_piv
+point path_track -608 0 11 targetname=e_piv message=junc_turn
+# South: out to processing. s_00 is the gate.
+point path_track -608 0 11 targetname=s_piv target=s_00
+track s  -608 -272 0  -608 -400 0  -608 -1480 0 gauge=36 then=s_end
+point path_track -608 -1560 11 targetname=s_end message=wagon_gone
+# North: in from the district. n_01 the stop, n_02 the gate.
+track n  -608 1560 0  -608 400 0  -608 272 0 gauge=36 then=n_piv
+point path_track -608 0 11 targetname=n_piv
+# The empties: up from the return mouth, round onto the -62 degree spoke. r_06 the stop, r_07 the gate.
+track r  -280 -1560 0  -280 -692 0  -282 -655 0  -289 -619 0  -300 -584 0  -315 -551 0  -420 -353 0  -480 -240 0 gauge=36 then=r_piv
+point path_track -608 0 11 targetname=r_piv
+# The workshop line: out at -45 degrees, curving level along y -475. w_00 the gate.
+point path_track -608 0 11 targetname=w_piv target=w_00
+track w  -416 -192 0  -245 -363 0  -208 -396 0  -166 -424 0  -121 -446 0  -73 -462 0  -24 -472 0  26 -475 0  1104 -475 0 gauge=36
+# The return yard: two sidings beside the empties' line.
+track ry1  -150 -1240 0  -150 -880 0 gauge=36
+track ry2   -40 -1240 0   -40 -880 0 gauge=36
+
+# ---------------------------------------------------------------------------
+# The turntable and its valve
+# ---------------------------------------------------------------------------
+# Stops, anticlockwise from home: east-west 0, north-south 90, the empties' spoke 118, the workshop 135.
+brushent func_turntable -768 -160 -16 -448 160 11 tex=CRETE3_FLR04 originbrush=-608,0,-8 targetname=turntable speed=15 startyaw=0 target=wagon1 stopangles="0 90 118 135" tracks="e_piv s_piv r_piv w_piv" gatepaths="e_02 s_00 n_02 r_07 w_00" message=junc_go noise1=plats/heavymove1.wav noise2=plats/heavystop2.wav
+solid -848 252 0 -832 268 40 tex=GENERIC46
+brushent func_rot_button -842 244 40 -838 276 72 tex=GENERIC46 originbrush=-840,260,56 target=turntable spawnflags=64 distance=45 speed=100 wait=1 sounds=24 prompt_title="Track Control" prompt_action="turn the turntable"
+
+# ---------------------------------------------------------------------------
+# The one wagon and its run
+# ---------------------------------------------------------------------------
+brushent func_tracktrain 1870 -40 11 2030 40 75 tex=NGIN_SIDE originbrush=1950,0,19 targetname=wagon1 target=e_00 speed=160 height=8 wheels=64 dmg=5 sounds=1 spawnflags=0
+point trigger_auto -2176 32 1600 target=intro
+point multi_manager -2176 -32 1600 targetname=intro cage=1 air_in=6 air_out=6 wagon1=8
+# On the deck: turn it to the south line; when it arrives, the wagon goes on.
+point multi_manager -608 32 64 targetname=junc_turn turntable=1.5
+point multi_manager -608 -32 64 targetname=junc_go wagon1=1
+# In the processing tunnel, the wagon is gone.
+point trigger_relay -608 -1560 64 targetname=wagon_gone killtarget=wagon1
+
+# ---------------------------------------------------------------------------
+# Blocks: the wagons that stand, the sampler
+# ---------------------------------------------------------------------------
+# Two district wagons waiting on the north line.
+brushent func_wall -648 560 11 -568 720 75 tex=NGIN_SIDE
+brushent func_wall -648 760 11 -568 920 75 tex=NGIN_SIDE
+# Empties in the return yard.
+brushent func_wall -190 -1200 11 -110 -1040 75 tex=NGIN_SIDE
+brushent func_wall -190 -1020 11 -110 -860 75 tex=NGIN_SIDE
+brushent func_wall  -80 -1200 11    0 -1040 75 tex=NGIN_SIDE
+# A crew wagon in for service in the workshop, one at the garage dock.
+brushent func_wall  360 -515 11  520 -435 75 tex=GENERIC007
+brushent func_wall  780 -515 11  940 -435 75 tex=GENERIC007
+# The sampler: a gantry over the south line, one crystal at a time up to the lab.
+solid -704 -916   0 -688 -884 128 tex=GENERIC007
+solid -528 -916   0 -512 -884 128 tex=GENERIC007
+solid -704 -916 128 -512 -884 160 tex=GENERIC007
+
+# ---------------------------------------------------------------------------
+# Light: enough to walk it by
+# ---------------------------------------------------------------------------
+light -1200  800 400 255 230 200 260
+light  -400  800 400 255 230 200 260
+light   200  200 400 255 230 200 260
+light  -608    0 400 255 230 200 300
+light -1200 -200 400 255 230 200 260
+light -1200 -900 400 255 230 200 260
+light  -400 -900 400 255 230 200 260
+light   800  100 400 255 230 200 240
+light   440 -475 200 255 220 170 160
+light   900 -475 200 255 220 170 160
+light   896 -860 120 255 220 170 100
+light  1376    0 160 255 220 170 120
+light  1824    0 140 255 220 170 90
+light -1856    0 130 255 220 170 100
+light -2176    0 1500 255 220 170 120
+light -2176    0  700 255 220 170 80
+light  -200  800 900 255 230 200 200
+light  -200  800 1400 255 230 200 200

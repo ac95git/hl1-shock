@@ -11,6 +11,9 @@ in [MINES1_LEFT.md](MINES1_LEFT.md).
 
 The queue is [MINES1_LEFT.md](MINES1_LEFT.md). Open here and not in it:
 
+- **Walk `mines1_v2`, the Junction**: the ideal layout grilled 2026-12-05, generated beside `mines1` and compiled; it wins or loses against it ([detail](MINES1_ag.md#the-junction--mines1_v2-grilled-2026-12-05)).
+- Walked 2026-12-05: "kinda clean", the rails make far more sense; and v2's plain lighting reads better than `mines1`'s. Take it as the reference when `mines1` is relit ([numbers](MINES1_ag.md#the-junction--mines1_v2-grilled-2026-12-05)).
+- If the Junction wins: what of `mines1` carries over (the tiers' rooms, the lab, the dry), and the technician who turns the turntable back.
 - Session 2's leftovers on tier 2: a seam of half-cells with holes at x −896..−832, room C's front, the three lights left in the rock ([sessions](MINES1_ag.md#the-sessions--scheduled-2026-10-02-1-and-2-done)).
 - The turntable, not yet tried: driving, carrying, the roads, the gates, the alarm under a moving loco.
 - The two loaded wagons on the second line, left for Andrei (the loco passes through them).
@@ -45,5 +48,14 @@ The queue is [MINES1_LEFT.md](MINES1_LEFT.md). Open here and not in it:
 - Each room's final version is the Fix column of the rooms table, [Fix rooms](MINES1_ag.md#fix-rooms).
 - The Crew in the map: Barneys `monster_security`, the lab's `monster_technician`, `monster_construction` in the garage once it exists, the rest `monster_miner`; the three who gate the sequence carry a game-over trigger on death.
 - Lights are never named; the airlock doors are; a door that opens on touch stays unnamed.
+
+**The Junction** (`mines1_v2`, exploring; where it conflicts with the above, it is the newer call)
+- The floor is the Junction, the district's rail interchange: it shows collection only, and nothing is unloaded here.
+- Wagons are driverless, one `func_tracktrain` each: ore wagons and crew wagons. No loco, no shed, no bin, no tipper, no belts.
+- One turntable at (−608, 0), every line a spoke: east from mines2 through the airlock, north from the district, south to processing, the empties back from processing into the return yard, and the workshop line to the garage.
+- Crew wagons pass through the workshop, stopping only for service, to the garage's dock; the explosives room is off the dock.
+- A sampler over the processing line lifts one crystal at a time up to the lab.
+- The cage stands in the west wall where the sump and the fan room were; both rooms are cut.
+- One ore wagon runs as the player arrives. No puzzle: the valve turns the turntable and sounds the alarm, and a technician turns it back if the player leaves it wrong.
 
 Detail for agents and the workflow: [MINES1_ag.md](MINES1_ag.md).

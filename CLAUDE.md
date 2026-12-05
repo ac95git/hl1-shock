@@ -6,7 +6,7 @@ Index of project documentation. Read the linked file when a task touches its are
 
 A Half-Life GoldSrc mod based on [TWHL's Half-Life Updated](https://github.com/twhl-community/halflife-updated), with custom gameplay systems added on top (player skill tree, VGUI inventory). C++17, VGUI1, Visual Studio 2019/2022 on Windows, Makefiles on Linux.
 
-The mod is built around six gameplay pillars — exploration, enhanced combat, custom items, skill trees, inventory management, stealth. [docs/design/PILLARS.md](docs/design/PILLARS.md) tracks what each one actually does today; read it before proposing feature work, and [docs/design/ROADMAP.md](docs/design/ROADMAP.md) for what is intended and unbuilt.
+The mod is built around seven gameplay pillars — exploration, enhanced combat, custom items, skill trees, inventory management, stealth, puzzles. [docs/design/PILLARS.md](docs/design/PILLARS.md) tracks what each one actually does today; read it before proposing feature work, and [docs/design/ROADMAP.md](docs/design/ROADMAP.md) for what is intended and unbuilt.
 
 ## Two agents, one repo
 

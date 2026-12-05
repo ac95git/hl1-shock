@@ -340,6 +340,74 @@ three landings of the same lift (`floathumanlift` in `c2a2e` and `t0a0`, the gru
 `floathumanlift` and targets `floathumanlift1`. The onsetter's hut and the tag board are in the spec but not
 in this corner.
 
+## The Junction — mines1_v2, grilled 2026-12-05
+
+Started from the two garage roads that ran into the south wall, and grew into the floor's whole rail
+system. **`mines1_v2` is an exploration**: generated from `maps/mines1_v2.rooms.txt` beside `mines1`, which
+is untouched; it wins or loses against it when walked. The spec's header comment is the layout's
+summary; the plans drawn during the grill were scratch.
+
+**What it is.** The floor is **the Junction** (CONTEXT.md), the district's rail interchange: wagons from
+several workings meet on one turntable and are routed on. It shows collection only, and collection now
+means routing, not unloading: **ore wagons run straight through to processing**. Superseded by it, from
+*Ore out*: the bin, the side tip, the belt to processing, the lab's belt back from processing, the
+loop, the loco and its cab controls, the shed, the three garage roads, the rail portal at y −400.
+
+**The wagons.** Driverless, one `func_tracktrain` each with no `func_traincontrols`, moved by scripts and
+carried by the turntable: **ore wagons** and **crew wagons** (people and supplies). Coupled trains were
+dropped with the loco: GoldSrc has no coupling, and single wagons need none.
+
+**The lines**, every one a spoke off the turntable at (−608, 0) except the workshop line:
+
+| Line | Way | Where |
+| --- | --- | --- |
+| East | in, from `mines2`: ore, crew, supplies | level along y 0, through the airlock: one door for wagons and people, widened to 384 × 192, doors 128 × 144 |
+| North | in, from the district | x −608 to the north wall; two of its wagons stand waiting |
+| South | out, to processing | x −608 to the south wall, under the sampler |
+| Return | in, the empties back from processing | their own mouth at x −280, up past the return yard (two sidings), round onto a spoke at −62° |
+| Workshop | out, crew and supplies | leaves at −45°, curves level along y −475: the workshop (a through-bay: pit, gantry, the mining machine; a wagon stops only for service), then the garage's dock, where people and crates come off. The explosives room opens off the garage |
+
+The sampler is a gantry over the south line that lifts one crystal from a passing wagon into a tube up
+to the lab; it replaces the lab's belt. The cage moves into the west wall where the sump and the fan
+room were, both cut: the shaft stands behind the tiers' walls and its landing is a passage under the
+ledges, so the cage no longer hangs in the void.
+
+**What happens.** One ore wagon, as the player arrives: in through the airlock, onto the turntable,
+turned south, under the sampler, into processing. **No puzzle** in `mines1` (Puzzles is the seventh
+pillar; the first puzzle is in `mines2`): the one control is the valve. It still turns the turntable, and
+the turntable's own alarm sounds when a wagon is in its way, the beat of the alarm button in
+*Anomalous Materials*. If the player leaves the turntable facing wrong, an arriving wagon waits at its
+gate until a technician walks to the valve and turns it, once to four times, until it lines up; then the
+wagon runs on. The technician is not in v2.
+
+**Numbers.** A wagon 160 × 80 × 64 on gauge 36, its origin 8 above the path (`height 8`), `wheels` 64,
+speed 160. The deck 320 square, sunk 16 in a pit and standing 11 proud, level with the rails' heads;
+its swing is its corner, 226, so every line's rails start 272 out and its stop node sits 400 out.
+Tunnel mouths 128 × 144, 320 deep, dark. The yard's shell is `mines1`'s (x −1632..1152,
+y −1280..1280); the tiers are bare ledges, 192 a step.
+
+**How v2 runs**, as built (compiled clean 2026-12-05, not walked):
+- `trigger_auto` → `intro`: the cage (`cage`, a down-moving `func_door`, 1544 in 12 s) at 1 s, both air
+  doors at 6 s, `wagon1` at 8 s.
+- `wagon1` runs `e_00`..`e_02` onto `e_piv`, the pivot, where its path ends and it stops aboard. `e_piv`'s
+  message `junc_turn` uses the turntable 1.5 s later; on arrival the turntable's message `junc_go` starts
+  the wagon down `s_piv` → `s_00`.. → `s_end`, whose message `wagon_gone` kills it in the processing
+  tunnel.
+- The turntable's stops are deck angles, a line serving both its ends: `0` east–west, `90` north–south,
+  `118` the return spoke, `135` the workshop line; tracks `e_piv s_piv r_piv w_piv`; gates `e_02 s_00 n_02
+  r_07 w_00`, each 272 out. `junc_go` fires on every arrival, the valve's too.
+- Placeholders: the waiting and returned wagons, the crew wagons, the sampler, the machine, the dock
+  and its crane, the medical bay and the magazine are blocks.
+
+**The lighting Andrei preferred** on the walk of 2026-12-05, over `mines1`'s: plain `light` points, no
+fixtures, the yard lit from overhead at z 400 by warm white `255 230 200` at 260–300 every 600–800 units
+(eight over the floor, one over the turntable), the rooms and passages at 100–160 in `255 220 170` at
+about head height or a little over, two at 200 in the void over the ledges. 18 lights for the whole map.
+
+**greybox gained two keys for it** (2026-12-05): `brushent ... originbrush=x,y,z`, an ORIGIN cube for
+anything that turns, and `track ... then=PATH`, the last path_track's target, so a line's path runs on
+past its rails onto a path_track placed by hand at a turntable's pivot.
+
 ## The cast — the Crew, grilled 2026-09-24
 
 The 26 stand-ins become the Crew (ROADMAP, "The Crew — grilled 2026-09-24"), placed by Andrei by hand:

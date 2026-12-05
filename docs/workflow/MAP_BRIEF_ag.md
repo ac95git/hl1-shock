@@ -3,7 +3,7 @@
 The human summary is [MAP_BRIEF.md](MAP_BRIEF.md). This file holds the detail agents and tools work from.
 
 The brief was written because six finished systems had no level exercising them, and
-[PILLARS.md](../design/PILLARS.md) says *tune* under four of its six pillars and cannot without one
+[PILLARS.md](../design/PILLARS.md) says *tune* under four of its pillars and cannot without one
 ([ROADMAP.md](../design/ROADMAP_ag.md#maps) files this as the mod's most-shared blocker). It is closed; the
 toolchain, the FGD rule and Tier 1 still hold, and Tier 2 is the record of what the proving map was built
 to.

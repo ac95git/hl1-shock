@@ -1,7 +1,7 @@
 # Gameplay Pillars — Progress
 
-What each of the six gameplay pillars actually does today: exploration, enhanced combat, custom items,
-skill trees, inventory management and stealth. Intended work that is not built lives in
+What each of the seven gameplay pillars actually does today: exploration, enhanced combat, custom items,
+skill trees, inventory management, stealth and puzzles. Intended work that is not built lives in
 [ROADMAP.md](ROADMAP.md). Today combat, items, the Skill Tree and the Inventory are playable; exploration
 has its rewards, Records, the Prompt, mining and Stations, but no map with spaces to explore; stealth
 covers everything up to the moment a monster notices the player, plus the cost of a kill. Much of the
@@ -59,6 +59,10 @@ covers everything up to the moment a monster notices the player, plus the cost o
 - Test the Stealth region's nodes in game.
 - Judge `CHudConceal`: three states, a corner icon read in time; its sprite is the flashlight's, a confusion risk.
 - After that, content not code: ritual rooms, the military wing, soft gates a Stealth build can ghost.
+
+**Puzzles (7)** — added 2026-12-05; nothing built
+- Grill what a puzzle is in this mod. The material named so far: driverless wagons and carts on the rails, the turntable, gates on a line ([the Junction](../maps/mines1/MINES1_ag.md#the-junction--mines1_v2-grilled-2026-12-05)).
+- The first puzzle is in `mines2`; `mines1` has none.
 
 **Cross-cutting**
 - Remove the debug `ALERT` calls in `dlls/items.cpp`, `dlls/healthkit.cpp` and `dlls/UserMessages.cpp`.

@@ -485,6 +485,18 @@ workings climb up to. It is **not the hub** of the game's structure (ROADMAP, "T
 somewhere else and later.
 _Avoid_: hub, station (the Stations are the mining machines), chamber (the crystal's) for this place
 
+**The Junction**:
+The Pit Bottom's floor as a rail interchange (grilled 2026-12-05, `mines1_v2`): the district's lines meet
+on one **turntable** and the wagons are routed on, ore to processing, crew and supplies to the garage.
+Nothing is unloaded at it.
+_Avoid_: station (a Station is the trading machine), hub, depot, yard (the yard is the floor itself)
+
+**Wagon**:
+A driverless vehicle on the mine's rails, one `func_tracktrain` with no controls, moved by scripts and
+carried by the turntable. Two kinds: an **ore wagon**, which carries crystal ore to processing, and a
+**crew wagon**, which carries people and supplies to the garage.
+_Avoid_: cart, train (there are no coupled trains), loco, platform (the turntable is never one either)
+
 ### The world
 
 Settled 2026-12-02 in the world grill.
