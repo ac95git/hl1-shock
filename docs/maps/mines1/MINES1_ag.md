@@ -386,7 +386,7 @@ its swing is its corner, 226, so every line's rails start 272 out and its stop n
 Tunnel mouths 128 × 144, 320 deep, dark. The yard's shell is `mines1`'s (x −1632..1152,
 y −1280..1280); the tiers are bare ledges, 192 a step.
 
-**How v2 runs**, as built (compiled clean 2026-12-05, not walked):
+**How v2 runs**, as built (compiled clean and walked 2026-12-05: the wagon's run and the valve both work):
 - `trigger_auto` → `intro`: the cage (`cage`, a down-moving `func_door`, 1544 in 12 s) at 1 s, both air
   doors at 6 s, `wagon1` at 8 s.
 - `wagon1` runs `e_00`..`e_02` onto `e_piv`, the pivot, where its path ends and it stops aboard. `e_piv`'s
