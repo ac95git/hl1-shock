@@ -816,6 +816,16 @@ MONSTERSTATE CCrew::GetIdealState()
 #define CREW_MINER_HAIR_COLOURS 5 // MADDENED_HAIR_COLOURS, dlls/maddened.cpp
 #define CREW_MINER_BODY_PICK 1	  // MADDENED_BODY_PICK
 
+// The worker's "tool" bodygroup, the belt's third tool: 0 none, 1 a wrench, 2 a
+// tape measure, 3 a knife (worker.qc, made by export.py).  It is the model's only
+// bodygroup, so the choice is pev->body itself; the engine saves it.
+#define CREW_WORKER_TOOLS 4
+
+static int CrewWorkerTool()
+{
+	return RANDOM_LONG(0, CREW_WORKER_TOOLS - 1);
+}
+
 // The skin family for a Crew member in the maddened's body: brown, black,
 // grey, ginger, blond, in the QC's order.  Out of range means random.
 static int CrewMinerSkin(int iHair)
@@ -849,7 +859,11 @@ protected:
 	void Dress() override
 	{
 		if (!UsesModel(CREW_MINER_MODEL))
+		{
+			if (UsesModel(CREW_WORKER_MODEL))
+				pev->body = CrewWorkerTool();
 			return;
+		}
 		pev->skin = CrewMinerSkin(m_iHair);
 		pev->body = m_bPick ? CREW_MINER_BODY_PICK : 0;
 	}
@@ -879,6 +893,8 @@ protected:
 	{
 		if (UsesModel(CREW_MINER_MODEL))
 			pev->skin = CrewMinerSkin(m_iHair);
+		else if (UsesModel(CREW_WORKER_MODEL))
+			pev->body = CrewWorkerTool();
 	}
 };
 
