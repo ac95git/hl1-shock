@@ -40,7 +40,7 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 **The whole map**
 
 16. Grill the supports again: steel that keeps its own shape, not the rock's. A, G
-17. The tunnels' complexity: the plan grilled 2026-12-04 (bends, a `drift` line); the bend test map built and walked ("perfection"); how each was dug settled on the blast test map 2026-12-05; next the rest of the section, then the spec reworked. A, G
+17. The tunnels' complexity: the plan grilled 2026-12-04 (bends, a `drift` line); the bend test map built and walked ("perfection"); how each was dug settled on the blast test map 2026-12-05; the changes in section grilled 2026-12-06 (niches, overbreak, the ditch); next build those three on a test map, then the spec reworked (lay-bys placed there). A, G
 23. Grill the props met along the way, for the whole map: machines, tools, chairs, made or generated into `prefabs.map`. A, G
 18. The walls fixed: what is wrong with them, in Andrei's words, first. A, ask
 19. Lamps where the walk went dark. S, S
@@ -91,5 +91,9 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 - The tunnels get more complex in plan, along their length and in section, and each one shows how it was dug: drill-and-blast or a machine.
 - Bends are built by the generator as mitred segments, from a `drift` line; hand clips only after the layout freezes.
 - Every tunnel is drill and blast, no roadheader. It shows in the lookout sawtooth, round by round, and in a drilled face at each heading (gauss-shot decals). No half-barrels.
+- Refuge niches only in tunnels with rails, and rare: placed by hand on the blind side of bends and along long straights.
+- Overbreak by the generator, on by default: ragged pockets in the roof or an upper shoulder, never over steel, mouths, junctions, niches or bends.
+- Haulage roads get a ditch along the wall away from the walkway, plated over wherever it would get in the way of passing. Its water is set per road: plain, with an amber glint, or glowing.
+- The lay-bys go to the spec rework, the squeeze to the supports grill.
 
 Detail for agents and the workflow: [MINES2_ag.md](MINES2_ag.md).

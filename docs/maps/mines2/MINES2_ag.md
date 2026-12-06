@@ -388,11 +388,45 @@ light every ~320, all equal. What the build found:
     at this resolution it read as stripes, not drill marks, and the other two signs tell the story.
     Don't bring it back.
 
-**Next grills, in order:** the rest of the section (its size and shape per kind of tunnel); the supports (action 16); the props (action 23).
+### Changes in section — grilled 2026-12-06
+
+Five changes were put up (Q10). Three are taken here, one goes to the spec rework, one to the supports.
+
+- **Refuge niches.** Only in tunnels with rails, and much rarer than in a real mine. Each is placed by
+  hand in the spec (one line each), on the blind side of a bend or partway down a long straight with no
+  side road: about 2–3 on mines2's haulage. 48 wide, 32 deep, 112 high, flat top, with a short lookout
+  of their own. A dull, chipped white band runs round the mouth. They sit on the walkway side.
+- **Overbreak.** Generator key `overbreak=N`: average spacing in units, default about 10 rounds (1280),
+  0 = off, seeded so a regenerate doesn't move them. On by default for blasted tunnels. Mostly in the
+  roof, sometimes an upper shoulder. 1 round long (sometimes 2), 16–48 into the rock, ragged and
+  narrower than the tunnel. Built as a pocket cut into the rock above the lining. Never over steel,
+  mouths, junctions, niches or bend joints. The lamp cable spans across the gap.
+- **The ditch.**
+  - **Where:** haulage roads only, along the wall away from the walkway and niches, with the track
+    between. Short side roads get none.
+  - **Key:** a generator key per road, `ditch=plain|glint|glow`; without it the road has no ditch.
+  - **Size:** about 16 wide and 12 deep, cut ragged in the rock, no concrete.
+  - **Plates:** a steel plate covers it wherever it would get in the way of passing: mouths,
+    junctions, crossroads (Andrei's addition).
+  - **The water:** a water texture laid in the cut. Each road has one stage, Andrei's call ("artificial
+    but cheap"), rather than a gradient by distance:
+    - `plain`: dark, with rust-orange and white staining;
+    - `glint`: amber specks, for the roads near the node;
+    - `glow`: a lit amber texture plus a dim light every so often, only where the crystal is meaningful
+      (D's sump).
+  - **Not built:** the fall toward the sump (real roads fall 1:200–1:500, which can't be seen) and the
+    trickle sound. Both wait for the props or sound pass.
+- **Lay-bys** (a wider stretch where wagons pass): to the spec rework, placed by hand where the track
+  is.
+- **The squeeze** (a stretch narrowed by bad ground): to the supports grill (action 16).
+
+**Next:** a roadmap grill toward a demo or trailer (Andrei, 2026-12-06), which may reorder what
+follows. After that: build the niches, overbreak and the ditch on a test map; the supports
+(action 16); the props (action 23); the spec reworked.
 
 ## Open
 
-- **To grill:** the Sample scenarios (scenario 1 above), the supports, the tunnels' section, the props along the way, the blast's layout and its lines.
+- **To grill:** the Sample scenarios (scenario 1 above), the supports, the props along the way, the blast's layout and its lines.
 - Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
 - Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.
