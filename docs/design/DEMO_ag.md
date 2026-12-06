@@ -18,13 +18,13 @@ Seven maps, set map by map in grill 3 (below). Names other than the mines are op
 | # | Map | Job | State on 2026-12-07 |
 | --- | --- | --- | --- |
 | 1 | The ride | The man-riding train on level −1, from the dormitories to station X; no gameplay | not built |
-| 2 | Station X | The hub: Records, the suit, the lift down. At the end: the workshop and the analysis chamber | not built |
+| 2 | Station X | The hub: Records, the suit, the lift down. At the end: the workshop, then cornered | not built |
 | 3 | `mines1` (−12) | The tools (pickaxe, satchels), a few miners, the machines | regenerated, unwalked |
 | 4 | `mines2` | The side roads, the face, the blast, the gallery, the geode, the strikes | built; rework pending |
 | 5 | `dark1` | Wakes in Xen; the ruins of `mines2`; the friend; through B | stub |
 | 6 | `dark2` | Old mine and Xen patches; the guards' station retaken; the silenced pistol, the Dash | not built |
 | 7 | The final road | The climb through the void, island to island, gathering purple crystal | not built |
-| 2 | Station X again | The workshop (the pickaxe upgrade), the analysis chamber, Xen comes through; the demo ends | — |
+| 2 | Station X again | The workshop (the pickaxe upgrade), then cornered by security; the demo ends | — |
 
 The Hazard Course stays out of the run (from the menu), with no tie to the opening: the chapter opens on
 a workday. Chapter 2 is the upper facility: hostile, under surveillance, guarded.
@@ -193,10 +193,9 @@ pure crystals as entangled pairs, teleportation as a swap.
   above). The void it leaves is the final road, which climbs to station X.
 - **Waking** (settled in grill 3): there is no teleport. The swap happens where the player stands, and
   they wake **in Xen**, on the island, with the Sample beside them.
-- **The ending** (grill 3; open in part): in station X's analysis chamber, the player places the
-  Sample. The scan wakes it, the ice-echo returns louder than ever, and Xen comes through. The
-  working answer for why they do it is **at gunpoint**: the guards won't touch a contaminated thing.
-  The final call is in grill 4.
+- **The ending** (grill 4): the demo ends with the player **cornered by security** in station X,
+  Sample in hand. The Sample's fate (and with it Xen coming through) belongs to the full game. The ideas
+  kept for it: the analysis chamber, the scan, the ice-echo returning.
 - **The pickaxe**, from the extraction question: specimen miners never strike a crystal itself, so the
   head gets two ends:
   - the pick, for ore, the matrix and enemies (as now);
@@ -303,15 +302,46 @@ playing order. SCRIPT.md (local) holds the same run with its beats.
    purple crystal, to station X's lower levels.
 8. **Station X again.**
    - **The workshop**, out of reach in the morning: the purple crystal becomes a better pickaxe.
-   - **The analysis chamber**: Xen comes through. Open: how the Sample gets there (working answer: at
-     gunpoint) and the saved friend's return. Both go to grill 4.
+   - **Cornered by security.** Cut to black. A saved friend is brought in by the regular security
+     and held by the arm, as leverage (grill 4).
+
+## The guards — grilled 2026-12-07
+
+Phase 0, grill 4 (5 questions). This closes phase 0.
+
+- **Who they are, two groups:**
+  - **The special unit**, leadership's detail. It knows of Xen, carries modern equipment (the Dash's
+    case is theirs), razed the station in `dark2`, and is in command.
+  - **The company's regular security**, the people at station X's barrier that morning, sent down under
+    the special unit's command. They carry out orders they don't understand. **The truth reaches the
+    player through their fear and doubt**, overheard from hiding.
+- **One guard model:** the uniforms (regular, special) are skins; helmet, visor, baton and shield are
+  bodygroups.
+- **Orders:** recover the Sample; nothing about Xen or the Sample leaves the mine.
+- **On being seen:** the guard fires, and if part of a squad, **the whole squad mobilises**. **No alarm
+  panels.** The detail belongs to the stealth mechanics ([PERCEPTION.md](../monsters/PERCEPTION.md),
+  part 2).
+- **Roles in a squad:**
+  - **the shield** advances in front and covers; **special unit only**, so a shield means the people
+    who know;
+  - **the pistol** fires from behind it;
+  - **the baton** flanks and closes in, and a hit **dazes** the player (shaken view, slowed).
+
+  The player answers by going round the shield, taking out the baton first, or splitting the squad
+  before being seen.
+- **Code:** a squad-wide mobilisation; the daze on the player; the shield blocking from the front and
+  open to the flank (the largest job).
+- **The ending:** after the workshop, the player is **cornered by security**, and it cuts to black. The
+  Sample's fate is for the full game. **A saved friend** is brought in by the regular security, held by
+  the arm, as leverage; an unsaved one is absent, and the scene is otherwise the same.
 
 ## Phases
 
 - **Phase 0, the grills, in order:** the Sample; references; the chapter map by map; the guards.
 - **Phase 1, M1, playable end to end at greybox-plus:** the texture theme on, placeholder models,
   sounds and lighting accepted. Riskiest first:
-  - **code:** the guards first (the dark maps are laid out around stealth), then the Dash as a found
+  - **code:** the guards first (the squad mobilisation, the baton's daze, the shield; the dark maps are
+    laid out around stealth), then the Dash as a found
     Module, the pickaxe upgrade at the workshop, the headcrabs, the barnacles, the AI pass, the
     miners in trouble and the friend's choice;
   - **maps:** `dark1`, `dark2`, the final road, `mines2` reworked, station X, the ride, `mines1`
