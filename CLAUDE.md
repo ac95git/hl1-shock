@@ -97,6 +97,7 @@ other wins.
 | [docs/workflow/JACK.md](docs/workflow/JACK.md) | Telling Andrei which keys to press in J.A.C.K. — the editor's own techniques, one per question asked: face selection, vertex manipulation, cutting an opening into a wall that already exists |
 | [docs/maps/PROVING_MAP.md](docs/maps/PROVING_MAP.md) | Looking up GoldSrc unit sizes and editor rules for a first-time mapper. The proving map itself is tested and closed (2026-09-15), a showcase of coworking in mapping; `topmap` is the default test map |
 | [docs/monsters/MADDENED.md](docs/monsters/MADDENED.md) | Touching `monster_maddened`, the maddened miner — what he is today (code, model, numbers, placement) and the open questions for his grill. Built and verified 2026-09-19 |
+| [docs/monsters/WORKER.md](docs/monsters/WORKER.md) | Touching `models/worker.mdl`, the Crew miner's body since 2026-12-06 — how it is built live in Blender, the export, its sequences, and the traps of rigid skinning and the SMD importer |
 | [docs/monsters/PERCEPTION.md](docs/monsters/PERCEPTION.md) | Touching `Look`, `Listen`, the sound list, the monster state machine, squads, or anything deciding whether the player has been noticed. Part 1 documents the base SDK's perception exactly as it is; part 2 is the model this mod adds |
 | [docs/archive/STEALTH_CHECKLIST.md](docs/archive/STEALTH_CHECKLIST.md) | Retesting 5f — the cost of a kill, the Search, the silencer. Closed 2026-09-18 with its results at the end; the block on stealth work is lifted |
 | [docs/archive/MORNING_CHECKLIST.md](docs/archive/MORNING_CHECKLIST.md) | **Before building on anything from the overnight session of 2026-09-18** — mining, Stations, the Pulse's tail, the Dash in the air, the melee alien grunt. The test rows Andrei reports against, every decision made unattended, and what was left undone. [docs/archive/OVERNIGHT_BRIEF.md](docs/archive/OVERNIGHT_BRIEF.md) is the grill that set it up |
@@ -144,7 +145,8 @@ Out of scope: engine-level changes — graphics upgrades, physics, and anything 
 - Suit Variant — definitions `game_shared/suit_defs.h` (both DLLs), server `CItemSuit` in `dlls/items.cpp`,
   client `CHud::UpdateSuitVariant` / `SuitColour*` in `cl_dll/hud.cpp`. The value is the player's
   `pev->skin`; there is no save field and no user message for it
-- The Crew — `dlls/crew.cpp` (the four friendly classnames on one `CTalkMonster` base); their lines in
+- The Crew — `dlls/crew.cpp` (the four friendly classnames on one `CTalkMonster` base; the miner and
+  construction wear `models/worker.mdl`); their lines in
   `crew_lines.txt` at the repo root, read by the server and copied to the mod directory by hand like
   `records.txt`
 

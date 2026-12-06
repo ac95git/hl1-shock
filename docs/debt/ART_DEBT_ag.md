@@ -515,9 +515,9 @@ bearded man in a blue suit in the dark with a crowbar, which already reads as a 
 
 | Use | Asset | Borrowed from |
 | --- | --- | --- |
-| The miner | `models/maddened.mdl`, clean, any of the five hair colours | the maddened, by design: this one is not a stand-in |
+| The miner | `models/worker.mdl`, his own body since 2026-12-06 ([WORKER.md](../monsters/WORKER_ag.md)); his own idle and walk, Barney's other sequences | not a stand-in; the borrowed sequences are (run and dig to come) |
 | Security | `models/barney.mdl`, pistol holstered | Valve's Barney |
-| Construction | `models/maddened.mdl` | the miner, as the cast table says, until its own model exists |
+| Construction | `models/worker.mdl` | the miner, as the cast table says, until its own model exists |
 | The technician | `models/scientist.mdl`, the first head | Valve's scientist |
 | Pain and death | none of their own: the talk monster's silence | — |
 | Every line | printed text only; no wav exists | — |

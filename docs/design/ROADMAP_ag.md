@@ -1621,7 +1621,8 @@ Calls made while building, each with what it replaced:
    that ignores it teaches that use presses are unreliable), and full Barney/scientist behaviour with
    following (puts a follow verb on people whose job is to stand somewhere).
 2. **Bodies: the friendly miner uses `models/maddened.mdl` as it stands**, no mouth, since Ivan has no jaw
-   bone. **The other three go on Barney's skeleton wearing Ivan's suit** — Andrei's suit swap in Blender:
+   bone. *(Superseded 2026-12-06: the miner and construction wear the worker, `models/worker.mdl`, on
+   Barney's skeleton with his jaw — [WORKER.md](../monsters/WORKER_ag.md).)* **The other three go on Barney's skeleton wearing Ivan's suit** — Andrei's suit swap in Blender:
    Barney's reference with his body mesh deleted and his head kept, Ivan's suit mesh reparented to
    Barney's armature (the 22 bone names match, so the vertex groups transfer by name), the suit fitted to
    Barney's rest pose, the neck seam welded. Estimated at an evening. What it buys is the jaw

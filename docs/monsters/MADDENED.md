@@ -34,7 +34,7 @@ art stand-ins in [ART_DEBT.md](../debt/ART_DEBT_ag.md#the-maddened-miner--ivan-i
 - No flinch, no ranged attack, no squad, no schedule of his own — for now.
 - The cult is the same class, with a keyvalue setting skin and bodygroup.
 - The ritual state has to be his own spawn state, not a script: a scripted monster's Suspicion is frozen.
-- The friendly `monster_miner` shares this model and takes the five clean skins; the maddened is marked.
+- The friendly `monster_miner` no longer wears this body (2026-12-06): he is the worker ([WORKER.md](WORKER.md)). The two need not share one.
 - The thin brown line the hair masks leave on light colours is accepted.
 
 Detail for agents and the workflow: [MADDENED_ag.md](MADDENED_ag.md).

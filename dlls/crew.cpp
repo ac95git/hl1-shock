@@ -806,9 +806,12 @@ MONSTERSTATE CCrew::GetIdealState()
 // The four kinds
 //=========================================================
 
-// The miner: the maddened's body as it stands (docs/monsters/MADDENED.md), no mouth,
-// the five clean hair colours, at random unless `hair` picks one.  Keyvalue
-// `pick 1` puts the pick in his hand for a scene at a face.
+// The miner: the worker (2026-12-06, the agent's lane), on Barney's skeleton with a
+// mouth and a head controller; one skin, no pick yet, so `hair` and `pick` do
+// nothing on him.  A mapper who sets `model` to the maddened's body gets that body
+// as it stood (docs/monsters/MADDENED.md): the five clean hair colours, at random
+// unless `hair` picks one, and `pick 1` puts the pick in his hand.
+#define CREW_WORKER_MODEL "models/worker.mdl"
 #define CREW_MINER_MODEL "models/maddened.mdl"
 #define CREW_MINER_HAIR_COLOURS 5 // MADDENED_HAIR_COLOURS, dlls/maddened.cpp
 #define CREW_MINER_BODY_PICK 1	  // MADDENED_BODY_PICK
@@ -841,8 +844,8 @@ public:
 
 protected:
 	const char* Kind() const override { return "miner"; }
-	const char* DefaultModel() const override { return CREW_MINER_MODEL; }
-	bool HasHeadController() const override { return false; } // his controller 0 is the spine
+	const char* DefaultModel() const override { return CREW_WORKER_MODEL; }
+	bool HasHeadController() const override { return !UsesModel(CREW_MINER_MODEL); } // the maddened's controller 0 is the spine
 	void Dress() override
 	{
 		if (!UsesModel(CREW_MINER_MODEL))
@@ -865,12 +868,12 @@ TYPEDESCRIPTION CCrewMiner::m_SaveData[] =
 IMPLEMENT_SAVERESTORE(CCrewMiner, CCrew);
 
 // Construction: the miner's body until its own model exists (ROADMAP, the
-// cast table), and the same clean colours.
+// cast table).
 class CCrewConstruction : public CCrew
 {
 protected:
 	const char* Kind() const override { return "construction"; }
-	const char* DefaultModel() const override { return CREW_MINER_MODEL; }
+	const char* DefaultModel() const override { return CREW_WORKER_MODEL; }
 	bool HasHeadController() const override { return !UsesModel(CREW_MINER_MODEL); }
 	void Dress() override
 	{
