@@ -13,19 +13,21 @@ map can't reach its 8 minutes without one.
 
 ## The run
 
-| # | Map | Job | State on 2026-12-06 |
-| --- | --- | --- | --- |
-| 0 | Intro map (name open) | The suit, essential worldbuilding; the link to the upper facility; the delivery point at the end | not built; replaces SCRIPT.md's ride and mine gate |
-| 1 | `mines1` | Calm; the Junction, the explosives room (satchels) | regenerated, unwalked; to be made denser |
-| 2 | `mines2` | Calm; mining, the blast, the Sample, the collapse | built; rework pending (drifts, section, side roads) |
-| 3 | `dark1` | First threats; the ruined chamber, Xen at the edges, miners in trouble | stub |
-| 4 | `dark2` | Truly hostile, escaped; half-swapped ground, the guard squads, the purple crystal | not built |
-| 5 | The final road | Platforming down through the void of Xen islands, back to map 0 | not built |
-| 0 | Map 0 again | The Sample delivered; Xen invades the facility; the demo ends | — |
+Seven maps, set map by map in grill 3 (below). Names other than the mines are open.
 
-The Hazard Course stays out of the run (from the menu). The old ending, the hand-over in `mines1`, is
-replaced by the delivery in map 0. Chapter 2 is the upper facility: hostile, under surveillance,
-guarded.
+| # | Map | Job | State on 2026-12-07 |
+| --- | --- | --- | --- |
+| 1 | The ride | The man-riding train on level −1, from the dormitories to station X; no gameplay | not built |
+| 2 | Station X | The hub: Records, the suit, the lift down. At the end: the workshop and the analysis chamber | not built |
+| 3 | `mines1` (−12) | The tools (pickaxe, satchels), a few miners, the machines | regenerated, unwalked |
+| 4 | `mines2` | The side roads, the face, the blast, the gallery, the geode, the strikes | built; rework pending |
+| 5 | `dark1` | Wakes in Xen; the ruins of `mines2`; the friend; through B | stub |
+| 6 | `dark2` | Old mine and Xen patches; the guards' station retaken; the silenced pistol, the Dash | not built |
+| 7 | The final road | The climb through the void, island to island, gathering purple crystal | not built |
+| 2 | Station X again | The workshop (the pickaxe upgrade), the analysis chamber, Xen comes through; the demo ends | — |
+
+The Hazard Course stays out of the run (from the menu), with no tie to the opening: the chapter opens on
+a workday. Chapter 2 is the upper facility: hostile, under surveillance, guarded.
 
 ## Length: measured against Valve
 
@@ -48,39 +50,47 @@ estimate to be timed at each milestone). Every map design answers "where are the
 
 ## The swap
 
-Removing the Sample and the node's detonation swap that area with Xen. It grows map by map:
+Freeing the Sample swaps the whole tuned crystal body with **the piece of Xen around its twin: an
+island and the sky around it** (grill 3).
 
-- **`dark1`:** the ruined chamber, with Xen ground and the first fauna at the edges.
-- **`dark2`:** mine tunnels broken into by Xen terrain.
-- **The final road:** the void itself, a great hollow underground with fragments of Xen as islands.
-  The player descends through it to map 0. The collapse is a swap, not a crater.
+- **The island** takes the geode's place: the Xen gallery where the player wakes in `dark1`. Its border
+  with the blasted rock is imperfect: jagged, mixed, with passages where the two worlds didn't meet.
+- **The sky with its other islands** takes the rest of the body's place: the void the final road
+  **climbs** through to station X's lower levels.
+- `dark2` is patches of old mine and Xen beyond where the geode was.
 
-**New with the swap:** Xen enemies and fauna, Xen ground, and the purple crystal. The why is phase 0
-grill 1, the Sample.
+**New with the swap:** Xen fauna, Xen ground, and the purple crystal, which grows on the islands.
 
 ## Systems in the demo
 
-- **The purple crystal**, a thin slice on the existing Station pattern (one press per trade, no
-  panel). Purple material from deposits in `dark2` and the final road. It buys three upgrades:
-  - the pickaxe;
-  - the Pulse Module;
-  - one permanent ability, a double jump or the like, which must not overlap the Dash or Air Dash.
-
-  The ability should land before the final road, so the void's platforming uses it.
+- **The purple crystal** (grill 3):
+  - **What it is:** a Xen resource that can be shaped into almost any material, so it is the source
+    of weapon upgrades, starting with the pickaxe. Amber is energy and frequency; purple is matter.
+    Leadership has known it and kept it secret.
+  - **Where:** it grows on the islands and is gathered on the final road.
+  - **The one upgrade:** **the pickaxe**, at the workshop in station X, a place out of reach in the
+    morning. It comes in the last minutes of the demo, as a hook for the full release. The Pulse and
+    the other weapons wait for the full game.
+  - **The build:** a Station-pattern machine, one press per trade.
+- **The Dash** is the permanent ability, as a **Module found** in `dark2` in the guards' modern case. It
+  is already built as a Skill; how the found Module and the tree node reconcile is a code question for
+  the build. It comes before the final road, so the climb uses it.
 - **The enemies.** The vanilla roster and the mod's built monsters (the Panthereye, the melee grunt,
   the slave boss), refined in code: AI, mechanics, encounters. No new creature models, except:
   - **two new headcrabs**, built on the HL1 headcrab's body, with no HL2 assets;
   - **barnacles in the HL2 manner:** a slow pull, shoot free, they grab props and corpses.
-- **The guards** (the science team's, sent to investigate and recover the crystal). Pistols, stun
-  batons, sometimes shields; well coordinated. Their orders: quarantine (anyone from the swap zone is
-  contaminated) and no witnesses. The second is overheard and read in Records. They need a model with
+- **The guards** (the facility's security). Pistols, stun batons, sometimes shields; well
+  coordinated. **Their orders:** recover the Sample, and let nothing about Xen or the Sample out of
+  the mine (quarantine, no witnesses). It is a cover-up of a planned outcome, overheard and read in
+  Records. In `dark2` they have razed a station in a neighbouring mine and hold it. They need a model with
   three loadouts plus baton and shield AI. Stealth is built around them, with the silenced pistol (the
   first Evolution, ROADMAP_ag).
 - **The maddened**, redefined: non-hostile by default, mostly ordinary miners in a situation (trapped,
   hurt, lost). Truly maddened miners only if the crystal's "voice" can be delivered (a stretch goal).
   This supersedes MADDENED.md's hostile monster for chapter 1.
 - **The Crew**, which must look strong:
-  - the mining faction: the worker (built, `models/worker.mdl`) and a suited miner;
+  - the mining faction: the worker (built, `models/worker.mdl`) and a suited miner, one of whom is
+    **the friend** (a unique face);
   - the science team: a guard and/or a scientist.
 - **The Skill Tree:** one or more hand-picked chunks of built nodes, the rest dark. The chunks and the
   points are for their own grill.
@@ -91,12 +101,12 @@ grill 1, the Sample.
 | --- | --- |
 | Exploration | Every map: Records carry the worldbuilding; deposits and secrets off the path |
 | Combat | `dark1` on |
-| Custom items | The suit (map 0), the pickaxe, satchels, the Sample, the purple materials |
+| Custom items | The suit (station X), the pickaxe and satchels (`mines1`), the Sample, the silenced pistol and the Dash (`dark2`), the purple crystal (the final road) |
 | Skill Tree | The chunks, with points found across the chapter |
 | Inventory | Throughout |
 | Stealth | `dark1`, `dark2`, against the guards |
 | Puzzles | `mines1`, `mines2`, the final road, and gating secrets everywhere |
-| The Crew | The calm maps, 0–2 |
+| The Crew | The calm maps (station X, `mines1`, `mines2`); the friend into `dark1` |
 
 ## The story
 
@@ -106,6 +116,23 @@ Three beats are told in chapter 1:
 2. the swap;
 3. the guards' orders (quarantine, no witnesses).
 
+**What leadership knew** (grill 3, 2026-12-07): the facility's leadership has known of Xen and
+teleportation all along, and **knew that removing the Sample triggers the swap; it has done it at least
+once before**. A geode this size is unprecedented. Short excursions into Xen have been made with earlier
+samples, but no portal stayed open long. The Sample brings two things:
+
+1. **a patch of Xen in the mine**, harvestable (the purple crystal);
+2. **a new teleport into Xen**, one that holds.
+
+**The swap is the harvest, not an accident.** The rest of the company doesn't know. **The player knew
+nothing of it**: they were told it was a secret crystal extraction, paid with a way out of quarantine.
+The friend didn't know either. The player learns the truth piece by piece in `dark1` and `dark2`.
+
+This revises WORLD_ag.md's "our Black Mesa has never been to Xen" (now: its leadership has, in secret),
+and brings the world back toward the canon. Weak pure crystals still burn out after some jumps, which
+is why a crystal this size matters (working answer; capacity, range and durability are its three
+gains).
+
 The cities, the settlements, the resistance and the Heart are only hinted, in Records, posters and
 overheard lines. Nihil'thus gets **a clear hint when the pickaxe first strikes the crystal**.
 
@@ -113,14 +140,8 @@ overheard lines. Nihil'thus gets **a clear hint when the pickaxe first strikes t
 its removal does. Andrei: "we are a bit shaky on this terrain but it is the essential part of the
 story." It is grill 1.
 
-WORLD.md and SCRIPT.md (both local) predate this. Where they disagree, this file wins until grill 3
-rewrites SCRIPT.md:
-
-- the ride and the gate become map 0;
-- the hand-over in `mines1` becomes the delivery in map 0;
-- `dark2` and the final road are new;
-- the maddened are not enemies;
-- the guards are hostile.
+WORLD.md and SCRIPT.md are both local. They were brought into line with grill 3 on 2026-12-07; where
+any still disagrees, this file wins.
 
 ## The Sample — grilled 2026-12-06
 
@@ -168,15 +189,14 @@ pure crystals as entangled pairs, teleportation as a swap.
       and our speech is saved);
     - the glimpse: a vast ringed shape turns toward the player, and the screen darkens.
   - There is no escape run.
-- **The swap.** The whole crystal body changes places with Xen. It leaves **the void with Xen islands**,
-  the final road, and **map 0 lies on its far side**: the void is the only way through.
-- **Waking.** In `dark1`, with the Sample beside the player; picking it up is the map's first act.
-  Where and why is **`dark1`'s question** (grill 3). The working answer: the cut tip is no longer part of
-  the body, so it snapped to stable ground at the swap's edge (the drift by the face) with its holder.
-  The rock behind is cut clean, with dark and moving air beyond, the void felt and not seen. `lm_dark` at
-  the chamber's centre will move.
-- **The ending.** In map 0 the player places the Sample in the receiving cradle themselves. The
-  demonstration starts behind glass, the ice-echo returns louder than ever, and Xen comes through.
+- **The swap.** The whole crystal body changes places with Xen: an island and its sky (see "The swap"
+  above). The void it leaves is the final road, which climbs to station X.
+- **Waking** (settled in grill 3): there is no teleport. The swap happens where the player stands, and
+  they wake **in Xen**, on the island, with the Sample beside them.
+- **The ending** (grill 3; open in part): in station X's analysis chamber, the player places the
+  Sample. The scan wakes it, the ice-echo returns louder than ever, and Xen comes through. The
+  working answer for why they do it is **at gunpoint**: the guards won't touch a contaminated thing.
+  The final call is in grill 4.
 - **The pickaxe**, from the extraction question: specimen miners never strike a crystal itself, so the
   head gets two ends:
   - the pick, for ore, the matrix and enemies (as now);
@@ -184,8 +204,7 @@ pure crystals as entangled pairs, teleportation as a swap.
 
   The suit-coloured accent goes on the chisel. It is a change to the viewmodel, and a candidate for the
   pickaxe upgrade.
-- **Open:** the purple crystal, possibly Xen's own species, brought by the swap (it appears only from
-  `dark2` on); how far the voice goes.
+- **Open:** how far the voice goes. (The purple crystal was settled in grill 3.)
 
 This supersedes, in MINES2.md and the spec, the floating seed on beams, the beams breaking, and
 `dark1` opening in the ruined chamber.
@@ -232,14 +251,71 @@ Phase 0, grill 2 (4 questions).
     chisel).
   - Props and Stations are matched to the style target as it is built.
 
+## The chapter, map by map — grilled 2026-12-06/07
+
+Phase 0, grill 3 (24 questions). The order was the two ends first (station X), then the rest in
+playing order. SCRIPT.md (local) holds the same run with its beats.
+
+1. **The ride** (its own short map, Valve's tram-ride solution: a load as the train pulls in).
+   - The man-riding train on **level −1**, from **the dormitories** to **station X**, at shift change.
+   - Control is never taken, and the title card shows on the way.
+   - Mine and lab pass by: the lower facility is built **throughout** the mines.
+2. **Station X** (−1), the corporate hub, an **atrium**: you look *up* at levels you can't reach.
+   - **The platform:** guards check passes, miners head to their shifts.
+   - **The hub:** reception, offices, a canteen, lockers, notice boards. Everyone can be used. Records:
+     the rosters, a crystal stock running low, a memo about "the operation".
+   - **The teleport test,** through glass: a crate jumps, the crystal cracks and goes dark.
+   - **The main gate, the high-clearance area, with two ways:** **the friend** badges the player in, or
+     the player finds a maintenance route. The friend's lines differ for each. The player already knows
+     the job, so there is no briefing.
+   - **Inside high clearance:** the suit is fitted and one function tried; the empty analysis chamber
+     and the drill core under a lamp are glimpsed.
+   - **The lift** from the platform to `mines1`, with fragments of other mines passing by.
+3. **`mines1`** (−12), an industrial **pit**: you look *down* at the work. People above, ore below:
+   the man-riding train carries people, the driverless wagons carry ore.
+   - The player picks up **the pickaxe and the satchels** and talks with a few miners.
+   - **The jumbo and all the machines** stand here, where mining starts (moved from `mines2`'s E).
+   - The friend goes down with the player.
+4. **`mines2`.**
+   - **The side roads:**
+     - **A:** wet seams, rich deposits, mining with the crew;
+     - **B:** fenced and locked, not visitable in the morning, kept for `dark1`;
+     - **C:** the ventilation raise, which leads to a secret of its own;
+     - **D:** the pumps that drained the hollows, explained in Records;
+     - **E:** a drilled heading, no jumbo (the face= decals), a deposit, a Record.
+   - **The face is the only way** (the story gate, an exception to the two-ways rule).
+   - Then the Sample sequence above.
+5. **`dark1`.**
+   - The player wakes in Xen. The gallery collapses behind them, and they cut their way through the
+     imperfect border into **the ruins of `mines2`**. The gate to `mines1` is blocked.
+   - **The friend**, hurt and trapped near the crew's spot, **gives the key to B at once**. Then comes
+     **a choice with a price**: saving them costs a trip through danger, a scarce resource, or time.
+     They can be left. A friend saved reappears later, most likely at the ending (grill 4).
+   - **Through B** into the old workings.
+6. **`dark2`.**
+   - **Patches of old mine and Xen,** beyond where the geode was. First the Xen critters, headcrabs and
+     barnacles.
+   - **A neighbouring mine** whose station the guards razed and hold.
+   - **Retaking the station:** a **backstab** on an unaware guard gives **the silenced pistol**. Exploring
+     the freed station turns up **the Dash**, a Module in the guards' modern case.
+   - The Dash opens the climb.
+7. **The final road.** The **climb** up through the void, island to island, with the Dash, gathering
+   purple crystal, to station X's lower levels.
+8. **Station X again.**
+   - **The workshop**, out of reach in the morning: the purple crystal becomes a better pickaxe.
+   - **The analysis chamber**: Xen comes through. Open: how the Sample gets there (working answer: at
+     gunpoint) and the saved friend's return. Both go to grill 4.
+
 ## Phases
 
 - **Phase 0, the grills, in order:** the Sample; references; the chapter map by map; the guards.
 - **Phase 1, M1, playable end to end at greybox-plus:** the texture theme on, placeholder models,
   sounds and lighting accepted. Riskiest first:
-  - **code:** the guards before the purple crystal (the dark maps are laid out around stealth), then
-    the upgrades, the headcrabs, the barnacles, the AI pass, the miners in trouble;
-  - **maps:** `dark1`, `dark2`, the final road, `mines2` reworked, map 0, `mines1` denser;
+  - **code:** the guards first (the dark maps are laid out around stealth), then the Dash as a found
+    Module, the pickaxe upgrade at the workshop, the headcrabs, the barnacles, the AI pass, the
+    miners in trouble and the friend's choice;
+  - **maps:** `dark1`, `dark2`, the final road, `mines2` reworked, station X, the ride, `mines1`
+    denser;
   - **alongside:** the style target, `mines2` from the haulage into the node, at the final look
     (textures, lighting, props, a Crew member, sound). Every later map is matched to it. A Xen style
     target comes once `dark2` is designed.
