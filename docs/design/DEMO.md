@@ -10,7 +10,7 @@ in [DEMO_ag.md](DEMO_ag.md).
 Phase 0, four short grills, in order:
 
 1. ~~The Sample~~: grilled 2026-12-06, in [DEMO_ag.md](DEMO_ag.md#the-sample--grilled-2026-12-06).
-2. References: the look and feel, the bar for models and the Crew.
+2. ~~References~~: grilled 2026-12-06, in [DEMO_ag.md](DEMO_ag.md#references--grilled-2026-12-06). Andrei's part: about 10 screenshots, 1–2 per look reference, for the reference sheet.
 3. The chapter map by map: SCRIPT.md rewritten for the six maps, 8–10 minutes each, puzzles, gates, beats.
 4. The guards: loadouts, squads, stealth rules, their orders.
 
@@ -46,4 +46,7 @@ Phase 2, M2, art and polish:
 - The strikes ring like struck lake ice, deeper each time. The last one almost becomes a voice, the shape turns, and everything goes dark.
 - At the end, the player places the Sample in map 0's cradle. The echo returns and Xen comes through.
 - The pickaxe has two ends: the pick for ore, the chisel for freeing crystal.
+- References for the look: the bar from Echoes, Decay and Opposing Force; the mood from Metro 2033, Quake 2, Naica and Black Mesa's Xen. For gameplay: the System Shock remake, System Shock 2, Prey (2017).
+- The world is an immersive sim: interaction is GoldSrc's strongest lever. Every map: density everywhere, and two ways through every main gate.
+- Every human is at the worker's level, with variants (faces, visible equipment); the vanilla monsters come from the HD pack. The pickaxe must look impeccable, efficient, lethal and versatile.
 - Look and feel is the least prepared part: references first, then a style target, built alongside M1.

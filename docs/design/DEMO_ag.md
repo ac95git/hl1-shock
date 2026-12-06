@@ -190,6 +190,48 @@ pure crystals as entangled pairs, teleportation as a swap.
 This supersedes, in MINES2.md and the spec, the floating seed on beams, the beams breaking, and
 `dark1` opening in the ruined chamber.
 
+## References — grilled 2026-12-06
+
+Phase 0, grill 2 (4 questions).
+
+- **Two roles.** The **bar** (how finished a GoldSrc space can look) comes from GoldSrc at its best.
+  The **mood** (what our spaces feel like) comes from outside the engine. Every style-target call asks
+  both: is it as finished as Echoes, and does it feel like the mood reference?
+
+  | Role | Title | For |
+  | --- | --- | --- |
+  | Bar | *Half-Life: Echoes* (`echoes`, installed) | Lighting, detail density, set pieces, a Xen incursion in GoldSrc |
+  | Bar | *Decay* (`decay`) | Crystal and lab spaces; its resonance-reversal ending sits close to ours |
+  | Bar | *Opposing Force* (`gearbox`) | Industrial and underground spaces, Gearbox's texturing |
+  | Mood | *Metro 2033* (Steam) | The underground as lived in: tunnels, lamps, people, the dark maps' fear |
+  | Mood | *Quake 2* (Steam) | Industrial weight: heavy metal and rock |
+  | Mood | Naica (Andrei's picture) | The gallery and the geode |
+  | Mood | *Black Mesa*'s Xen (Steam) | The islands and the void. Mood only; it's Source, never the bar |
+
+  Andrei takes about 10 screenshots, 1–2 per title. The agent collects them into a reference sheet,
+  naming what is taken from each frame.
+- **Gameplay references:** the *System Shock* remake, *System Shock 2*, *Prey* (2017). Andrei: interaction
+  is what GoldSrc does best (sprites, entities, interactions of every kind), and we have what we need.
+  The mod's world is an immersive sim: smashing crystal, Stations, machines, puzzles, blowing mine
+  walls.
+- **Two rules for every map**, checked in grill 3:
+  - **Density:** every space has something to use, break, read or operate. This is where a map's 8
+    minutes come from.
+  - **More than one way:** every **main gate** (2–3 per map) has at least two solutions with different
+    tools or Skills. Secrets and small gates need one.
+- **The model bar:**
+  - **One bar for every human** (the Crew, the guards): the worker's level (`models/worker.mdl`, the HL2
+    Barney lod2/lod3 budget). Andrei: the worker, improved in a parallel session, is close to the
+    quality gate he has in mind.
+  - **Every NPC model has variants:** faces and visible equipment (bodygroups, skins).
+  - **The vanilla monsters** use the HD pack's models (`valve_hd`, installed). Check that they work with
+    our code.
+  - **The demo's humans:** the worker (done); the suited miner; the guard, in three loadouts (pistol,
+    baton, shield); the scientist; and, if the voice is delivered, the maddened as a worker variant.
+  - **The pickaxe** must look impeccable, efficient, lethal and versatile, with two ends (pick and
+    chisel).
+  - Props and Stations are matched to the style target as it is built.
+
 ## Phases
 
 - **Phase 0, the grills, in order:** the Sample; references; the chapter map by map; the guards.
