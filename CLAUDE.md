@@ -81,6 +81,7 @@ other wins.
 | File | Read it when |
 | --- | --- |
 | [CONTEXT.md](CONTEXT.md) | Naming anything in the custom gameplay layer. It is the glossary — match its vocabulary in code, comments, and commits, and add to it when a new term is settled |
+| [docs/design/DEMO.md](docs/design/DEMO.md) | Picking what to work on next. The roadmap to the playable demo, chapter 1, grilled 2026-12-06: six maps, 45–60 minutes, the phase 0 grills (the Sample first), M1 playable at greybox-plus before any polish, M2 art. It outranks detail work in any map's doc |
 | [docs/design/PILLARS.md](docs/design/PILLARS.md) | Orienting on what the mod is for, or checking what a gameplay system actually does today. Update it in the same commit as a change that moves a pillar |
 | [docs/design/ROADMAP.md](docs/design/ROADMAP.md) | Picking what to build next, or proposing a feature — it records everything intended and unbuilt, the two blockers most of it shares, and the open questions. When an entry is built, its content moves to PILLARS.md and the entry is deleted |
 | [docs/systems/SKILL_TREE.md](docs/systems/SKILL_TREE.md) | Adding, pricing or placing a Skill — the agreed tree as one reference: seven Routes, every node, the prerequisite structure, the cross-Route links and the reveal gates. The reasoning behind it is in ROADMAP.md's Routes section |
