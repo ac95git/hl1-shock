@@ -426,7 +426,11 @@ follows. After that: build the niches, overbreak and the ditch on a test map; th
 
 ## Open
 
-- **To grill:** the Sample scenarios (scenario 1 above), the supports, the props along the way, the blast's layout and its lines.
+- **The Sample was grilled 2026-12-06** in [DEMO_ag.md](../../design/DEMO_ag.md#the-sample--grilled-2026-12-06):
+  the gallery, the great crystal's climb, the strikes, the swap of the whole crystal body. It supersedes
+  "The node" here wherever the two disagree (the floating seed, the beams breaking, `dark1` in the ruined
+  chamber).
+- **To grill:** the supports, the props along the way, the blast's layout and its lines.
 - Shooting a lamp out, for stealth (ROADMAP.md, Pillar 6).
 - The dark map's name.
 - Track in the side roads, if ever: at 36 the bed is 76 wide and fits a side road's floor.

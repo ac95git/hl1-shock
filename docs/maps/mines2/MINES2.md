@@ -85,8 +85,10 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 - The blast lights the mine's gas into a second, bigger blast; the player must back off quickly or be in a safe spot; the crew talk first, run once the charge is placed, and comment after.
 - Marked rock that can be blown hides secrets across the game (later).
 - B gets longer, dimly lit or flickering, a fenced and locked blockage 10–20 m in, and past it a place uncomfortable to look at or be in.
-- Sample scenario 1, to grill: the Sample is the tip of a great crystal too sturdy to break, reached by small floating platforms; in the quake the top crumbles and he falls and blacks out.
-- The collapse is scripted: the beams break, the glow dies, the breach comes down, he blacks out, and `dark1` opens in the same chamber, ruined.
+- The Sample (grilled 2026-12-06, [DEMO_ag.md](../../design/DEMO_ag.md#the-sample--grilled-2026-12-06)) is the tip of a great crystal that rises from the geode's floor at a slant to the resonance point at its centre. The player climbs it, with floating platforms near the tip.
+- The satchel opens the face into a crystal gallery (Naica-like beams), which leads through a crack into the geode.
+- Every strike on the crystal rings deeper. The last one frees the tip: the glimpse, the dark, and the swap. The geode and the whole crystal body around it change places with Xen. `dark1` opens at the swap's edge, not in the chamber.
+- Deposits show their water by tier: dry seams for bare rock, wet and dripping seams for richer finds.
 - The tone: Quake 2 is not a bad thing.
 - The tunnels get more complex in plan, along their length and in section, and each one shows how it was dug: drill-and-blast or a machine.
 - Bends are built by the generator as mitred segments, from a `drift` line; hand clips only after the layout freezes.

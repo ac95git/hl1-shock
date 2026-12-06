@@ -122,6 +122,74 @@ rewrites SCRIPT.md:
 - the maddened are not enemies;
 - the guards are hostile.
 
+## The Sample — grilled 2026-12-06
+
+Phase 0, grill 1 (15 questions). It builds on WORLD_ag.md's frame: the Heart, the voice as influence,
+pure crystals as entangled pairs, teleportation as a swap.
+
+- **The ecology: crystal grows from water.**
+  - The Heart dissolves its code into the groundwater, and the veins carry it.
+  - Where the water collects in a hollow, a **seed** nucleates, **twinned**: its other half forms in Xen.
+  - Crystal grows from every surface of the hollow toward its centre (floor up, roof down, walls
+    sideways), copying the seed's lattice by epitaxy. Everything grown there is tuned to the same twin.
+  - A large enough offshoot seeds in turn, and that is how the front advances.
+
+  The real basis: geodes form from mineral water in hollows. Naica's crystals grew underwater for
+  about 500,000 years and were exposed only when mine pumps lowered the water table.
+- **Deposits show their water, by tier** (the greybox `deposit` tiers):
+  - b (bare rock): a dry, crusted old seam, white and rust;
+  - a (crystal rock): a wet, dripping seam;
+  - s (the chamber): where water stood.
+
+  The build: one or two seam textures (dry and wet), a drip sound, and a drip sprite at the wet ones.
+- **The geode** is about 1024 units (about 20 m), as built in `mines2`, at Naica's scale. It is the
+  heart of a much larger **crystal body**: every vein, seam and soaked rock tuned to it. All the lining's
+  frequencies converge at the centre, **the resonance point**. Near it things weigh less.
+- **The Sample is the tip of the great crystal.** It rises from the lining's floor at a slant, and its
+  tip stands in the resonance point. Soaked in every frequency at once, it is the purest crystal there
+  is: our GG-3883, and the focus a long-range teleport needs. (This settles the walk's scenario 1.)
+- **How it was found:** a drill core (hence the name) and instruments, from another side, the
+  facility's, where the geode could not be reached. The mine's pumps drained the hollows recently.
+  Traces of the voice go in Records ("a hunch"). How far the voice goes is open.
+- **The way in:**
+  1. The satchel opens the drift's face (the gas, the second blast) into a **crystal gallery**,
+     Naica-like (Andrei's reference picture): beams metres long lying at angles to climb over, under and
+     onto, star-shaped clusters overhead, all leaning toward a crack. A style-target candidate.
+  2. The gallery leads through the crack into the geode, far enough from the blast that the resonance is
+     undisturbed.
+  3. Inside, the player climbs the great crystal. Floating platforms take over near the tip.
+- **The strikes.**
+  - The first strike that matters is on the first beam the player must break in the gallery (a pickaxe
+    gate).
+  - Every strike on the crystal rings **deeper and louder, like heavy ice struck on a frozen lake** (the
+    falling "pew" of dispersion).
+  - **The final strike frees the tip:**
+    - the echo almost resolves into a voice, with no words (Andrei: the Nihilanth speaks in vanilla Xen,
+      and our speech is saved);
+    - the glimpse: a vast ringed shape turns toward the player, and the screen darkens.
+  - There is no escape run.
+- **The swap.** The whole crystal body changes places with Xen. It leaves **the void with Xen islands**,
+  the final road, and **map 0 lies on its far side**: the void is the only way through.
+- **Waking.** In `dark1`, with the Sample beside the player; picking it up is the map's first act.
+  Where and why is **`dark1`'s question** (grill 3). The working answer: the cut tip is no longer part of
+  the body, so it snapped to stable ground at the swap's edge (the drift by the face) with its holder.
+  The rock behind is cut clean, with dark and moving air beyond, the void felt and not seen. `lm_dark` at
+  the chamber's centre will move.
+- **The ending.** In map 0 the player places the Sample in the receiving cradle themselves. The
+  demonstration starts behind glass, the ice-echo returns louder than ever, and Xen comes through.
+- **The pickaxe**, from the extraction question: specimen miners never strike a crystal itself, so the
+  head gets two ends:
+  - the pick, for ore, the matrix and enemies (as now);
+  - a chisel edge across the other side, which frees crystal at its stem.
+
+  The suit-coloured accent goes on the chisel. It is a change to the viewmodel, and a candidate for the
+  pickaxe upgrade.
+- **Open:** the purple crystal, possibly Xen's own species, brought by the swap (it appears only from
+  `dark2` on); how far the voice goes.
+
+This supersedes, in MINES2.md and the spec, the floating seed on beams, the beams breaking, and
+`dark1` opening in the ruined chamber.
+
 ## Phases
 
 - **Phase 0, the grills, in order:** the Sample; references; the chapter map by map; the guards.

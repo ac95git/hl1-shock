@@ -9,7 +9,7 @@ in [DEMO_ag.md](DEMO_ag.md).
 
 Phase 0, four short grills, in order:
 
-1. The Sample: why it exists, why it is needed, what its removal does, the Nihil'thus hint at the first strike.
+1. ~~The Sample~~: grilled 2026-12-06, in [DEMO_ag.md](DEMO_ag.md#the-sample--grilled-2026-12-06).
 2. References: the look and feel, the bar for models and the Crew.
 3. The chapter map by map: SCRIPT.md rewritten for the six maps, 8–10 minutes each, puzzles, gates, beats.
 4. The guards: loadouts, squads, stealth rules, their orders.
@@ -41,4 +41,9 @@ Phase 2, M2, art and polish:
 - The maddened are not enemies: mostly ordinary miners in trouble. Truly maddened ones only if the crystal's "voice" can be delivered.
 - The Skill Tree opens in one or more hand-picked chunks.
 - The story: three beats told (the secret order, the swap, the guards' orders), the rest hinted; a clear hint at Nihil'thus when the pickaxe first strikes the crystal.
+- The crystal grows from water: the Heart's code is carried in groundwater, seeds nucleate in hollows twinned with Xen, and everything grown around a seed is tuned to its twin.
+- The Sample is the tip of the great crystal that reaches the geode's resonance point. Freeing it swaps the whole tuned crystal body with Xen, which leaves the void, with map 0 on its far side.
+- The strikes ring like struck lake ice, deeper each time. The last one almost becomes a voice, the shape turns, and everything goes dark.
+- At the end, the player places the Sample in map 0's cradle. The echo returns and Xen comes through.
+- The pickaxe has two ends: the pick for ore, the chisel for freeing crystal.
 - Look and feel is the least prepared part: references first, then a style target, built alongside M1.
