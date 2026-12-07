@@ -65,7 +65,7 @@ order, the pillars last.
     ([the grill](MINES2_ag.md#water-and-crystal--grilled-2026-12-07)), built in these slices, each
     judged on `crystaltest` before the next. A, done
 36. The stain: the mod's own `decals.wad`, derived stain variants, one or two under every crystal. Built on `crystaltest` 2026-12-07 (`decalpack.py`; the greybox `crystals` and `deposit` lines lay them, `stain=0` to leave one out): an amber bloom and a mottled sheen in the crystal's own colours; "good enough, pass". Into mines2 with 42. A, done
-37. Collision by size: crystals 32 and longer solid, one `func_wall` per cluster; the small walk-through. A, M
+37. Collision by size: crystals 32 and longer solid, one `func_wall` per cluster; the small walk-through. Built on `crystaltest` 2026-12-07 (`solid=0` keeps a cluster a ghost; a deposit's prop that crosses another stays one); "good". Left: a tall cluster in a small pool has no collision ("no big deal"); clipnodes at 63% on the test map, measure mines2 at 42. A, done
 38. The ore reworked: rooted, no boulders; the props' family, bigger and brighter; one entity per
     crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. A, M
 39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. A, code
