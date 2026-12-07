@@ -346,6 +346,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "176 256 1"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "170 243 1"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -369,6 +379,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "176 767 160"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "173 767 148"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -390,6 +410,16 @@
 ( 174.035 510.660 376.095 ) ( 176.476 506.941 370.828 ) ( 176.647 511.947 375.876 ) mn_crys [ 0.894446 0.440887 -0.074734 -3864.750 ] [ 0.234661 -0.605034 -0.760833 4037.183 ] 0 0.09126 0.13962
 ( 176.647 511.947 375.876 ) ( 176.476 506.941 370.828 ) ( 179.080 510.407 376.365 ) mn_crys [ 0.832954 -0.527378 0.167511 688.218 ] [ -0.223681 -0.597801 -0.769806 4613.367 ] 0 0.09126 0.13962
 }
+}
+{
+"classname" "infodecal"
+"origin" "176 512 383"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "178 523 383"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "trigger_multiple"
@@ -504,6 +534,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "528 256 1"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "540 257 1"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -584,6 +624,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "528 767 160"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "524 767 171"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -643,6 +693,16 @@
 ( 530.126 523.881 380.037 ) ( 528.456 521.873 375.896 ) ( 531.869 521.588 379.324 ) mn_crys [ 0.587380 -0.772778 -0.240415 2025.297 ] [ -0.558460 -0.172018 -0.811500 6622.939 ] 0 0.09272 0.10551
 ( 531.869 521.588 379.324 ) ( 528.456 521.873 375.896 ) ( 530.696 519.164 378.078 ) mn_crys [ -0.395404 -0.816952 -0.419815 8645.040 ] [ -0.583662 0.576396 -0.571932 2198.079 ] 0 0.09272 0.10551
 }
+}
+{
+"classname" "infodecal"
+"origin" "528 512 383"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "520 499 383"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "trigger_multiple"
@@ -833,6 +893,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "880 256 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "893 245 1"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -951,6 +1021,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "880 767 160"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "886 767 156"
+"texture" "{MN_CRUST1"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -1067,6 +1147,16 @@
 ( 885.756 482.820 362.993 ) ( 886.457 477.940 360.582 ) ( 888.793 482.466 363.477 ) mn_crys [ 0.981061 -0.114363 0.156336 -8996.737 ] [ -0.027955 -0.882247 -0.469956 2830.205 ] 0 0.09676 0.22530
 ( 888.793 482.466 363.477 ) ( 886.457 477.940 360.582 ) ( 889.886 479.778 364.558 ) mn_crys [ 0.352845 -0.868192 0.348918 -190.793 ] [ -0.562112 -0.494794 -0.662728 4417.857 ] 0 0.09676 0.22530
 }
+}
+{
+"classname" "infodecal"
+"origin" "880 512 383"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "889 511 383"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "trigger_multiple"
@@ -1238,6 +1328,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1232 256 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1221 256 1"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -1373,6 +1473,16 @@
 ( 1218.199 762.299 173.774 ) ( 1215.133 762.862 176.294 ) ( 1218.137 764.095 175.336 ) mn_crys [ -0.025887 0.754328 0.655988 -8804.193 ] [ -0.891000 -0.314945 0.326998 8803.694 ] 0 0.07441 0.14557
 ( 1218.137 764.095 175.336 ) ( 1215.133 762.862 176.294 ) ( 1216.422 765.740 175.191 ) mn_crys [ -0.720489 0.690814 -0.060598 4908.009 ] [ -0.667841 -0.667676 0.328933 8794.695 ] 0 0.07441 0.14557
 }
+}
+{
+"classname" "infodecal"
+"origin" "1232 767 160"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1228 767 149"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "func_illusionary"
@@ -1529,6 +1639,16 @@
 ( 1241.385 520.735 366.944 ) ( 1239.853 520.741 361.608 ) ( 1242.483 518.336 366.411 ) mn_crys [ 0.407750 -0.891397 -0.197868 395.957 ] [ -0.308142 0.069654 -0.948787 3342.955 ] 0 0.08411 0.21311
 ( 1242.483 518.336 366.411 ) ( 1239.853 520.741 361.608 ) ( 1240.947 516.330 365.481 ) mn_crys [ -0.570398 -0.745116 -0.345614 14587.080 ] [ -0.317660 0.588155 -0.743751 1779.676 ] 0 0.08411 0.21311
 }
+}
+{
+"classname" "infodecal"
+"origin" "1232 512 383"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1238 521 383"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "trigger_multiple"
@@ -1871,6 +1991,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1584 256 1"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1595 263 1"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -2122,6 +2252,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1584 767 160"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1576 767 153"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -2352,6 +2492,16 @@
 ( 1587.889 527.651 377.435 ) ( 1591.647 527.310 373.529 ) ( 1589.055 531.134 376.022 ) mn_crys [ 0.296386 0.885039 -0.358971 -6459.334 ] [ 0.625396 -0.463918 -0.627423 -4238.155 ] 0 0.12296 0.11921
 ( 1589.055 531.134 376.022 ) ( 1591.647 527.310 373.529 ) ( 1592.891 531.899 375.595 ) mn_crys [ 0.974890 0.194459 -0.108511 -13106.609 ] [ 0.122038 -0.874139 -0.470092 3805.373 ] 0 0.12296 0.11921
 }
+}
+{
+"classname" "infodecal"
+"origin" "1584 512 383"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1575 511 383"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "trigger_multiple"
@@ -2804,6 +2954,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1936 256 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1930 258 1"
+"texture" "{MN_CRUST1"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -3222,6 +3382,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1936 767 160"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1942 767 149"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -3545,6 +3715,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1936 512 383"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1934 519 383"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "trigger_multiple"
 "target" "name_spire"
 "wait" "1"
@@ -3675,6 +3855,16 @@
 ( 2272.387 233.510 9.561 ) ( 2271.906 233.783 15.936 ) ( 2274.894 234.399 10.428 ) mn_crys_ore [ 0.896126 0.317892 0.309682 0.000 ] [ -0.313809 -0.039545 0.948662 0.000 ] 0 0.50000 0.50000
 ( 2274.894 234.399 10.428 ) ( 2271.906 233.783 15.936 ) ( 2275.212 237.031 11.323 ) mn_crys_ore [ 0.113744 0.940606 0.319879 0.000 ] [ -0.494234 -0.225733 0.839510 0.000 ] 0 0.50000 0.50000
 }
+}
+{
+"classname" "infodecal"
+"origin" "2288 256 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "2289 244 1"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "func_deposit"
@@ -3815,6 +4005,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2288 767 160"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2295 767 153"
+"texture" "{MN_CRUST1"
+}
+{
 "classname" "func_deposit"
 "yield" "3"
 "health" "120"
@@ -3953,6 +4153,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2288 512 383"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "2275 515 383"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "trigger_multiple"
 "target" "name_vein"
 "wait" "1"
@@ -4028,6 +4238,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2640 256 1"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "2627 251 1"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_deposit"
 "yield" "3"
 "health" "120"
@@ -4069,6 +4289,16 @@
 ( 2656.749 759.483 157.182 ) ( 2657.520 755.289 168.283 ) ( 2661.676 762.998 162.313 ) mn_crys_ore [ 0.620965 0.442957 0.646677 0.000 ] [ -0.272631 -0.651448 0.708016 0.000 ] 0 0.50000 0.50000
 ( 2661.676 762.998 162.313 ) ( 2657.520 755.289 168.283 ) ( 2659.693 763.546 169.977 ) mn_crys_ore [ -0.249894 0.069108 0.965804 0.000 ] [ -0.302966 -0.952947 -0.010202 0.000 ] 0 0.50000 0.50000
 }
+}
+{
+"classname" "infodecal"
+"origin" "2640 767 160"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "2653 767 147"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "func_deposit"
@@ -4133,6 +4363,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2640 512 383"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "2640 515 383"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "trigger_multiple"
 "target" "name_ore"
 "wait" "1"
@@ -4163,6 +4403,36 @@
 "classname" "light"
 "origin" "2640 384 300"
 "_light" "255 220 170 140"
+}
+{
+"classname" "infodecal"
+"origin" "352 -256 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "355 -243 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "378 -291 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "371 -296 1"
+"texture" "{MN_CRUST2"
+}
+{
+"classname" "infodecal"
+"origin" "326 -221 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "323 -223 1"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "func_detail"
@@ -4409,6 +4679,36 @@
 "classname" "light"
 "origin" "352 -256 300"
 "_light" "255 220 170 140"
+}
+{
+"classname" "infodecal"
+"origin" "1056 -256 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1045 -268 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1093 -318 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1088 -312 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1019 -194 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1013 -200 1"
+"texture" "{MN_CRUST2"
 }
 {
 "classname" "func_detail"
@@ -5566,6 +5866,56 @@
 "classname" "light"
 "origin" "1056 -256 300"
 "_light" "255 220 170 140"
+}
+{
+"classname" "infodecal"
+"origin" "1760 -256 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1746 -260 1"
+"texture" "{MN_CRUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1863 -356 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1851 -350 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1860 -153 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1854 -142 1"
+"texture" "{MN_CRUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1657 -156 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1661 -153 1"
+"texture" "{MN_CRUST2"
+}
+{
+"classname" "infodecal"
+"origin" "1660 -359 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1662 -347 1"
+"texture" "{MN_CRUST2"
 }
 {
 "classname" "func_detail"
@@ -8114,6 +8464,36 @@
 "_light" "255 220 170 140"
 }
 {
+"classname" "infodecal"
+"origin" "2464 -256 1"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "2461 -261 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2445 -325 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2439 -325 1"
+"texture" "{MN_CRUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2483 -187 1"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2473 -197 1"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "func_deposit"
 "yield" "3"
 "health" "120"
@@ -9255,6 +9635,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "352 -768 -63"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "363 -759 -63"
+"texture" "{MN_CRUST2"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -9544,6 +9934,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "288 -832 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "294 -842 -63"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -9814,6 +10214,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "416 -704 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "408 -706 -63"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "trigger_multiple"
 "target" "pool_plain"
 "wait" "1"
@@ -9996,6 +10406,16 @@
 ( 1064.776 -757.055 -58.905 ) ( 1067.871 -757.985 -58.511 ) ( 1064.155 -759.152 -57.774 ) mn_crys_live [ -0.252322 -0.851728 0.459232 -4506.358 ] [ 0.967229 -0.235887 0.093942 -11363.504 ] 0 0.07692 0.10538
 ( 1064.155 -759.152 -57.774 ) ( 1067.871 -757.985 -58.511 ) ( 1065.427 -761.212 -58.217 ) mn_crys_live [ 0.516549 -0.837123 -0.180006 -15479.422 ] [ 0.828363 0.541776 -0.142453 -4499.931 ] 0 0.07692 0.10538
 }
+}
+{
+"classname" "infodecal"
+"origin" "1056 -768 -63"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1060 -767 -63"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "func_illusionary"
@@ -10266,6 +10686,16 @@
 ( 974.992 -854.824 -55.777 ) ( 978.528 -850.394 -51.420 ) ( 978.504 -855.924 -55.912 ) mn_crys_live [ 0.953663 -0.298649 -0.036538 -10314.757 ] [ 0.251439 0.724375 0.641918 3510.337 ] 0 0.11509 0.11815
 ( 978.504 -855.924 -55.912 ) ( 978.528 -850.394 -51.420 ) ( 981.204 -853.435 -56.197 ) mn_crys_live [ 0.732967 0.675832 -0.077525 -1211.227 ] [ -0.395272 0.515871 0.760025 7420.017 ] 0 0.11509 0.11815
 }
+}
+{
+"classname" "infodecal"
+"origin" "992 -832 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "983 -825 -63"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "func_illusionary"
@@ -10576,6 +11006,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1120 -704 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1129 -713 -63"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "trigger_multiple"
 "target" "pool_glint"
 "wait" "1"
@@ -10777,6 +11217,16 @@
 ( 1761.709 -754.938 -48.430 ) ( 1760.531 -752.507 -46.851 ) ( 1762.017 -752.046 -49.508 ) mn_crys_live [ 0.099010 0.932377 -0.347665 5321.594 ] [ -0.497289 0.348987 0.794300 7001.290 ] 0 0.09691 0.17053
 ( 1762.017 -752.046 -49.508 ) ( 1760.531 -752.507 -46.851 ) ( 1759.499 -750.382 -50.223 ) mn_crys_live [ -0.811798 0.536527 -0.230483 18869.675 ] [ -0.393705 -0.211396 0.894599 3474.005 ] 0 0.09691 0.17053
 }
+}
+{
+"classname" "infodecal"
+"origin" "1760 -768 -63"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "1760 -762 -63"
+"texture" "{MN_CRUST1"
 }
 {
 "classname" "func_illusionary"
@@ -11068,6 +11518,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "1696 -832 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1688 -835 -63"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -11336,6 +11796,16 @@
 ( 1790.915 -704.301 -62.875 ) ( 1791.057 -703.632 -59.913 ) ( 1792.781 -705.375 -61.840 ) mn_crys_live [ 0.781060 -0.449627 0.433338 -22554.450 ] [ -0.251103 0.409225 0.877201 9342.722 ] 0 0.07464 0.08538
 ( 1792.781 -705.375 -61.840 ) ( 1791.057 -703.632 -59.913 ) ( 1794.136 -704.175 -60.282 ) mn_crys_live [ 0.567473 0.502437 0.652328 -8341.506 ] [ -0.821319 0.401582 0.405175 20909.203 ] 0 0.07464 0.08538
 }
+}
+{
+"classname" "infodecal"
+"origin" "1824 -704 -63"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "1824 -711 -63"
+"texture" "{MN_CRUST3"
 }
 {
 "classname" "trigger_multiple"
@@ -11753,6 +12223,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2464 -768 -127"
+"texture" "{MN_RUST2"
+}
+{
+"classname" "infodecal"
+"origin" "2476 -771 -127"
+"texture" "{MN_CRUST1"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -12061,6 +12541,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2384 -832 -127"
+"texture" "{MN_RUST3"
+}
+{
+"classname" "infodecal"
+"origin" "2389 -842 -127"
+"texture" "{MN_CRUST3"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -12198,6 +12688,16 @@
 }
 }
 {
+"classname" "infodecal"
+"origin" "2337 -720 -96"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2337 -713 -100"
+"texture" "{MN_CRUST1"
+}
+{
 "classname" "func_illusionary"
 "zhlt_noclip" "1"
 {
@@ -12333,6 +12833,16 @@
 ( 2577.054 -777.299 -53.617 ) ( 2575.921 -775.355 -49.686 ) ( 2575.365 -779.400 -52.045 ) mn_crys [ -0.541169 -0.673179 0.503950 9276.011 ] [ -0.100732 0.646869 0.755919 3743.034 ] 0 0.09752 0.21762
 ( 2575.365 -779.400 -52.045 ) ( 2575.921 -775.355 -49.686 ) ( 2575.521 -779.511 -48.930 ) mn_crys [ 0.049924 -0.035677 0.998116 -1070.859 ] [ 0.106939 0.993808 0.030174 2357.549 ] 0 0.09752 0.21762
 }
+}
+{
+"classname" "infodecal"
+"origin" "2591 -800 -48"
+"texture" "{MN_RUST1"
+}
+{
+"classname" "infodecal"
+"origin" "2591 -805 -53"
+"texture" "{MN_CRUST2"
 }
 {
 "classname" "trigger_multiple"

@@ -64,7 +64,7 @@ order, the pillars last.
     `crystaltest` rebuilt with every configuration. Then grilled: water and crystal tied together
     ([the grill](MINES2_ag.md#water-and-crystal--grilled-2026-12-07)), built in these slices, each
     judged on `crystaltest` before the next. A, done
-36. The stain: the mod's own `decals.wad`, derived stain variants, one or two under every crystal. A, M
+36. The stain: the mod's own `decals.wad`, derived stain variants, one or two under every crystal. Built on `crystaltest` 2026-12-07 (`decalpack.py`; the greybox `crystals` and `deposit` lines lay them, `stain=0` to leave one out): an amber bloom and a mottled sheen in the crystal's own colours; "good enough, pass". Into mines2 with 42. A, done
 37. Collision by size: crystals 32 and longer solid, one `func_wall` per cluster; the small walk-through. A, M
 38. The ore reworked: rooted, no boulders; the props' family, bigger and brighter; one entity per
     crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. A, M
