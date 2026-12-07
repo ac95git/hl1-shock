@@ -58,7 +58,7 @@ order, the pillars last.
     blast killed one inside `FACE`), `RAMP_2` off the crystal rock, a lamp over the pump room, a lamp
     at C's raise foot seen through the mesh, a work lamp at E's face, the Crew's assert silenced. A, walk
 28. The water: the sump and the mouth's pool rendered as flat sheets. Fixed 2026-12-07: the ripple stretched in the three waters, the plain and glinting water translucent; walked, "looks better". S, done
-29. The crystal props: the clusters read as planks. S, M
+29. The crystal props: the clusters read as planks. Fixed 2026-12-07: a `wallcluster` preset (a druse: one root, opening wide, lengths varied, leaning) on every wall and roof cluster; floors keep the cluster. Walked: "looks good". S, done
 30. The mouth: a plain box; crust, a pool with depth, crystal out of the walls. S, M
 31. The net looks good but doesn't tell its story: that it holds the rock up. A, G
 32. The vein cracks have potential, but the brush they were painted with shows its pixels. A, M
