@@ -5,7 +5,7 @@ the blast that opens the face and the chamber where the Sample is taken. The min
 of the crystal network, so the Xen grows toward the face. Generated from `maps/mines2.rooms.txt` over
 five passes and walked whole on 2026-12-03: the seam, the lamps, both lessons, the −192 level and the
 chamber worked, and the quake, the blackout and the change to `dark1` all fire. Andrei: "the tone feels
-kind of Quake 2, which is not a bad thing." The walk redesigned the blast and reopened the supports.
+kind of Quake 2, which is not a bad thing." The walk redesigned the blast and reopened the supports. Reworked on 2026-12-07 (demo phase 1, the third layout): the chamber, the Sample and the collapse moved to a map of their own, and `mines2` now ends at the gallery's mouth.
 
 ## Action points
 
@@ -15,7 +15,7 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 
 **The blast**
 
-1. Grill the face's layout and scene: the crew's marks, where they run, the safe spot, the gas's extent. The walk left blood on the floor after the blast: check whether a crew member was killed. A, G
+1. Grill the face's layout and scene: the crew's marks, where they run, the safe spot, the gas's extent. The blast killed a crew member standing in `FACE` (seen on the walk of 2026-12-07); they now stand back up `LEG_4`. A, G
 2. A wall-mounted satchel: placed like the tripmine, fired by the satchel's remote, firing a target on placement. A, code, M
 3. The crew's lines: before (the radius, the risks), on placement (the run), after (too large, the gas). A, S
 4. The crew's scripts: talk, then run to their marks when the charge is placed. A, M
@@ -40,13 +40,31 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 **The whole map**
 
 16. Grill the supports again: steel that keeps its own shape, not the rock's. A, G
-17. The tunnels' complexity: the plan grilled 2026-12-04 (bends, a `drift` line); the bend test map built and walked ("perfection"); how each was dug settled on the blast test map 2026-12-05; the changes in section grilled 2026-12-06 (niches, overbreak, the ditch); next build those three on a test map, then the spec reworked (lay-bys placed there). A, G
+17. The tunnels' complexity: the plan grilled 2026-12-04 (bends, a `drift` line); the bend test map built and walked ("perfection"); how each was dug settled on the blast test map 2026-12-05; the changes in section grilled 2026-12-06 (niches, overbreak, the ditch); next build those three on a test map, then the spec reworked (lay-bys placed there). The third layout was generated on 2026-12-07 with WF as the one wandering drift: two more would go over the leaf budget. A, G
 23. Grill the props met along the way, for the whole map: machines, tools, chairs, made or generated into `prefabs.map`. A, G
 18. The walls fixed: what is wrong with them, in Andrei's words, first. A, ask
 19. Lamps where the walk went dark. S, S
 20. The pump room: a lamp, and the sump's amber glint. S, S
 21. Transition textures between the rock and `XENO_14`. S, M
 22. The inventory showed one Shard stack apart after an empty cell: check for a grid bug. S, check, S
+24. Walk the third layout (2026-12-07). Walked the same day; its work is below. A, done
+25. The pump room's Record, the pumping log (`records.txt` id 12): drafted and placed by the pump on 2026-12-07; judge the text in the walk. S, walk
+26. Bends on the haulage: the generator's drift needs side openings first, and the leaf budget room (8,058 of 8,192). S, code
+
+**From the walk of 2026-12-07** — the quick fixes first (27), then one subject at a time, in this
+order, the pillars last.
+
+27. Quick fixes, regenerated and compiled 2026-12-07, unwalked: the crew moved back up `LEG_4` (the
+    blast killed one inside `FACE`), `RAMP_2` off the crystal rock, a lamp over the pump room, a lamp
+    at C's raise foot seen through the mesh, a work lamp at E's face, the Crew's assert silenced. A, walk
+28. The water: the sump and the mouth's pool render as flat sheets. S, M
+29. The crystal props: the clusters read as planks. S, M
+30. The mouth: a plain box; crust, a pool with depth, crystal out of the walls. S, M
+31. The net looks good but doesn't tell its story: that it holds the rock up. A, G
+32. The vein cracks have potential, but the brush they were painted with shows its pixels. A, M
+33. WF's wander can't be seen in the dark. S, S
+34. B's gate reads as a store door. S, S
+35. Grill the steel pillars alone: they are pass-through. A, G
 
 **Also open**
 
@@ -69,14 +87,16 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 - The Sample is a pure crystal cut free on a secret mission from above; the crew think the face is an ordinary one. The Heart is the source, under the mines.
 - Gates, all hard: the face is rock until the blast; taking the Sample shuts the way back.
 - At least five minutes of play; no enemies; Shards come from the deposits.
-- Five side roads: A the second working drift (lesson 2), B the old drift, caved in, C the ventilation raise behind mesh, D the pump room's flooded sump, E a new heading with a parked jumbo.
+- Five side roads (2026-12-07): WF lesson 1, a b-tier deposit on a dry seam with a miner; A lesson 2, an a-tier deposit on a wet seam with a glinting puddle, the drip and the crew; B locked behind a gate, kept for `dark1`; C the raise behind mesh, climbing to a miner's stash; D the pumps over a drift drained to below the old water line; E a drilled heading. The jumbo went to `mines1`.
+- The face is the only way on. The gallery, the geode and the collapse are a map of their own, split at the gallery's entrance; `mines2` ends at the mouth past the breach.
+- The water rules from `seamtest`: crystal grows only where the water reached, the old water line is the crust ending on the wall, and the water goes by the tier (dry b, glinting a, glowing s).
 - The haulage way is flat-topped, 224 × 176; side roads arched, 128–160 wide; ramps are real slopes.
 - Built supports, not rock pillars, and steel only where the rock needs it: mouths, junctions and faults.
 - Track down the haulage's centre at gauge 36; no working train, the wagons are props.
 - Modern era throughout, with one old line, a severed stub into B.
 - Everything points to the face; in the chamber, everything points to the Sample.
 - Amber is the crystal; green is kept for teleportation.
-- Every xenified zone takes `XENO_14`; the crystal is the skeleton and the flesh grows on it.
+- No Xen before the swap (2026-12-07): the walls are rock and crystal veins only, no Xen texture or flora; the swap brings them in `dark1`. (Was: every xenified zone takes `XENO_14`.)
 - Only meaningful crystal glows: the mineable ore and the spires, not the props.
 - No `xen_tree`: it attacks, and the map has no enemies.
 - A spent deposit keeps its boulder; deposit zones come in tiers by how far the crystal has reached.

@@ -374,6 +374,7 @@ public:
 	CUSTOM_SCHEDULES;
 
 protected:
+	void PlaySentence(const char* pszSentence, float duration, float volume, float attenuation) override;
 	void PlaySentenceCore(const char* pszSentence, float duration, float volume, float attenuation) override;
 
 	// What each kind supplies.
@@ -601,6 +602,17 @@ float CCrew::SayLine(int iLine, bool bPrint, CBaseEntity* pListener)
 	Talk(duration);
 	SetBits(m_bitsSaid, bit_saidHelloPlayer);
 	return duration;
+}
+
+// The Crew's groups are null by design (TalkInit), and the base reaches for
+// them anyway (hello, stare, wound, answer...).  Silence, not the base's
+// assert, which a debug build prints on screen every time.
+void CCrew::PlaySentence(const char* pszSentence, float duration, float volume, float attenuation)
+{
+	if (!pszSentence)
+		return;
+
+	CTalkMonster::PlaySentence(pszSentence, duration, volume, attenuation);
 }
 
 // The base's unprompted speech (hello, stare, idle) arrives here as one of

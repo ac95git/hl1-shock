@@ -67,6 +67,30 @@ sets with lagging. Dark painted steel matching the mines1 trusses; bare worn met
 Andrei's own PNGs of the three names sit in `E:\Projects\hl-materials\textures\wad\` (which then wins over
 `generated\`: delete the derived ones, since wadpack refuses a name in both) and the WAD is repacked.
 
+## Water and seams
+
+### Scope
+
+The water-and-crystal set walked on `seamtest` on 2026-12-07 and used in `mines2`: `{mn_seam_dry`,
+`{mn_seam_wet`, `mn_crustwall`, `mn_ditchbed`, `!mn_water`, `!mn_watglint`, `!mn_watglow` (and
+`{mn_tideline`, unused since the crust wall replaced it), and a drip sprite for the wet seams.
+
+### Current stand-in
+
+Placeholders derived by `hl-tools/map/themetex.py` (`derive_water`) into the generated tier: the seams are
+a noise crack on blue, the crust is the rock mottled pale and rust, the waters are liquids.wad's
+`!WATER1` recoloured. No drip sprite: `ambience/drips.wav` alone.
+
+### What's wrong with it
+
+Andrei, on the walk: it "somewhat delivers". The crust ending on the wall carries the old water line;
+the seams read as stripes more than as wet or dry rock, and nothing is seen to drip.
+
+### Done when
+
+Andrei's painted PNGs replace each slot under `textures\wad\`, and a drip falls from a wet seam where the
+sound plays.
+
 ## ~~The Pulse — Shield sprite~~ — CLOSED 2026-09-20, by deletion
 
 **Resolved by removing the thing that needed the art.** The houndeye's `sprites/shockwave.spr` rings

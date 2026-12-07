@@ -20,7 +20,8 @@ Seven maps, set map by map in grill 3 (below). Names other than the mines are op
 | 1 | The ride | The man-riding train on level −1, from the dormitories to station X; no gameplay | not built |
 | 2 | Station X | The hub: Records, the suit, the lift down. At the end: the workshop, then cornered | not built |
 | 3 | `mines1` (−12) | The tools (pickaxe, satchels), a few miners, the machines | regenerated, unwalked |
-| 4 | `mines2` | The side roads, the face, the blast, the gallery, the geode, the strikes | built; rework pending |
+| 4 | `mines2` | The side roads, the face, the blast, the gallery's mouth | third layout built and walked 2026-12-07; its queue in MINES2.md |
+| 4b | The gallery (name open) | The Naica gallery, the crack, the geode, the climb, the strikes, the dark | not built |
 | 5 | `dark1` | Wakes in Xen; the ruins of `mines2`; the friend; through B | stub |
 | 6 | `dark2` | Old mine and Xen patches; the guards' station retaken; the silenced pistol, the Dash | not built |
 | 7 | The final road | The climb through the void, island to island, gathering purple crystal | not built |
@@ -275,11 +276,15 @@ playing order. SCRIPT.md (local) holds the same run with its beats.
    - The player picks up **the pickaxe and the satchels** and talks with a few miners.
    - **The jumbo and all the machines** stand here, where mining starts (moved from `mines2`'s E).
    - The friend goes down with the player.
-4. **`mines2`.**
+4. **`mines2`.** Reworked on 2026-12-07 ([MINES2.md](../maps/mines2/MINES2.md)): it ends at the gallery's mouth
+   past the breach. **The gallery and the geode are a map of their own**, split at the gallery's entrance,
+   so the whole crystal body that swaps is one map (the plane and leaf budgets). No Xen in `mines2` before the swap.
    - **The side roads:**
-     - **A:** wet seams, rich deposits, mining with the crew;
+     - **WF:** lesson 1, a b-tier deposit on a dry seam, with a miner (WF and A swapped tiers);
+     - **A:** lesson 2, wet seams, the a-tier deposit, mining with the crew;
      - **B:** fenced and locked, not visitable in the morning, kept for `dark1`;
-     - **C:** the ventilation raise, which leads to a secret of its own;
+     - **C:** the ventilation raise, which leads to a secret of its own: a miner's stash. The surveyor's
+       niche goes to `mines1`;
      - **D:** the pumps that drained the hollows, explained in Records;
      - **E:** a drilled heading, no jumbo (the face= decals), a deposit, a Record.
    - **The face is the only way** (the story gate, an exception to the two-ways rule).

@@ -141,6 +141,23 @@ log_dry_bench_note
 	Back by the end of shift.
 }
 
+log_pump_sump
+{
+	id        12
+	category  Log
+	title     Pumping Log, South Drift
+	source    Clipboard, pump room
+	body
+	Day 4. South drift down to the second ring. The water leaves a white
+	crust on the walls. It hardens overnight and will not scrape off.
+
+	Day 6. Strainers clogged again. Amber grit, fine as sand, and it
+	catches the lamp. Sent a jar up. Nobody sent it back.
+
+	Day 9. Ordered to stop at the second ring and leave the rest
+	standing. No reason given.
+}
+
 log_after_the_alarm
 {
 	id        5

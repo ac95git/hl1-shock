@@ -15,6 +15,7 @@ One line per open entry; the entry of the same name in the detail file has the b
 - Mine lamps: paint `mn_lamp` and `mn_lamp_dead`; point `LENS`/`DEADLENS` in `greybox.py` and the `light_surface` at them.
 - Barrier: a texture of Andrei's that reads as the Shield's own material.
 - mines2's node: a Sample model and Icon, a layered hum with a loop cue, a hard stop when the beams break.
+- Water and seams: a drip sprite for the wet seams, and Andrei's own seam, crust and water textures in place of `themetex.py`'s placeholders.
 
 **Sounds**
 - Pulse: a set of its own — rising discharge, a deflect with at least three variants, a quiet recharge, a distinct denied.

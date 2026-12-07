@@ -424,6 +424,30 @@ Five changes were put up (Q10). Three are taken here, one goes to the spec rewor
 follows. After that: build the niches, overbreak and the ditch on a test map; the supports
 (action 16); the props (action 23); the spec reworked.
 
+## The walk of 2026-12-07
+
+The third layout, recorded as `2026-12-07 12-44.mkv` (2:46, repo root, untracked). Read by the
+agent at 2 s a frame; Andrei's notes and verdicts in quotes.
+
+| When | Where | Seen | Call |
+| --- | --- | --- | --- |
+| 0:00 | HAUL_1 | Track, steel, cable, lamps read well | keep |
+| 0:04 | B_MOUTH | The gate is a plain steel double door with spill against it: a store door | action 34 |
+| 0:09–0:20 | PUMP | Near black: one lamp at the pump for a 450 × 510 room; the pump an unlit box; the sump's `!mn_water` a flat tan sheet; the clipboard just visible | lamp added (`-2080 -600 200`); water is action 28 |
+| 0:22 | haulage, by the steel | The mesh under the roof. "Looks good but doesn't deliver the story that it keeps rocks from falling." The bolt plates float off the jittered rock (1:07) | action 31 |
+| 0:30–0:44 | WF | Reads as a straight dark tube, the wander unseen; the miner, the b deposit and his line work | action 33 |
+| 0:57 | VENTWAY | "ventway??": a chain-link onto black; nothing says it breaks or what is behind | lamp at the raise foot (`-448 -600 40 wall=-y`) |
+| 1:08 | RAMP_2 | "Glowing walls, a bit misplaced": `rock=-0mn_crysrock` on a ramp with no deposit | rock removed |
+| 1:13 | LEG_3 | `-0mn_vein1`: "potential, but the brush they've been painted with is obvious as pixels can be seen" | action 32 |
+| 1:21–1:36 | E_WAY / E_FACE | Black past the mouth lamp; the drilled face only by flashlight. Andrei: a work lamp | lamp `1360 -1000 -40 wall=+y`. A cable to the face cost the leaf budget (8224 > 8192) and was reverted |
+| 1:42–2:02 | A_WAY / A_FACE | The best beat: lit face, the crew, mining, Shards. The miner says "Don't go up the old drift": action 10 still wants it at B's mouth. The puddle's glint not seen | keep |
+| 2:18 | LEG_4 | `crystals cluster` props read as flat parallel slabs, planks | action 29 |
+| 2:24–2:28 | FACE | The face a flat grey square; after the satchel a crew member lies dead in the rubble, blood on the wall | crew moved to `1680 -2250` / `1640 -2100`, ~600 from the charge (satchel radius 375) |
+| 2:30–2:44 | MOUTH | A plain box; the `!mn_watglow` pool a flat orange sheet you can swim into; crystals stand on it like a fence | actions 28–30 |
+| all | Crew | `ASSERT FAILED: pszSentence != nullptr (subs.cpp@445)` on screen whenever one speaks: the base plays the Crew's null groups | `CCrew::PlaySentence` returns on null |
+
+Andrei: "the steel pillars are pass through" — a grill on the pillars alone, last in the queue (action 35).
+
 ## Open
 
 - **The Sample was grilled 2026-12-06** in [DEMO_ag.md](../../design/DEMO_ag.md#the-sample--grilled-2026-12-06):
