@@ -15,8 +15,12 @@ nothing. Companion to [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) for 2D.
 - Export an animation from Blender through Source Tools — untried; the tier's `anims/` folder waits for it.
 
 **Agent's lane**
-- `v_pickaxe.py`'s miner's pick: built and compiled in `models\agent\v_pickaxe\build\`, not installed,
-  not judged. The hand-made third cut still ships.
+- `v_pickaxe.py`'s miner's pick: set aside 2026-12-07. Andrei adapts his own third cut instead (a
+  fourth cut in the hand-made tier), for its scythe sweep and its dents.
+- The HEV suit, built live in `models\agent\suit\live\` (2026-12-07): stage 1 blocked out on Barney's rig
+  after the Blue Shift picture, compiled to `build\suit.mdl` with the worker's and Barney's sequences
+  ("the animations mapped well"); untextured, not installed. Next: a polishing session (5,878 tris against
+  ~3,500, then textures). Decisions and state: its `live\SUIT_NOTES.md`.
 
 **Open in the pipeline** (detail in [Not yet covered](MODEL_WORKFLOW_ag.md#not-yet-covered))
 - Retargeting onto a rig with different rest values, blending two stock sequences, anything organic:
@@ -60,5 +64,8 @@ nothing. Companion to [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) for 2D.
 - Review renders the stock model the same way first; if it does not look like the game, the camera is
   wrong, not the model.
 - Which glove skin shows on a viewmodel is the player's Suit Variant.
+- **Other games' models are reference only: measured and studied, never shipped**, mesh, texture or
+  animation, reshaped or not, because the mod is to be released (2026-12-07). HL2 and Black Mesa are
+  references; stock Half-Life content is the mod's base and exempt.
 
 Detail for agents and the workflow: [MODEL_WORKFLOW_ag.md](MODEL_WORKFLOW_ag.md).
