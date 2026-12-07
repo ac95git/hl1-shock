@@ -15,8 +15,9 @@ nothing. Companion to [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) for 2D.
 - Export an animation from Blender through Source Tools — untried; the tier's `anims/` folder waits for it.
 
 **Agent's lane**
-- `v_pickaxe.py`'s miner's pick: set aside 2026-12-07. Andrei adapts his own third cut instead (a
-  fourth cut in the hand-made tier), for its scythe sweep and its dents.
+- `v_pickaxe.py`'s miner's pick: set aside 2026-12-07. Andrei adapted his own third cut instead.
+  The fourth cut's shape is done (2026-12-08), with a 5–10% risk of small corrections that the
+  textures will settle; next are the textures (BRIEF.md, *Next session*).
 - The HEV suit, built live in `models\agent\suit\live\` (2026-12-07): stage 1 blocked out on Barney's rig
   after the Blue Shift picture, compiled to `build\suit.mdl` with the worker's and Barney's sequences
   ("the animations mapped well"); untextured, not installed. Next: a polishing session (5,878 tris against
