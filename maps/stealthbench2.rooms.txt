@@ -1,0 +1,28 @@
+# stealthbench2 -- the far side of stealthbench's SEAM, for the level-change reset (5g); grill of
+# 2026-12-08 (docs/maps/stealthbench/). SEAM and S3 are stealthbench's, at the same coordinates: change
+# one, change both. No grunts of its own: the two in stealthbench's SEAM arrive through the
+# transition volume. S3 ends dead where stealthbench's goes on to the hub. The button back is where
+# stealthbench's button is, so the player arrives beside it either way.
+
+map stealthbench2
+message stealthbench2 -- the far side of the seam
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief The far side of stealthbench's seam: check what the carried grunts kept, then go back.
+entrance stealthbench, through the SEAM room's button.
+exit stealthbench, through the same button.
+
+room S3 416 -1024 0 480 -576 128
+room SEAM 0 -1408 0 512 -1024 160
+light 448 -640 100 255 255 255 60
+light 256 -1216 140 255 255 255 120
+
+point info_player_start 448 -672 36 angles="0 270 0"
+
+point info_landmark 256 -1216 16 targetname=lm_bench
+brushent trigger_transition 0 -1408 0 512 -1024 160 tex=AAATRIGGER targetname=lm_bench
+brushent trigger_changelevel 432 -720 96 464 -704 112 tex=AAATRIGGER targetname=cl_bench map=stealthbench landmark=lm_bench spawnflags=2
+brushent func_button 472 -816 48 480 -784 80 tex=+0BUTTON1 target=cl_bench spawnflags=1 wait=2 prompt_title="To stealthbench"

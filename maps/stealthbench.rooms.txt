@@ -1,0 +1,258 @@
+# stealthbench -- the stealth tuning bench, from the grill of 2026-12-08 (docs/maps/stealthbench/).
+# Four bays off one hub, each isolating part of the perception model (docs/monsters/PERCEPTION_ag.md,
+# part 2) so its cvars can be tuned under debug_schedule 1. Grunts throughout; the guards are tuned
+# here once they exist. Reset by quicksave/quickload: Suspicion is saved. Thrown away once tuned.
+#
+#   HUB    lit; the start, the loadout, 30 Skill Points, 3 Reset Tokens, the suit, the Night Vision
+#          Module. A dog-leg to each bay so no bay sees another.
+#   LANES  (east) three walled lanes, 2112 long, lit (300) / dim (80) / dark (no light): a grunt at
+#          the far end of each facing down it, yellow floor marks at 256 512 1024 1536 2048 from him.
+#          Light varies between lanes, distance along one, stance is the player's. No nodes.
+#   SEARCH (north) the POST (leader and a member), a U of corridor with nodes to the ALCOVE (the
+#          sentry, facing away from the dark way in behind him), a second door into the POST.
+#   CAPT   (west) a dim room, two rows of waist-high crates, a pillar by the corner entrance so only
+#          the member across from it (M1) can see the door; the leader centre-back. Nodes throughout.
+#   SEAM   (south) two grunts in a transition volume; a button in the dark corridor fires a use-only
+#          changelevel to stealthbench2, which has the same room and a button back. Verifies 5g.
+
+map stealthbench
+message stealthbench -- the stealth tuning bench
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0mn_floor
+ceil -0TNNL_RCK1
+
+brief Tune the stealth numbers one variable at a time: light and distance, the Search round corners,
+  the captain's notice lift and dissolution, the level-change reset (5g).
+entrance None: a test map, `map stealthbench`.
+exit stealthbench2, through the SEAM room's button; and back.
+
+# ---------------------------------------------------------------------------
+# HUB
+room HUB -256 -256 0 256 256 160
+point info_player_start 0 -128 36 angles="0 90 0"
+light 0 0 140 255 255 255 220
+
+# The loadout, along the south wall.
+pickup item_suit -192 -192 0
+pickup item_nightvision -128 -192 0
+pickup weapon_crowbar -64 -192 0
+pickup weapon_9mmhandgun 64 -192 0
+pickup item_silencer 128 -192 0
+pickup weapon_9mmAR 192 -192 0
+pickup ammo_9mmclip 64 -128 0
+pickup ammo_9mmclip 96 -128 0
+pickup ammo_9mmclip 128 -128 0
+pickup ammo_9mmAR 160 -128 0
+pickup ammo_9mmAR 192 -128 0
+
+# 30 Skill Points in a 6 x 5 block in the north-east corner, 3 Reset Tokens beside them.
+pickup item_skillpoint 32 32 0
+pickup item_skillpoint 64 32 0
+pickup item_skillpoint 96 32 0
+pickup item_skillpoint 128 32 0
+pickup item_skillpoint 160 32 0
+pickup item_skillpoint 192 32 0
+pickup item_skillpoint 32 64 0
+pickup item_skillpoint 64 64 0
+pickup item_skillpoint 96 64 0
+pickup item_skillpoint 128 64 0
+pickup item_skillpoint 160 64 0
+pickup item_skillpoint 192 64 0
+pickup item_skillpoint 32 96 0
+pickup item_skillpoint 64 96 0
+pickup item_skillpoint 96 96 0
+pickup item_skillpoint 128 96 0
+pickup item_skillpoint 160 96 0
+pickup item_skillpoint 192 96 0
+pickup item_skillpoint 32 128 0
+pickup item_skillpoint 64 128 0
+pickup item_skillpoint 96 128 0
+pickup item_skillpoint 128 128 0
+pickup item_skillpoint 160 128 0
+pickup item_skillpoint 192 128 0
+pickup item_skillpoint 32 160 0
+pickup item_skillpoint 64 160 0
+pickup item_skillpoint 96 160 0
+pickup item_skillpoint 128 160 0
+pickup item_skillpoint 160 160 0
+pickup item_skillpoint 192 160 0
+pickup item_resettoken 128 208 0
+pickup item_resettoken 160 208 0
+pickup item_resettoken 192 208 0
+
+# ---------------------------------------------------------------------------
+# LANES (east). The foyer is past every grunt's 2048 sight range; the lanes start at x 1024.
+room E1 256 -32 0 448 32 128
+room E2 384 32 0 448 256 128
+room E3 448 192 0 768 256 128
+light 416 128 100 255 255 255 60
+room FOYER 768 -416 0 1024 416 160
+
+room LIT  1024  160 0 3136  352 160
+room DIM  1024  -96 0 3136   96 160
+room DARK 1024 -352 0 3136 -160 160
+
+# The lights start 128 into the lanes, so as little as possible spills round into the dark lane's mouth.
+light 1152 256 140 255 255 255 300
+light 1408 256 140 255 255 255 300
+light 1664 256 140 255 255 255 300
+light 1920 256 140 255 255 255 300
+light 2176 256 140 255 255 255 300
+light 2432 256 140 255 255 255 300
+light 2688 256 140 255 255 255 300
+light 2944 256 140 255 255 255 300
+light 1152 0 140 255 255 255 80
+light 1408 0 140 255 255 255 80
+light 1664 0 140 255 255 255 80
+light 1920 0 140 255 255 255 80
+light 2176 0 140 255 255 255 80
+light 2432 0 140 255 255 255 80
+light 2688 0 140 255 255 255 80
+light 2944 0 140 255 255 255 80
+
+encounter monster_human_grunt 3088 256 0 angles="0 180 0"
+encounter monster_human_grunt 3088 0 0 angles="0 180 0"
+encounter monster_human_grunt 3088 -256 0 angles="0 180 0"
+
+# The floor marks: 8 wide, centred 256 512 1024 1536 2048 from the grunts (x 3088).
+brushent func_illusionary 2828 160 0 2836 352 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2572 160 0 2580 352 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2060 160 0 2068 352 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1548 160 0 1556 352 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1036 160 0 1044 352 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2828 -96 0 2836 96 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2572 -96 0 2580 96 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2060 -96 0 2068 96 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1548 -96 0 1556 96 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1036 -96 0 1044 96 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2828 -352 0 2836 -160 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2572 -352 0 2580 -160 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 2060 -352 0 2068 -160 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1548 -352 0 1556 -160 1 tex=YELLOW zhlt_noclip=1
+brushent func_illusionary 1036 -352 0 1044 -160 1 tex=YELLOW zhlt_noclip=1
+
+# ---------------------------------------------------------------------------
+# SEARCH (north). Squad "post": the leader and a member in the POST, the sentry in the ALCOVE.
+# The dark way (unlit, 64 wide) comes up behind the sentry; the post way is the second door.
+room DW1 -32 256 0 32 640 128
+room DW2 -32 640 0 128 704 128
+room DW3 64 704 0 128 1152 128
+room ALCOVE -128 1152 0 128 1408 160
+room UC -64 1408 0 64 1664 128
+room UB -576 1664 0 64 1792 128
+room UA -576 1536 0 -448 1664 128
+room POST -768 1024 0 -256 1536 160
+room PW1 -224 256 0 -160 448 128
+room PW2 -448 384 0 -160 448 128
+room PW3 -448 448 0 -384 1024 128
+
+light -512 1280 140 255 255 255 150
+light -512 1600 100 255 255 255 60
+light -256 1728 100 255 255 255 60
+light 0 1536 100 255 255 255 60
+light 0 1280 140 255 255 255 80
+light -416 640 100 255 255 255 60
+
+# The leader faces east and the member north, so the post door (south) is behind both; the sentry
+# faces north, up the U, with the dark way behind him. All within the Disturbance's 512 of the sentry.
+encounter monster_human_grunt -448 1280 0 angles="0 0 0" netname=post spawnflags=32
+encounter monster_human_grunt -336 1376 0 angles="0 90 0" netname=post
+encounter monster_human_grunt 0 1296 0 angles="0 90 0" netname=post
+
+node -704 1088 16
+node -576 1088 16
+node -448 1088 16
+node -320 1088 16
+node -704 1216 16
+node -576 1216 16
+node -448 1216 16
+node -320 1216 16
+node -704 1344 16
+node -576 1344 16
+node -448 1344 16
+node -320 1344 16
+node -704 1472 16
+node -576 1472 16
+node -448 1472 16
+node -320 1472 16
+node -512 1600 16
+node -512 1728 16
+node -384 1728 16
+node -256 1728 16
+node -128 1728 16
+node 0 1728 16
+node 0 1600 16
+node 0 1472 16
+node -64 1216 16
+node 64 1216 16
+node 0 1344 16
+
+# ---------------------------------------------------------------------------
+# CAPT (west). Squad "capt". The door is in the south-east corner; the pillar beside it hides the
+# door from the leader and the two on the far wall, so only M1, north across from it, can see it.
+room W1 -512 -32 0 -256 32 128
+room W2 -576 -352 0 -512 32 128
+room W3 -768 -352 0 -576 -288 128
+room CAPT -1536 -384 0 -768 384 160
+light -416 0 100 255 255 255 60
+
+solid -960 -384 0 -896 -160 160
+# The crates: 48 high, hide a crouched player and not a standing one.
+solid -864 -160 0 -800 -96 48
+solid -1120 -320 0 -1056 -256 48
+solid -1120 -160 0 -1056 -96 48
+solid -1120 0 0 -1056 64 48
+solid -1120 160 0 -1056 224 48
+solid -1344 -320 0 -1280 -256 48
+solid -1344 -160 0 -1280 -96 48
+solid -1344 0 0 -1280 64 48
+solid -1344 160 0 -1280 224 48
+
+light -1152 -192 140 255 255 255 80
+light -1152 192 140 255 255 255 80
+light -864 192 140 255 255 255 80
+light -1408 0 140 255 255 255 80
+
+encounter monster_human_grunt -832 304 0 angles="0 270 0" netname=capt
+encounter monster_human_grunt -1408 0 0 angles="0 0 0" netname=capt spawnflags=32
+encounter monster_human_grunt -1472 -192 0 angles="0 0 0" netname=capt
+encounter monster_human_grunt -1472 192 0 angles="0 0 0" netname=capt
+
+node -1472 -320 16
+node -1472 -64 16
+node -1472 64 16
+node -1472 320 16
+node -1216 -320 16
+node -1216 -192 16
+node -1216 -64 16
+node -1216 64 16
+node -1216 192 16
+node -1216 320 16
+node -992 -64 16
+node -992 64 16
+node -992 192 16
+node -992 320 16
+node -832 -320 16
+node -832 -32 16
+node -832 64 16
+node -832 192 16
+
+# ---------------------------------------------------------------------------
+# SEAM (south). The same SEAM and S3 are in stealthbench2.rooms.txt: change one, change both.
+# The changelevel is use-only, fired by the button in S3, out of the grunts' sight: prime them
+# from the door, step back, press. The player arrives in stealthbench2 by the same button.
+room S1 -32 -512 0 32 -256 128
+room S2 -32 -576 0 480 -512 128
+room S3 416 -1024 0 480 -576 128
+room SEAM 0 -1408 0 512 -1024 160
+light 128 -544 100 255 255 255 60
+light 256 -1216 140 255 255 255 120
+
+encounter monster_human_grunt 96 -1152 0 angles="0 0 0"
+encounter monster_human_grunt 96 -1280 0 angles="0 0 0"
+
+point info_landmark 256 -1216 16 targetname=lm_bench
+brushent trigger_transition 0 -1408 0 512 -1024 160 tex=AAATRIGGER targetname=lm_bench
+brushent trigger_changelevel 432 -720 96 464 -704 112 tex=AAATRIGGER targetname=cl_bench map=stealthbench2 landmark=lm_bench spawnflags=2
+brushent func_button 472 -816 48 480 -784 80 tex=+0BUTTON1 target=cl_bench spawnflags=1 wait=2 prompt_title="To stealthbench2"
