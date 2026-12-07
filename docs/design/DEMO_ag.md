@@ -155,6 +155,8 @@ pure crystals as entangled pairs, teleportation as a swap.
   - Crystal grows from every surface of the hollow toward its centre (floor up, roof down, walls
     sideways), copying the seed's lattice by epitaxy. Everything grown there is tuned to the same twin.
   - A large enough offshoot seeds in turn, and that is how the front advances.
+  - **It grows fast** (the water-and-crystal grill, 2026-12-07, [MINES2_ag.md](../maps/mines2/MINES2_ag.md#water-and-crystal--grilled-2026-12-07)): in years, not ages, so the mine's own water (about 100 years of it) grows crystal too. In the maps every crystal sits on a stain, real water is kept to a few scenes, and only crystal still under water is living and gives light.
+  - **The gallery is climbed on beams,** Naica's: long, thick, near horizontal, out of a bed of blades. mines2's mouth is its opening shot.
 
   The real basis: geodes form from mineral water in hollows. Naica's crystals grew underwater for
   about 500,000 years and were exposed only when mine pumps lowered the water table.

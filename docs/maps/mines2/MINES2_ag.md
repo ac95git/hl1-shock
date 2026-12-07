@@ -450,6 +450,34 @@ Action 28, the water (2026-12-07): a turbulent surface is drawn fullbright, so t
 
 Andrei: "the steel pillars are pass through" — a grill on the pillars alone, last in the queue (action 35).
 
+## Water and crystal — grilled 2026-12-07
+
+Andrei, after `crystaltest` was rebuilt: the water texture and most crystals look good, but the way
+they are tied together in the maps does not sell; the pools are rectangles, crystals grow on dry rock
+as well as in water, and drawing water everywhere crystal goes limits placement. 15 questions.
+
+**Before the grill, the same day:** the shelf (boxes of crystal along the waterline) was tried and
+dropped: it clipped, and boxes read as trim. Living crystal (`mn_crys_live`, under water) became a
+texlight (`light_surface _tex=mn_crys_live`, 60). The `water=Z` option on greybox's `crystals` line
+cuts each brush at the surface: living below, dead (the preset's texture) above.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | How fast does the crystal grow? | Fast, years to decades: the Heart's code, not chemistry (DEMO_ag "The Sample"). The mine is about 100 years old ("somewhat", confirmed by the questions after) |
+| 2 | Which way does the water move? | Downhill to the face. The mouth's pool does not stay: the mouth is the gallery's start, big crystals climbed to the geode (Naica's beams). Pools as such disliked: water everywhere limits crystal placement |
+| 3 | What says "water made this" with no water in sight? | A stain under every crystal and deposit; real water only in a few chosen scenes; crystal is living (glowing) only there |
+| 4 | The thread down the map | The haulage ditch: dry (`mn_ditchbed`) at 0 to -64, a trickle with a glint at -128, running and glowing at -192 with living crystal in it. No rising main; the pump log says it in words |
+| 5 | What the stain is | A decal: the mod's own `decals.wad` (valve's plus ours; the engine reads the mod's copy), three or four derived stain variants 64-128 across, one or two under each cluster's root, sized to it, turned at random. A patch brush would float and sink like the shelf |
+| 6 | What sets how much crystal | Depth, toward the face. Age only at B (overgrown as far as its lamp shows, seen through the gate: a teaser for dark1) and E (bare, drilled last month) |
+| 7 | The water's shapes | Man-made water straight-edged: the ditch, D's sump (crystal lining a concrete pit). Natural water irregular: one convex brush of 6-8 uneven sides from a centre, size and seed, shallow, the stain at its edge: A's puddle |
+| 8 | The ore's shape | The props' family: long, six-sided, pointed, faceted; 40-72 long, `thick` 0.15-0.2; brightest (`mn_crys_ore`) and giving light. b 1-2 short, a 3-4 mid, s 5+ long |
+| 9 | What the ore grows from | Rooted (greybox `rooted=1`), no boulders. Stumps (the lowest few units, thinner than the crystal, hidden in it until it breaks, dull) left occasionally. Andrei: digging must feel good: only the crystal hit breaks (one entity per crystal: check the edict budget); the pickaxe picks what is at the crosshair before a nearer target off it (code review of its hit selection) |
+| 10 | Yield | Per crystal, by size: 1-3 Shards |
+| 11 | mines2's mouth | The gallery's opening shot: two or three beams near horizontal across the space, clusters at their feet, the first jump from the breach's lip made in mines2, the change level beyond; the ditch's glowing water runs out over the lip |
+| 12 | Which crystals block | Andrei: none do today, the player walks through. Crystals 32 and longer solid, as entities (one `func_wall` per cluster's solid crystals, the deposit entity for ore), never world brushes (the leaf budget); shards, tufts and crust walk-through |
+| 13 | The beam (Andrei's Naica photo: the long beam rising from the bed) | A new preset: 384-768 long, 48-80 wide, flattened (narrow 0.5-0.7 of wide) with the broad face up, a blunt angled end, 10-35 degrees off horizontal, out of a bed; faceted, the gradient along its length; solid. Jumps at Half-Life's distances: about 128 across running, 48 up |
+| 14 | The bed | A new preset, `blade`: flat four-sided plates (narrow 0.15-0.3 of wide), 24-96 long, a short angled tip, 10-16 in a patch about 96 across, spread about 60 degrees; at beams' roots, the gallery's floor and roof, the mouth's walls. Collision by the rule: a bed is rough, mostly jumped over |
+| 15 | Order | The stain; collision; the ore (with the pickaxe's targeting); `beam` and `blade` with a climbable row; the water scenes; then mines2. Each slice judged on `crystaltest` first |
 ## Open
 
 - **The Sample was grilled 2026-12-06** in [DEMO_ag.md](../../design/DEMO_ag.md#the-sample--grilled-2026-12-06):

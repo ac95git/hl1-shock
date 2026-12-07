@@ -240,10 +240,10 @@ point monster_miner -1140 -1510 -124 angles="0 150 0" targetname=a_miner2
 # The crew stand back up LEG_4, ~600 from the face (walk of 2026-12-07: inside FACE the satchel
 # killed one). Their marks and the safe spot are for the blast's grill.
 # ---------------------------------------------------------------------------
-point monster_miner 1680 -2250 -188 angles="0 0 0" targetname=crew_foreman
-point monster_miner 1640 -2100 -188 angles="0 0 0"
+point monster_miner 1680 -2222 -188 angles="0 0 0" targetname=crew_foreman
+point monster_miner 1640 -2128 -188 angles="0 0 0"
 brushent trigger_once 2016 -2288 -192 2048 -2064 -16 tex=AAATRIGGER target=foreman_line
-point scripted_sentence 1680 -2250 -100 targetname=foreman_line entity=crew_foreman sentence=BA_OK duration=2 attenuation=1
+point scripted_sentence 1680 -2222 -100 targetname=foreman_line entity=crew_foreman sentence=BA_OK duration=2 attenuation=1
 # Stand-in: the satchels come from mines1's explosives room; here so mines2 plays on its own.
 pickup weapon_satchel 2112 -2240 -188
 pickup weapon_satchel 2112 -2112 -188
@@ -256,15 +256,25 @@ light 2288 -2176 -120 255 170 60 70
 # Here, past the breach, the hollow the water filled to the roof: crystal on every face, the pool in
 # its floor glowing (the s tier's water: a sign, no ore), the hum from beyond, and at its far end the
 # change to the gallery map. That map is not made yet: the change is a placeholder.
-brushent func_water 2496 -2272 -208 2688 -2080 -193 tex=!mn_watglow skin=-3 WaveHeight=0
-crystals cluster 2592 -2176 -208 seed=81
-crystals cluster 2540 -2120 -208 seed=82
+brushent func_water 2496 -2272 -208 2688 -2080 -193 tex=!mn_watglow skin=-3 WaveHeight=0 rendermode=2 renderamt=200
+# The pool's bed (walk of 2026-12-07: two clusters stood in it like a fence): a carpet of crust under
+# the water, and two druses rising from it, only some tips through the surface; the glow see-through.
+# Crystal grows in the water (the crystal grill, 2026-12-07): water=-193 makes what is under the surface
+# living (mn_crys_live), what the fallen water left above it dead (mn_crys).
+crystals wallcluster 2592 -2176 -208 normal=+z seed=81 water=-193
+crystals crust 2536 -2232 -208 normal=+z seed=91 water=-193
+crystals crust 2648 -2232 -208 normal=+z seed=92 water=-193
+crystals crust 2536 -2120 -208 normal=+z seed=93 water=-193
+crystals crust 2648 -2120 -208 normal=+z seed=94 water=-193
+crystals wallcluster 2532 -2112 -208 normal=+z seed=82 water=-193
 crystals wallcluster 2480 -1984 -120 normal=-y seed=83
 crystals wallcluster 2650 -1984 -40 normal=-y seed=84
 crystals wallcluster 2560 -2368 -100 normal=+y seed=85
 crystals wallcluster 2700 -2368 -20 normal=+y seed=86
 crystals wallcluster 2500 -2240 64 normal=-z seed=87
 crystals wallcluster 2660 -2100 64 normal=-z seed=88
+# Living crystal is light (2026-12-07): every mn_crys_live face emits.
+point light_surface 2592 -2200 -100 convertto=light _light="255 170 60 60" _tex=mn_crys_live
 point light_surface 2592 -2176 -100 convertto=light _light="255 160 50 50" _tex=!mn_watglow
 light 2560 -2176 0 255 170 80 90
 point ambient_generic 2720 -2176 0 message=ambience/alien_powernode.wav health=8 spawnflags=4 targetname=hum

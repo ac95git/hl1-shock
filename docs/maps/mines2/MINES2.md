@@ -59,12 +59,22 @@ order, the pillars last.
     at C's raise foot seen through the mesh, a work lamp at E's face, the Crew's assert silenced. A, walk
 28. The water: the sump and the mouth's pool rendered as flat sheets. Fixed 2026-12-07: the ripple stretched in the three waters, the plain and glinting water translucent; walked, "looks better". S, done
 29. The crystal props: the clusters read as planks. Fixed 2026-12-07: a `wallcluster` preset (a druse: one root, opening wide, lengths varied, leaning) on every wall and roof cluster; floors keep the cluster. Walked: "looks good". S, done
-29a. The crystal topic, taken next (2026-12-07), in this order: the props' shading (one flat
-    `CRYS_3A`; done 2026-12-07: `mn_crys`, faceted, "looks good"); the mouth's floor crystals, standing in the pool like a fence; props floating or
-    sinking where the lining steps; the shards and tufts on the drift floors and walls; and the
-    mineable crystal, now too short: made for a boulder, it has to be redesigned now that crystal grows
-    in the water too. A, M / G for the last
-30. The mouth: a plain box; crust, a pool with depth, crystal out of the walls. S, M
+29a. The crystal topic (2026-12-07): the props faceted (`mn_crys`, "looks good"); the pool's crystals
+    living under the water, dead above it; the shelf tried and dropped; living crystal gives light;
+    `crystaltest` rebuilt with every configuration. Then grilled: water and crystal tied together
+    ([the grill](MINES2_ag.md#water-and-crystal--grilled-2026-12-07)), built in these slices, each
+    judged on `crystaltest` before the next. A, done
+36. The stain: the mod's own `decals.wad`, derived stain variants, one or two under every crystal. A, M
+37. Collision by size: crystals 32 and longer solid, one `func_wall` per cluster; the small walk-through. A, M
+38. The ore reworked: rooted, no boulders; the props' family, bigger and brighter; one entity per
+    crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. A, M
+39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. A, code
+40. `beam` and `blade` presets, and a climbable test row on `crystaltest`. A, M
+41. The water scenes: the ditch dry, trickling, glowing down the levels; A's puddle irregular; D's sump
+    lined with living crystal. A, M
+42. Into mines2: the mouth as the gallery's opening shot (no pool, the first jump onto a beam, the
+    ditch running out over the lip), every cluster stained and solid, B overgrown behind its gate, E
+    bare. This replaces 30. A, M
 31. The net looks good but doesn't tell its story: that it holds the rock up. A, G
 32. The vein cracks have potential, but the brush they were painted with shows its pixels. A, M
 33. WF's wander can't be seen in the dark. S, S
@@ -75,7 +85,7 @@ order, the pillars last.
 
 - Code: a *float* spawnflag on the item, with a slow turn or pulse, for the Sample.
 - Code: a *blast-only* flag on the face's `func_breakable` (100 HP until then).
-- The crystals' shapes, the great ones most; props set into the lining may float or sink.
+- Props set into the lining may float or sink where it steps.
 - The junction vaults, to be revised (Andrei).
 - Andrei's hand work in `prefabs.map` (four pillars, eight deposit units), to paste once the layout is frozen.
 - The airlock stops cycling after the quake (MINES1_LEFT row 11).
@@ -94,6 +104,11 @@ order, the pillars last.
 - At least five minutes of play; no enemies; Shards come from the deposits.
 - Five side roads (2026-12-07): WF lesson 1, a b-tier deposit on a dry seam with a miner; A lesson 2, an a-tier deposit on a wet seam with a glinting puddle, the drip and the crew; B locked behind a gate, kept for `dark1`; C the raise behind mesh, climbing to a miner's stash; D the pumps over a drift drained to below the old water line; E a drilled heading. The jumbo went to `mines1`.
 - The face is the only way on. The gallery, the geode and the collapse are a map of their own, split at the gallery's entrance; `mines2` ends at the mouth past the breach.
+- Crystal grows in the water, never on top of it or out of it (the crystal grill, 2026-12-07, after Naica and the geodes): submerged crystal is living, bright and giving light (`mn_crys_live`, a texlight); crystal the fallen water left above it is dead, duller (`mn_crys`). No shelf at the waterline: built as boxes it read as trim (tried and dropped 2026-12-07). Tips stand above water only where the water has fallen.
+- Water and crystal (grilled 2026-12-07): the crystal grows fast, in years, on the Heart's water, the mine's own included; the mine is about 100 years old. Every crystal sits on a stain, a decal of crust round its root, so crystal goes wherever the design wants it; real water only in a few chosen scenes (the ditch, A's puddle, D's sump), and only there is crystal living (bright, giving light). The ditch carries the gradient: dry at the top, trickling at -128, glowing at -192, running out at the mouth. Depth sets how much crystal; age shows only at B (overgrown) and E (bare). Water the mine made has straight edges, water the rock made an irregular outline. No pipe.
+- The ore: rooted, no boulders; the props' family, bigger (40-72) and brightest; one entity per crystal, 1-3 Shards by size; stumps occasional. The pickaxe hits what is at the crosshair.
+- Crystals 32 and longer are solid (entities, never world brushes); shards, tufts and crust are walk-through.
+- The gallery climbs on beams: long, thick, flattened crystals, near horizontal (10-35 degrees), a stand-on face 48 or wider, blunt ends, out of a bed of blades (flat, jagged plates). The mouth is its opening shot, the first jump made in mines2.
 - The water rules from `seamtest`: crystal grows only where the water reached, the old water line is the crust ending on the wall, and the water goes by the tier (dry b, glinting a, glowing s).
 - The haulage way is flat-topped, 224 × 176; side roads arched, 128–160 wide; ramps are real slopes.
 - Built supports, not rock pillars, and steel only where the rock needs it: mouths, junctions and faults.
