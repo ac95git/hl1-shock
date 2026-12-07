@@ -68,7 +68,11 @@ order, the pillars last.
     amazing", puddles "great", the crystal-lined pit "looks great" but maybe not the pump room's. A, done
 42. Into mines2: the mouth as the gallery's opening shot (no pool, the first jump onto a beam, the
     ditch running out over the lip), every cluster stained and solid, B overgrown behind its gate, E
-    bare. This replaces 30. A, M
+    bare. This replaces 30. Built 2026-12-08, regrilled on the way: water only where it is (no ditch
+    above -128), the gallery a lake held at -192 by the lower stage's pump in a niche at RAMP_3's foot,
+    up a borehole to D, the main station; A drains through a drowned crack into FLOODED (a secret way,
+    "a good proof of concept, refine later"); the mouth a shore, three beams over the lake, a fall a
+    swim back. "Not final, but I like it": OK for now. A, done
 31. The net looks good but doesn't tell its story: that it holds the rock up. A, G
 32. The vein cracks have potential, but the brush they were painted with shows its pixels. A, M
 33. WF's wander can't be seen in the dark. S, S

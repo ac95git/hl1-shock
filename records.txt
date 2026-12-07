@@ -156,6 +156,11 @@ log_pump_sump
 
 	Day 9. Ordered to stop at the second ring and leave the rest
 	standing. No reason given.
+
+	Day 12. Lower stage pumping round the clock from the niche at the
+	ramp, up the borehole to us, and we put it all out. Whatever is behind
+	the face is full of it. We hold it at the floor of the bottom level and
+	not an inch lower.
 }
 
 log_after_the_alarm
