@@ -160,14 +160,16 @@ point info_player_start -3264 80 36 angles="0 0 0"
 # ---------------------------------------------------------------------------
 # The side roads
 # ---------------------------------------------------------------------------
+# The plain and glinting water is translucent (walk of 2026-12-07: opaque and fullbright it read as a
+# flat sheet): the bed shows through and the room's light with it. The glowing pool stays opaque.
 # D: the pump beside the sump, the water in it; the drift beyond drained by the pumps from 48 to -64.
 # Its walls are crust to the old line (seamtest's rule: the crust ending on the wall is the line), a
 # little crystal out of them below it; a ladder out of the water at its north end.
 # The pump room's Record: the pumping log (records.txt, id 12), on the floor by the pump for now.
 solid -1904 -560 0 -1864 -464 96 tex=METAL_WALL04
 point record -1940 -420 4 record_id=12 angles="0 180 0" prompt_title=Clipboard targetname=pump_log
-brushent func_water -2240 -768 -128 -2048 -512 -16 tex=!mn_water skin=-3 WaveHeight=1
-brushent func_water -2048 -1600 -192 -1856 -832 -64 tex=!mn_water skin=-3 WaveHeight=1
+brushent func_water -2240 -768 -128 -2048 -512 -16 tex=!mn_water skin=-3 WaveHeight=1 rendermode=2 renderamt=150
+brushent func_water -2048 -1600 -192 -1856 -832 -64 tex=!mn_water skin=-3 WaveHeight=1 rendermode=2 renderamt=150
 point ambient_generic -2080 -480 80 message=ambience/pumper.wav health=6 spawnflags=4
 brushent func_illusionary -1857 -1600 -192 -1856 -832 48 tex=mn_crustwall zhlt_noclip=1
 brushent func_illusionary -2048 -1600 -192 -2047 -832 48 tex=mn_crustwall zhlt_noclip=1
@@ -224,7 +226,7 @@ deposit b -992 1290 -64 seed=2 radius=20
 point monster_miner  -992 1190 -60 angles="0 90 0" targetname=wf_miner
 
 brushent func_illusionary -1280 -1472 -128 -1279 -1408 32 tex={mn_seam_wet rendermode=4 renderamt=255 zhlt_noclip=1
-brushent func_water -1280 -1480 -131 -1200 -1400 -129 tex=!mn_watglint skin=-3 WaveHeight=0
+brushent func_water -1280 -1480 -131 -1200 -1400 -129 tex=!mn_watglint skin=-3 WaveHeight=0 rendermode=2 renderamt=170
 deposit a -1224 -1440 -128 seed=1 radius=36 count=3,4
 point ambient_generic -1272 -1440 -8 message=ambience/drips.wav health=5 spawnflags=2
 point monster_miner -1120 -1380 -124 angles="0 180 0" targetname=a_miner1

@@ -446,6 +446,8 @@ agent at 2 s a frame; Andrei's notes and verdicts in quotes.
 | 2:30–2:44 | MOUTH | A plain box; the `!mn_watglow` pool a flat orange sheet you can swim into; crystals stand on it like a fence | actions 28–30 |
 | all | Crew | `ASSERT FAILED: pszSentence != nullptr (subs.cpp@445)` on screen whenever one speaks: the base plays the Crew's null groups | `CCrew::PlaySentence` returns on null |
 
+Action 28, the water (2026-12-07): a turbulent surface is drawn fullbright, so the ripple is all that reads, and the first placeholder squeezed !WATER1's 7-27 luminance to 21-29. `themetex.py derive_water` now stretches the ripple over the full range; the plain and glinting `func_water` take `rendermode=2 renderamt=150` / `170`; the glowing pool stays opaque.
+
 Andrei: "the steel pillars are pass through" — a grill on the pillars alone, last in the queue (action 35).
 
 ## Open
