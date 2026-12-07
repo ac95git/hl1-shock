@@ -409,6 +409,23 @@ bool CCrowbar::Swing(bool fFirst)
 	UTIL_TraceLine(vecSrc, vecEnd, dont_ignore_monsters, ENT(m_pPlayer->pev), &tr);
 
 #ifndef CLIENT_DLL
+	// A mining tool hits what is at the crosshair first (the water-and-crystal
+	// grill, 2026-12-07).  The hull below reaches about half its width past the
+	// line, so a crystal straight ahead just beyond the line lost to a nearer one
+	// at the swing's edge.  The line is lengthened by that half width before the
+	// hull is tried, so whatever the hull could have reached dead ahead wins.
+	if (tr.flFraction >= 1.0 && IsMiningTool())
+	{
+		const Vector vecLong = vecSrc + gpGlobals->v_forward * (flRange + 16.0f);
+		TraceResult trLong;
+		UTIL_TraceLine(vecSrc, vecLong, dont_ignore_monsters, ENT(m_pPlayer->pev), &trLong);
+		if (trLong.flFraction < 1.0)
+		{
+			tr = trLong;
+			vecEnd = tr.vecEndPos;
+		}
+	}
+
 	if (tr.flFraction >= 1.0)
 	{
 		UTIL_TraceHull(vecSrc, vecEnd, dont_ignore_monsters, head_hull, ENT(m_pPlayer->pev), &tr);

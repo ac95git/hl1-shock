@@ -62,11 +62,11 @@ crystals vein 2288 512 384 normal=-z seed=3 class=func_deposit yield=3 health=12
 brushent trigger_multiple 2112 0 0 2464 768 384 tex=AAATRIGGER target=name_vein wait=1
 point game_text 2288 64 300 targetname=name_vein message="vein (mineable)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
 light 2288 384 300 255 220 170 140
-crystals ore 2640 256 0 normal=+z seed=1 class=func_deposit yield=3 health=120
-crystals ore 2640 768 160 normal=-y seed=2 class=func_deposit yield=3 health=120
-crystals ore 2640 512 384 normal=-z seed=3 class=func_deposit yield=3 health=120
+crystals ore_a 2640 256 0 normal=+z seed=1 class=func_deposit
+crystals ore_a 2640 768 160 normal=-y seed=2 class=func_deposit
+crystals ore_a 2640 512 384 normal=-z seed=3 class=func_deposit
 brushent trigger_multiple 2464 0 0 2816 768 384 tex=AAATRIGGER target=name_ore wait=1
-point game_text 2640 64 300 targetname=name_ore message="ore (mineable)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+point game_text 2640 64 300 targetname=name_ore message="ore, tier a (mineable, one per crystal)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
 light 2640 384 300 255 220 170 140
 
 # South, the middle row (y -256): the deposit tiers, and an a grown straight out of the floor (rooted).

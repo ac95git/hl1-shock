@@ -16,8 +16,12 @@ preset cluster count=6,8 length=44,64 thick=0.09,0.12 point=0.75,2.1 spread=6 le
 preset wallcluster count=7,10 length=16,64 thick=0.1,0.16 point=0.75,2.1 spread=15 lean=18 fan=40 falloff=0.5 root=8 sink=2 hero=0 herolength=48,64 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.93,1 shift=0.25,0.55 sides=6 separate=1 tex=mn_crys scale=0.5 facets=1
 preset spire count=16,22 length=40,180 thick=0.1,0.14 point=0.75,2.1 spread=8 lean=5 fan=14 falloff=0.7 root=40 sink=6 hero=1 herolength=160,256 herosides=4 herotaper=0.55,0.75 heroflat=0.6,0.85 heropoint=1,1.6 herojitter=0.15 herothick=0.2,0.26 line=0 taper=0.9,1 shift=0.2,0.5 sides=6 separate=1 tex=CRYS_3A scale=0.5
 preset crust count=12,16 length=8,16 thick=0.22,0.3 point=0.75,2.1 spread=65 lean=0 fan=0 falloff=0 root=32 sink=2 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.85,1 shift=0,0.8 sides=6 separate=1 tex=mn_crys scale=0.5 facets=1
-preset vein count=5,7 length=26,42 thick=0.14,0.18 point=0.75,2.1 spread=6 lean=0 fan=22 falloff=0.4 root=20 sink=2 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.93,1 shift=0.25,0.55 sides=6 separate=1 tex=mn_crys_ore scale=0.5
-preset ore count=2,3 length=18,34 thick=0.3,0.38 point=0.75,1.3 spread=10 lean=0 fan=22 falloff=0.25 root=8 sink=3 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.9,1 shift=0.2,0.5 sides=6 separate=1 tex=mn_crys_ore scale=0.5
+preset vein count=5,7 length=26,42 thick=0.14,0.18 point=0.75,2.1 spread=6 lean=0 fan=22 falloff=0.4 root=20 sink=2 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.93,1 shift=0.25,0.55 sides=6 separate=1 tex=mn_crys_ore scale=0.5 facets=1
+# The ore (the water-and-crystal grill, 2026-12-07): the props' family, bigger and brightest, one preset
+# per tier; each crystal is its own func_deposit. Was one stubby chunk preset made for a boulder.
+preset ore_b count=1,2 length=40,52 thick=0.15,0.2 point=0.75,2.1 spread=14 lean=0 fan=24 falloff=0.2 root=10 sink=3 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.9,1 shift=0.2,0.5 sides=6 separate=1 tex=mn_crys_ore scale=0.5 facets=1
+preset ore_a count=3,4 length=44,62 thick=0.15,0.2 point=0.75,2.1 spread=14 lean=0 fan=24 falloff=0.2 root=10 sink=3 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.9,1 shift=0.2,0.5 sides=6 separate=1 tex=mn_crys_ore scale=0.5 facets=1
+preset ore_s count=5,7 length=52,72 thick=0.15,0.2 point=0.75,2.1 spread=14 lean=0 fan=24 falloff=0.2 root=10 sink=3 hero=0 herolength=64,96 herosides=4 herotaper=0.25,0.45 heroflat=0.5,0.85 heropoint=2,4 herojitter=0.15 herothick=0.22,0.32 line=0 taper=0.9,1 shift=0.2,0.5 sides=6 separate=1 tex=mn_crys_ore scale=0.5 facets=1
 
 # Deposit zones, the generator's `deposit TIER x y z` line (crystal.py's zone): boulders of rock with
 # chunky ore out of their upper faces (preset ore), each boulder its own func_deposit, the rock staying
@@ -27,6 +31,6 @@ preset ore count=2,3 length=18,34 thick=0.3,0.38 point=0.75,1.3 spread=10 lean=0
 #   props=preset:n,...   patch=T|none
 # Tiers (Andrei, 2026-12-02): b, bare rock the crystal has only reached, 1-3; a, crystal rock, richer,
 # 3-5; s, the Sample's chamber, bountiful, 7 and more.
-zone b count=1,3 radius=72 hole=0 rocks=lump,slab,knuckle size=26,40 faces=1,2 rocktex=-0TNNL_RCK1 ore=ore props=shard:2,tuft:2 patch=none
-zone a count=3,5 radius=120 hole=0 rocks=lump,slab,wedge,knuckle size=28,48 faces=1,3 rocktex=-0mn_crysrock ore=ore props=cluster:2,tuft:4,shard:2,crust:1 patch=-0mn_crysrock
-zone s count=8,10 radius=240 hole=120 rocks=lump,slab,wedge,knuckle size=44,72 faces=2,4 rocktex=XENO_16B ore=ore props=cluster:5,tuft:6,crust:3,shard:4 patch=none
+zone b count=1,1 radius=72 hole=0 rocks=lump,slab,knuckle size=26,40 faces=1,2 rocktex=-0TNNL_RCK1 ore=ore_b props=shard:2,tuft:2 patch=none
+zone a count=1,1 radius=120 hole=0 rocks=lump,slab,wedge,knuckle size=28,48 faces=1,3 rocktex=-0mn_crysrock ore=ore_a props=cluster:2,tuft:4,shard:2,crust:1 patch=-0mn_crysrock
+zone s count=1,1 radius=240 hole=0 rocks=lump,slab,wedge,knuckle size=44,72 faces=2,4 rocktex=XENO_16B ore=ore_s props=cluster:5,tuft:6,crust:3,shard:4 patch=none

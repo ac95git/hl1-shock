@@ -29,13 +29,7 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 9. The blockage 400–800 units in: a fence, a locked fence door, signs. A, M
 10. Lesson 1's miner says "take a sample"; the old-drift warning moves to someone at B's mouth. S, S
 
-**The Sample and the chamber**
-
-11. Grill the Sample scenarios, scenario 1 first. A, G
-12. The Sample's look: a crystal and a rare artifact at once, a model. A, M
-13. The great crystals reworked to the chosen scenario. A, M
-14. The chamber's floor dressed (a flat field today). S, S
-15. The three `xen_spore`s placed to read as growth, not a creature at a doorway. S, S
+**The Sample and the chamber** (11-15) closed 2026-12-07: they moved to the gallery map with the third layout.
 
 **The whole map**
 
@@ -43,9 +37,7 @@ needs a grill first. Sizes as in [MINES1_LEFT.md](../mines1/MINES1_LEFT.md). Tim
 17. The tunnels' complexity: the plan grilled 2026-12-04 (bends, a `drift` line); the bend test map built and walked ("perfection"); how each was dug settled on the blast test map 2026-12-05; the changes in section grilled 2026-12-06 (niches, overbreak, the ditch); next build those three on a test map, then the spec reworked (lay-bys placed there). The third layout was generated on 2026-12-07 with WF as the one wandering drift: two more would go over the leaf budget. A, G
 23. Grill the props met along the way, for the whole map: machines, tools, chairs, made or generated into `prefabs.map`. A, G
 18. The walls fixed: what is wrong with them, in Andrei's words, first. A, ask
-19. Lamps where the walk went dark. S, S
-20. The pump room: a lamp, and the sump's amber glint. S, S
-21. Transition textures between the rock and `XENO_14`. S, M
+19-21 closed 2026-12-07: the lamps and the pump room done by the quick fixes (27); no Xen before the swap, so no transition to `XENO_14`.
 22. The inventory showed one Shard stack apart after an empty cell: check for a grid bug. S, check, S
 24. Walk the third layout (2026-12-07). Walked the same day; its work is below. A, done
 25. The pump room's Record, the pumping log (`records.txt` id 12): drafted and placed by the pump on 2026-12-07; judge the text in the walk. S, walk
@@ -67,8 +59,8 @@ order, the pillars last.
 36. The stain: the mod's own `decals.wad`, derived stain variants, one or two under every crystal. Built on `crystaltest` 2026-12-07 (`decalpack.py`; the greybox `crystals` and `deposit` lines lay them, `stain=0` to leave one out): an amber bloom and a mottled sheen in the crystal's own colours; "good enough, pass". Into mines2 with 42. A, done
 37. Collision by size: crystals 32 and longer solid, one `func_wall` per cluster; the small walk-through. Built on `crystaltest` 2026-12-07 (`solid=0` keeps a cluster a ghost; a deposit's prop that crosses another stays one); "good". Left: a tall cluster in a small pool has no collision ("no big deal"); clipnodes at 63% on the test map, measure mines2 at 42. A, done
 38. The ore reworked: rooted, no boulders; the props' family, bigger and brighter; one entity per
-    crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. A, M
-39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. A, code
+    crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. Built on `crystaltest` 2026-12-07: presets `ore_b`/`ore_a`/`ore_s` (40-52, 44-62, 52-72 long), `mn_crys_ore` faceted and brightest, zones rooted by default; yield 1 under 48, 2 under 60, else 3, health 50 a Shard less 10; a stump on one in three of 52 or longer (a small one's was nearly the crystal). "The crystals look good". A, done
+39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. Built 2026-12-07 (`crowbar.cpp`: a mining tool's line is lengthened by the hull's half width before the hull is tried); "seems to prioritize what's on the crosshair". A, done
 40. `beam` and `blade` presets, and a climbable test row on `crystaltest`. A, M
 41. The water scenes: the ditch dry, trickling, glowing down the levels; A's puddle irregular; D's sump
     lined with living crystal. A, M
