@@ -63,7 +63,9 @@ order, the pillars last.
 39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. Built 2026-12-07 (`crowbar.cpp`: a mining tool's line is lengthened by the hull's half width before the hull is tried); "seems to prioritize what's on the crosshair". A, done
 40. `beam` and `blade` presets, and a climbable test row on `crystaltest`. Built 2026-12-07 after many rounds: the beam gypsum's octagon (upright side faces), near straight, a ridge end, a tone per face with the root glowing (`mn_crysbeam`, two sheets), emitting light, each its own section; blades a bed of aligned plates; the crossing out of the side walls made by `beampath.py`, which checks every jump against Half-Life's and prints the winning route. "I like it", all passed. A, done
 41. The water scenes: the ditch dry, trickling, glowing down the levels; A's puddle irregular; D's sump
-    lined with living crystal. A, M
+    lined with living crystal. Built on `crystaltest` 2026-12-07 (greybox `ditch ... stage=dry|plain|glint|glow`,
+    cut in the rock round it, no stain along it; `puddle x y z radius= seed= stage=`): "truly looks
+    amazing", puddles "great", the crystal-lined pit "looks great" but maybe not the pump room's. A, done
 42. Into mines2: the mouth as the gallery's opening shot (no pool, the first jump onto a beam, the
     ditch running out over the lip), every cluster stained and solid, B overgrown behind its gate, E
     bare. This replaces 30. A, M

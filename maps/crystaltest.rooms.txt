@@ -89,45 +89,46 @@ point game_text 1184 -64 300 targetname=deposit_arooted message="deposit a roote
 light 1184 -256 300 255 220 170 140
 point light_surface 128 -128 220 convertto=light _light="255 180 70 140" _tex=mn_crys_ore
 
-# South, the back row (y -768): four pools 256 square. Crystal grows in the water: what is under the
-# surface is living (mn_crys_live, and it gives light), what the fallen water left above it dead (mn_crys).
-# Plain, glint and glow stand 8 under the floor; the fourth is drained from its old line (-24, the crust
-# ending on the wall) to -64.
-room POOL_PLAIN -1056 -896 -64 -800 -640 0 tex=mn_crustwall
-brushent func_water -1056 -896 -64 -800 -640 -8 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
-crystals wallcluster -928 -768 -64 normal=+z seed=10 water=-8
-crystals crust -992 -832 -64 normal=+z seed=11 water=-8
-crystals crust -864 -704 -64 normal=+z seed=12 water=-8
-brushent trigger_multiple -1280 -1024 0 -576 -512 384 tex=AAATRIGGER target=pool_plain wait=1
-point game_text -928 -576 300 targetname=pool_plain message="pool: plain" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light -928 -768 200 255 220 170 110
-room POOL_GLINT -352 -896 -64 -96 -640 0 tex=mn_crustwall
-brushent func_water -352 -896 -64 -96 -640 -8 tex=!mn_watglint skin=-3 WaveHeight=0 rendermode=2 renderamt=170
-crystals wallcluster -224 -768 -64 normal=+z seed=20 water=-8
-crystals crust -288 -832 -64 normal=+z seed=21 water=-8
-crystals crust -160 -704 -64 normal=+z seed=22 water=-8
-brushent trigger_multiple -576 -1024 0 128 -512 384 tex=AAATRIGGER target=pool_glint wait=1
-point game_text -224 -576 300 targetname=pool_glint message="pool: glint" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light -224 -768 200 255 220 170 110
-room POOL_GLOW 352 -896 -64 608 -640 0 tex=mn_crustwall
-brushent func_water 352 -896 -64 608 -640 -8 tex=!mn_watglow skin=-3 WaveHeight=0 rendermode=2 renderamt=200
-crystals wallcluster 480 -768 -64 normal=+z seed=30 water=-8
-crystals crust 416 -832 -64 normal=+z seed=31 water=-8
-crystals crust 544 -704 -64 normal=+z seed=32 water=-8
-brushent trigger_multiple 128 -1024 0 832 -512 384 tex=AAATRIGGER target=pool_glow wait=1
-point game_text 480 -576 300 targetname=pool_glow message="pool: glow" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 480 -768 200 255 220 170 110
-point light_surface 480 -768 -40 convertto=light _light="255 160 50 50" _tex=!mn_watglow
-room POOL_DRAINED_LO 1056 -896 -128 1312 -640 -24 tex=mn_crustwall
-room POOL_DRAINED_HI 1056 -896 -24 1312 -640 0
-brushent func_water 1056 -896 -128 1312 -640 -64 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
-crystals spire 1184 -768 -128 normal=+z seed=40 water=-64
-crystals crust 1104 -832 -128 normal=+z seed=41 water=-64
-crystals wallcluster 1056 -720 -96 normal=+x seed=42 water=-64
-crystals wallcluster 1312 -800 -48 normal=-x seed=43 water=-64
-brushent trigger_multiple 832 -1024 0 1536 -512 384 tex=AAATRIGGER target=pool_drained wait=1
-point game_text 1184 -576 300 targetname=pool_drained message="pool: drained (old line -24, water -64)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1184 -768 200 255 220 170 110
+# South, the back row (slice 41, 2026-12-07): the water scenes. Crystal only where water is or was.
+# The ditch down the levels, as the haulage will have it, its four stages side by side along the south
+# wall, cut in the rock: dry, plain and glint (a trickle 3 deep), glow (running 6 deep,
+# living crystal in it, a dim light every 192), the glow running into D's sump. Puddles: natural water,
+# one convex brush of 6-8 uneven sides, the stain at the edge. The sump: a concrete pit, man-made and
+# straight, its walls lined with crystal living under the water (-40) and dead above it.
+ditch -1248 -1000 -768 -984 stage=dry
+ditch -704 -1000 -224 -984 stage=plain
+ditch -160 -1000 320 -984 stage=glint
+ditch 384 -1000 1056 -984 stage=glow
+brushent trigger_multiple -1280 -1024 0 -736 -832 384 tex=AAATRIGGER target=ditch_dry wait=1
+point game_text -1008 -880 300 targetname=ditch_dry message="ditch: dry (haulage 0 to -64)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+brushent trigger_multiple -736 -1024 0 -192 -832 384 tex=AAATRIGGER target=ditch_plain wait=1
+point game_text -464 -880 300 targetname=ditch_plain message="ditch: plain trickle" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+brushent trigger_multiple -192 -1024 0 352 -832 384 tex=AAATRIGGER target=ditch_glint wait=1
+point game_text 80 -880 300 targetname=ditch_glint message="ditch: glint trickle (haulage -128)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+brushent trigger_multiple 352 -1024 0 1024 -832 384 tex=AAATRIGGER target=ditch_glow wait=1
+point game_text 720 -880 300 targetname=ditch_glow message="ditch: glow, running (haulage -192)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -1008 -900 200 255 220 170 110
+light -464 -900 200 255 220 170 110
+light 80 -900 200 255 220 170 110
+light 720 -900 200 255 220 170 90
+puddle -1000 -680 0 radius=48 seed=2 stage=plain
+puddle -300 -680 0 radius=64 seed=3 stage=glint
+puddle 400 -680 0 radius=56 seed=4 stage=glow
+brushent trigger_multiple -1280 -832 0 1024 -512 384 tex=AAATRIGGER target=puddles wait=1
+point game_text -300 -560 300 targetname=puddles message="puddles: plain, glint (A's), glow" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -300 -680 200 255 220 170 100
+room SUMP 1056 -1008 -128 1312 -752 0 tex=-0CRETE4_WALL01
+brushent func_water 1056 -1008 -128 1312 -752 -40 tex=!mn_watglow skin=-3 WaveHeight=0 rendermode=2 renderamt=200
+crystals wallcluster 1184 -752 -88 normal=-y seed=50 water=-40
+crystals wallcluster 1312 -900 -96 normal=-x seed=51 water=-40
+crystals wallcluster 1150 -1008 -80 normal=+y seed=52 water=-40
+crystals crust 1120 -820 -128 normal=+z seed=53 water=-40
+crystals crust 1250 -950 -128 normal=+z seed=54 water=-40
+crystals crust 1312 -800 -60 normal=-x seed=55 water=-40
+brushent trigger_multiple 1024 -1024 0 1536 -512 384 tex=AAATRIGGER target=sump wait=1
+point game_text 1184 -560 300 targetname=sump message="D's sump: concrete, crystal-lined" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1184 -880 160 255 220 170 80
+point light_surface 720 -900 40 convertto=light _light="255 160 50 50" _tex=!mn_watglow
 # Living crystal is light (2026-12-07): every mn_crys_live face emits.
 point light_surface 128 -900 100 convertto=light _light="255 170 60 60" _tex=mn_crys_live
 
