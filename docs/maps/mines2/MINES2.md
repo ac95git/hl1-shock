@@ -61,7 +61,7 @@ order, the pillars last.
 38. The ore reworked: rooted, no boulders; the props' family, bigger and brighter; one entity per
     crystal, only the one hit breaks; 1-3 Shards by size; stumps occasional. Built on `crystaltest` 2026-12-07: presets `ore_b`/`ore_a`/`ore_s` (40-52, 44-62, 52-72 long), `mn_crys_ore` faceted and brightest, zones rooted by default; yield 1 under 48, 2 under 60, else 3, health 50 a Shard less 10; a stump on one in three of 52 or longer (a small one's was nearly the crystal). "The crystals look good". A, done
 39. The pickaxe hits what is at the crosshair, before a nearer target at the swing's edge. Built 2026-12-07 (`crowbar.cpp`: a mining tool's line is lengthened by the hull's half width before the hull is tried); "seems to prioritize what's on the crosshair". A, done
-40. `beam` and `blade` presets, and a climbable test row on `crystaltest`. A, M
+40. `beam` and `blade` presets, and a climbable test row on `crystaltest`. Built 2026-12-07 after many rounds: the beam gypsum's octagon (upright side faces), near straight, a ridge end, a tone per face with the root glowing (`mn_crysbeam`, two sheets), emitting light, each its own section; blades a bed of aligned plates; the crossing out of the side walls made by `beampath.py`, which checks every jump against Half-Life's and prints the winning route. "I like it", all passed. A, done
 41. The water scenes: the ditch dry, trickling, glowing down the levels; A's puddle irregular; D's sump
     lined with living crystal. A, M
 42. Into mines2: the mouth as the gallery's opening shot (no pool, the first jump onto a beam, the

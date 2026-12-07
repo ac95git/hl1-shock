@@ -4,6 +4,7 @@
 
 map crystaltest
 message crystaltest -- the crystal configurations
+maxrange 8192
 wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
 wall -0TNNL_RCK1
 floor -0TNNL_RCK1
@@ -13,119 +14,155 @@ brief Judge every crystal configuration in game: the presets, the deposits, livi
 entrance info_player_start at the west end.
 exit None.
 
-room HALL 0 -1024 0 2816 768 384
+room HALL -1280 -1024 0 1536 768 384
 
-point info_player_start 64 128 36 angles="0 0 0"
-pickup weapon_pickaxe 96 64 16
-pickup item_suit 96 192 16
+point info_player_start -1216 128 36 angles="0 0 0"
+pickup weapon_pickaxe -1184 64 16
+pickup item_suit -1184 192 16
 
 # North: the presets, 352 apart, on the floor (y 256), the north wall (160 up) and the roof (y 512).
-crystals shard 176 256 0 normal=+z seed=1
-crystals shard 176 768 160 normal=-y seed=2
-crystals shard 176 512 384 normal=-z seed=3
-brushent trigger_multiple 0 0 0 352 768 384 tex=AAATRIGGER target=name_shard wait=1
-point game_text 176 64 300 targetname=name_shard message="shard" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 176 384 300 255 220 170 140
-crystals tuft 528 256 0 normal=+z seed=1
-crystals tuft 528 768 160 normal=-y seed=2
-crystals tuft 528 512 384 normal=-z seed=3
-brushent trigger_multiple 352 0 0 704 768 384 tex=AAATRIGGER target=name_tuft wait=1
-point game_text 528 64 300 targetname=name_tuft message="tuft" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 528 384 300 255 220 170 140
-crystals cluster 880 256 0 normal=+z seed=1
-crystals cluster 880 768 160 normal=-y seed=2
-crystals cluster 880 512 384 normal=-z seed=3
-brushent trigger_multiple 704 0 0 1056 768 384 tex=AAATRIGGER target=name_cluster wait=1
-point game_text 880 64 300 targetname=name_cluster message="cluster" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 880 384 300 255 220 170 140
-crystals wallcluster 1232 256 0 normal=+z seed=1
-crystals wallcluster 1232 768 160 normal=-y seed=2
-crystals wallcluster 1232 512 384 normal=-z seed=3
-brushent trigger_multiple 1056 0 0 1408 768 384 tex=AAATRIGGER target=name_wallcluster wait=1
-point game_text 1232 64 300 targetname=name_wallcluster message="wallcluster" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1232 384 300 255 220 170 140
-crystals crust 1584 256 0 normal=+z seed=1
-crystals crust 1584 768 160 normal=-y seed=2
-crystals crust 1584 512 384 normal=-z seed=3
-brushent trigger_multiple 1408 0 0 1760 768 384 tex=AAATRIGGER target=name_crust wait=1
-point game_text 1584 64 300 targetname=name_crust message="crust" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1584 384 300 255 220 170 140
-crystals spire 1936 256 0 normal=+z seed=1
-crystals spire 1936 768 160 normal=-y seed=2
-crystals spire 1936 512 384 normal=-z seed=3
-brushent trigger_multiple 1760 0 0 2112 768 384 tex=AAATRIGGER target=name_spire wait=1
-point game_text 1936 64 300 targetname=name_spire message="spire" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1936 384 300 255 220 170 140
-crystals vein 2288 256 0 normal=+z seed=1 class=func_deposit yield=3 health=120
-crystals vein 2288 768 160 normal=-y seed=2 class=func_deposit yield=3 health=120
-crystals vein 2288 512 384 normal=-z seed=3 class=func_deposit yield=3 health=120
-brushent trigger_multiple 2112 0 0 2464 768 384 tex=AAATRIGGER target=name_vein wait=1
-point game_text 2288 64 300 targetname=name_vein message="vein (mineable)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 2288 384 300 255 220 170 140
-crystals ore_a 2640 256 0 normal=+z seed=1 class=func_deposit
-crystals ore_a 2640 768 160 normal=-y seed=2 class=func_deposit
-crystals ore_a 2640 512 384 normal=-z seed=3 class=func_deposit
-brushent trigger_multiple 2464 0 0 2816 768 384 tex=AAATRIGGER target=name_ore wait=1
-point game_text 2640 64 300 targetname=name_ore message="ore, tier a (mineable, one per crystal)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 2640 384 300 255 220 170 140
+crystals shard -1104 256 0 normal=+z seed=1
+crystals shard -1104 768 160 normal=-y seed=2
+crystals shard -1104 512 384 normal=-z seed=3
+brushent trigger_multiple -1280 0 0 -928 768 384 tex=AAATRIGGER target=name_shard wait=1
+point game_text -1104 64 300 targetname=name_shard message="shard" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -1104 384 300 255 220 170 140
+crystals tuft -752 256 0 normal=+z seed=1
+crystals tuft -752 768 160 normal=-y seed=2
+crystals tuft -752 512 384 normal=-z seed=3
+brushent trigger_multiple -928 0 0 -576 768 384 tex=AAATRIGGER target=name_tuft wait=1
+point game_text -752 64 300 targetname=name_tuft message="tuft" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -752 384 300 255 220 170 140
+crystals cluster -400 256 0 normal=+z seed=1
+crystals cluster -400 768 160 normal=-y seed=2
+crystals cluster -400 512 384 normal=-z seed=3
+brushent trigger_multiple -576 0 0 -224 768 384 tex=AAATRIGGER target=name_cluster wait=1
+point game_text -400 64 300 targetname=name_cluster message="cluster" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -400 384 300 255 220 170 140
+crystals wallcluster -48 256 0 normal=+z seed=1
+crystals wallcluster -48 768 160 normal=-y seed=2
+crystals wallcluster -48 512 384 normal=-z seed=3
+brushent trigger_multiple -224 0 0 128 768 384 tex=AAATRIGGER target=name_wallcluster wait=1
+point game_text -48 64 300 targetname=name_wallcluster message="wallcluster" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -48 384 300 255 220 170 140
+crystals crust 304 256 0 normal=+z seed=1
+crystals crust 304 768 160 normal=-y seed=2
+crystals crust 304 512 384 normal=-z seed=3
+brushent trigger_multiple 128 0 0 480 768 384 tex=AAATRIGGER target=name_crust wait=1
+point game_text 304 64 300 targetname=name_crust message="crust" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 304 384 300 255 220 170 140
+crystals spire 656 256 0 normal=+z seed=1
+crystals spire 656 768 160 normal=-y seed=2
+crystals spire 656 512 384 normal=-z seed=3
+brushent trigger_multiple 480 0 0 832 768 384 tex=AAATRIGGER target=name_spire wait=1
+point game_text 656 64 300 targetname=name_spire message="spire" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 656 384 300 255 220 170 140
+crystals vein 1008 256 0 normal=+z seed=1 class=func_deposit yield=3 health=120
+crystals vein 1008 768 160 normal=-y seed=2 class=func_deposit yield=3 health=120
+crystals vein 1008 512 384 normal=-z seed=3 class=func_deposit yield=3 health=120
+brushent trigger_multiple 832 0 0 1184 768 384 tex=AAATRIGGER target=name_vein wait=1
+point game_text 1008 64 300 targetname=name_vein message="vein (mineable)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1008 384 300 255 220 170 140
+crystals ore_a 1360 256 0 normal=+z seed=1 class=func_deposit
+crystals ore_a 1360 768 160 normal=-y seed=2 class=func_deposit
+crystals ore_a 1360 512 384 normal=-z seed=3 class=func_deposit
+brushent trigger_multiple 1184 0 0 1536 768 384 tex=AAATRIGGER target=name_ore wait=1
+point game_text 1360 64 300 targetname=name_ore message="ore, tier a (mineable, one per crystal)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1360 384 300 255 220 170 140
 
 # South, the middle row (y -256): the deposit tiers, and an a grown straight out of the floor (rooted).
-deposit b 352 -256 0 seed=1
-brushent trigger_multiple 0 -512 0 704 0 384 tex=AAATRIGGER target=deposit_b wait=1
-point game_text 352 -64 300 targetname=deposit_b message="deposit b" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 352 -256 300 255 220 170 140
-deposit a 1056 -256 0 seed=2
-brushent trigger_multiple 704 -512 0 1408 0 384 tex=AAATRIGGER target=deposit_a wait=1
-point game_text 1056 -64 300 targetname=deposit_a message="deposit a" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1056 -256 300 255 220 170 140
-deposit s 1760 -256 0 seed=3
-brushent trigger_multiple 1408 -512 0 2112 0 384 tex=AAATRIGGER target=deposit_s wait=1
-point game_text 1760 -64 300 targetname=deposit_s message="deposit s" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1760 -256 300 255 220 170 140
-deposit a 2464 -256 0 seed=4 rooted=1
-brushent trigger_multiple 2112 -512 0 2816 0 384 tex=AAATRIGGER target=deposit_arooted wait=1
-point game_text 2464 -64 300 targetname=deposit_arooted message="deposit a rooted" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 2464 -256 300 255 220 170 140
-point light_surface 1408 -128 220 convertto=light _light="255 180 70 140" _tex=mn_crys_ore
+deposit b -928 -256 0 seed=1
+brushent trigger_multiple -1280 -512 0 -576 0 384 tex=AAATRIGGER target=deposit_b wait=1
+point game_text -928 -64 300 targetname=deposit_b message="deposit b" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -928 -256 300 255 220 170 140
+deposit a -224 -256 0 seed=2
+brushent trigger_multiple -576 -512 0 128 0 384 tex=AAATRIGGER target=deposit_a wait=1
+point game_text -224 -64 300 targetname=deposit_a message="deposit a" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -224 -256 300 255 220 170 140
+deposit s 480 -256 0 seed=3
+brushent trigger_multiple 128 -512 0 832 0 384 tex=AAATRIGGER target=deposit_s wait=1
+point game_text 480 -64 300 targetname=deposit_s message="deposit s" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 480 -256 300 255 220 170 140
+deposit a 1184 -256 0 seed=4 rooted=1
+brushent trigger_multiple 832 -512 0 1536 0 384 tex=AAATRIGGER target=deposit_arooted wait=1
+point game_text 1184 -64 300 targetname=deposit_arooted message="deposit a rooted" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1184 -256 300 255 220 170 140
+point light_surface 128 -128 220 convertto=light _light="255 180 70 140" _tex=mn_crys_ore
 
 # South, the back row (y -768): four pools 256 square. Crystal grows in the water: what is under the
 # surface is living (mn_crys_live, and it gives light), what the fallen water left above it dead (mn_crys).
 # Plain, glint and glow stand 8 under the floor; the fourth is drained from its old line (-24, the crust
 # ending on the wall) to -64.
-room POOL_PLAIN 224 -896 -64 480 -640 0 tex=mn_crustwall
-brushent func_water 224 -896 -64 480 -640 -8 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
-crystals wallcluster 352 -768 -64 normal=+z seed=10 water=-8
-crystals crust 288 -832 -64 normal=+z seed=11 water=-8
-crystals crust 416 -704 -64 normal=+z seed=12 water=-8
-brushent trigger_multiple 0 -1024 0 704 -512 384 tex=AAATRIGGER target=pool_plain wait=1
-point game_text 352 -576 300 targetname=pool_plain message="pool: plain" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 352 -768 200 255 220 170 110
-room POOL_GLINT 928 -896 -64 1184 -640 0 tex=mn_crustwall
-brushent func_water 928 -896 -64 1184 -640 -8 tex=!mn_watglint skin=-3 WaveHeight=0 rendermode=2 renderamt=170
-crystals wallcluster 1056 -768 -64 normal=+z seed=20 water=-8
-crystals crust 992 -832 -64 normal=+z seed=21 water=-8
-crystals crust 1120 -704 -64 normal=+z seed=22 water=-8
-brushent trigger_multiple 704 -1024 0 1408 -512 384 tex=AAATRIGGER target=pool_glint wait=1
-point game_text 1056 -576 300 targetname=pool_glint message="pool: glint" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1056 -768 200 255 220 170 110
-room POOL_GLOW 1632 -896 -64 1888 -640 0 tex=mn_crustwall
-brushent func_water 1632 -896 -64 1888 -640 -8 tex=!mn_watglow skin=-3 WaveHeight=0 rendermode=2 renderamt=200
-crystals wallcluster 1760 -768 -64 normal=+z seed=30 water=-8
-crystals crust 1696 -832 -64 normal=+z seed=31 water=-8
-crystals crust 1824 -704 -64 normal=+z seed=32 water=-8
-brushent trigger_multiple 1408 -1024 0 2112 -512 384 tex=AAATRIGGER target=pool_glow wait=1
-point game_text 1760 -576 300 targetname=pool_glow message="pool: glow" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 1760 -768 200 255 220 170 110
-point light_surface 1760 -768 -40 convertto=light _light="255 160 50 50" _tex=!mn_watglow
-room POOL_DRAINED_LO 2336 -896 -128 2592 -640 -24 tex=mn_crustwall
-room POOL_DRAINED_HI 2336 -896 -24 2592 -640 0
-brushent func_water 2336 -896 -128 2592 -640 -64 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
-crystals spire 2464 -768 -128 normal=+z seed=40 water=-64
-crystals crust 2384 -832 -128 normal=+z seed=41 water=-64
-crystals wallcluster 2336 -720 -96 normal=+x seed=42 water=-64
-crystals wallcluster 2592 -800 -48 normal=-x seed=43 water=-64
-brushent trigger_multiple 2112 -1024 0 2816 -512 384 tex=AAATRIGGER target=pool_drained wait=1
-point game_text 2464 -576 300 targetname=pool_drained message="pool: drained (old line -24, water -64)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
-light 2464 -768 200 255 220 170 110
+room POOL_PLAIN -1056 -896 -64 -800 -640 0 tex=mn_crustwall
+brushent func_water -1056 -896 -64 -800 -640 -8 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
+crystals wallcluster -928 -768 -64 normal=+z seed=10 water=-8
+crystals crust -992 -832 -64 normal=+z seed=11 water=-8
+crystals crust -864 -704 -64 normal=+z seed=12 water=-8
+brushent trigger_multiple -1280 -1024 0 -576 -512 384 tex=AAATRIGGER target=pool_plain wait=1
+point game_text -928 -576 300 targetname=pool_plain message="pool: plain" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -928 -768 200 255 220 170 110
+room POOL_GLINT -352 -896 -64 -96 -640 0 tex=mn_crustwall
+brushent func_water -352 -896 -64 -96 -640 -8 tex=!mn_watglint skin=-3 WaveHeight=0 rendermode=2 renderamt=170
+crystals wallcluster -224 -768 -64 normal=+z seed=20 water=-8
+crystals crust -288 -832 -64 normal=+z seed=21 water=-8
+crystals crust -160 -704 -64 normal=+z seed=22 water=-8
+brushent trigger_multiple -576 -1024 0 128 -512 384 tex=AAATRIGGER target=pool_glint wait=1
+point game_text -224 -576 300 targetname=pool_glint message="pool: glint" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light -224 -768 200 255 220 170 110
+room POOL_GLOW 352 -896 -64 608 -640 0 tex=mn_crustwall
+brushent func_water 352 -896 -64 608 -640 -8 tex=!mn_watglow skin=-3 WaveHeight=0 rendermode=2 renderamt=200
+crystals wallcluster 480 -768 -64 normal=+z seed=30 water=-8
+crystals crust 416 -832 -64 normal=+z seed=31 water=-8
+crystals crust 544 -704 -64 normal=+z seed=32 water=-8
+brushent trigger_multiple 128 -1024 0 832 -512 384 tex=AAATRIGGER target=pool_glow wait=1
+point game_text 480 -576 300 targetname=pool_glow message="pool: glow" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 480 -768 200 255 220 170 110
+point light_surface 480 -768 -40 convertto=light _light="255 160 50 50" _tex=!mn_watglow
+room POOL_DRAINED_LO 1056 -896 -128 1312 -640 -24 tex=mn_crustwall
+room POOL_DRAINED_HI 1056 -896 -24 1312 -640 0
+brushent func_water 1056 -896 -128 1312 -640 -64 tex=!mn_water skin=-3 WaveHeight=0 rendermode=2 renderamt=150
+crystals spire 1184 -768 -128 normal=+z seed=40 water=-64
+crystals crust 1104 -832 -128 normal=+z seed=41 water=-64
+crystals wallcluster 1056 -720 -96 normal=+x seed=42 water=-64
+crystals wallcluster 1312 -800 -48 normal=-x seed=43 water=-64
+brushent trigger_multiple 832 -1024 0 1536 -512 384 tex=AAATRIGGER target=pool_drained wait=1
+point game_text 1184 -576 300 targetname=pool_drained message="pool: drained (old line -24, water -64)" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1184 -768 200 255 220 170 110
 # Living crystal is light (2026-12-07): every mn_crys_live face emits.
-point light_surface 1408 -900 100 convertto=light _light="255 170 60 60" _tex=mn_crys_live
+point light_surface 128 -900 100 convertto=light _light="255 170 60 60" _tex=mn_crys_live
+
+# East, the gallery (slice 40, 2026-12-07): Naica's crossing, made by hl-tools/map/beampath.py (seed 1)
+# after Andrei's crystaltest_challenge: five beams out of the side walls, each its own heading (at least
+# 15 degrees off the last: none parallel), rise, length and width; walk up a beam to its high end and jump
+# to the next, gaps 119-174, until the ledge at 152. The simulation checked every jump against Half-Life's
+# (speed 320, jump 45, gravity 800). The beams end in a ridge (ridge=1). Blades by every foot.
+room GALLERY 1536 -384 -320 3008 384 512
+room LEDGE 3008 -192 152 3264 192 408
+crystals beam 1665 -384 -155 normal=+y seed=8725 yaw=74 rise=19.5,19.5 length=633,633 width=171,171 flat=0.73,0.73
+crystals beam 1984 384 -31 normal=-y seed=2763 yaw=292 rise=11.4,11.4 length=521,521 width=146,146 flat=0.69,0.69
+crystals beam 2457 -384 -30 normal=+y seed=2127 yaw=107 rise=10.7,10.7 length=737,737 width=143,143 flat=0.72,0.72
+crystals beam 2603 -384 -108 normal=+y seed=835 yaw=77 rise=18.4,18.4 length=708,708 width=161,161 flat=0.75,0.75
+crystals beam 2910 -384 -79 normal=+y seed=8063 yaw=95 rise=24.1,24.1 length=569,569 width=170,170 flat=0.66,0.66
+crystals blade 1600 -384 -175 normal=+y seed=1 give=1
+crystals blade 1765 -384 -115 normal=+y seed=21 give=1
+crystals blade 1864 384 -51 normal=-y seed=2 give=1
+crystals blade 2084 384 9 normal=-y seed=22 give=1
+crystals blade 2337 -384 -50 normal=+y seed=3 give=1
+crystals blade 2557 -384 10 normal=+y seed=23 give=1
+crystals blade 2483 -384 -128 normal=+y seed=4 give=1
+crystals blade 2703 -384 -68 normal=+y seed=24 give=1
+crystals blade 2790 -384 -99 normal=+y seed=5 give=1
+crystals blade 2920 -384 -39 normal=+y seed=25 give=1
+crystals blade 1820 -200 -320 normal=+z seed=40 give=1
+crystals blade 2220 150 -320 normal=+z seed=41 give=1
+crystals blade 2620 -100 -320 normal=+z seed=42 give=1
+crystals blade 2120 100 512 normal=-z seed=43 give=1
+brushent trigger_multiple 1536 -384 -320 3264 384 512 tex=AAATRIGGER target=name_gallery wait=1
+point game_text 2220 0 400 targetname=name_gallery message="gallery: cross on the beams to the ledge" x=-1 y=0.8 holdtime=1.2 fadein=0.05 fadeout=0.3 color="255 200 120" channel=1 spawnflags=1
+light 1720 0 400 255 220 170 180
+light 2220 0 400 255 220 170 180
+light 2720 0 400 255 220 170 180
+light 3136 0 380 255 220 170 100
+# The beams glow as the ore does (2026-12-07): their faces emit.
+point light_surface 2220 0 300 convertto=light _light="255 180 70 120" _tex=mn_crysbeam
+point light_surface 2220 40 300 convertto=light _light="255 180 70 120" _tex=mn_crysbeam2
