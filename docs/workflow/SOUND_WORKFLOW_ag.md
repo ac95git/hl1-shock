@@ -12,7 +12,7 @@ the pipeline reads; the repo holds the converted file. Companion to
 
 | | Path |
 | --- | --- |
-| Hand-made tier (his exports; **nothing writes here but Andrei**) | `E:\Projects\hl-materials\sounds\src\<engine path>` |
+| Hand-made tier (his exports; **nothing writes here but Andrei**) | `D:\Projects\halflife\hl-materials\sounds\src\<engine path>` |
 | Shipped sounds, source of truth for the install | repo `sound/<engine path>.wav` |
 | Install copy | `D:\GameLibrary\steam\steamapps\common\Half-Life\topmod\sound\` |
 | The stock set, for neighbours and references | `...\Half-Life\valve\sound\` |
@@ -97,7 +97,7 @@ Two steps, and only the second closes an entry:
 ## Adding a sound
 
 1. Read the ART_DEBT entry, or write the row: the event, the neighbours, what it must say.
-2. Make it in FL Studio. Export to `E:\Projects\hl-materials\sounds\src\<engine path>` in any format.
+2. Make it in FL Studio. Export to `D:\Projects\halflife\hl-materials\sounds\src\<engine path>` in any format.
 3. `python ../hl-tools/sound/convert.py <engine path> --check <neighbour> [--loop] [--install]`.
 4. Point the code at the path if it is a new sound; rebuild both DLLs (the build installs them). A
    replacement for a stock path needs no code change.

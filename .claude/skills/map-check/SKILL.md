@@ -53,7 +53,7 @@ for his verdict before committing — [verify in game before committing](../../.
 After his yes: commit the exported `.map` (never the `.bsp`), with what was built in the commit
 message, and add learned-only bullets to `docs/workflow/CRAFT_LOG.md` if the session taught something.
 
-`mapcheck.py` lives in `E:\Projects\hl-tools` (run it from the mod repo's root, as above). Its paths
+`mapcheck.py` lives in `D:\Projects\halflife\hl-tools` (run it from the mod repo's root, as above). Its paths
 are in that repo's `config.toml`: the compilers in `D:\Apps\J.A.C.K\halflife`, the install in
 `topmod\maps`; the compile runs with the current directory on the game's drive because `worldspawn`'s
 wad paths are drive-relative.

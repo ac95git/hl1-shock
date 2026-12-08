@@ -9,7 +9,7 @@ D:\GameLibrary\steam\steamapps\common\Half-Life SDK
 ```
 
 It is read-only. Nothing in it is changed; what the mod takes from it is copied to
-`E:\Projects\hl-materials` or into the repo first.
+`D:\Projects\halflife\hl-materials` or into the repo first.
 
 **Look here before asking for a decompile.** If a model's source is in this folder, it is Valve's original
 source, with the original sequence names, events and controllers. A Crowbar decompile only reconstructs those

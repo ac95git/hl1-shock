@@ -28,7 +28,7 @@ The human file is [WORKER.md](WORKER.md). Built 2026-12-06, live in Andrei's Ble
 
 ## Where it lives
 
-All under `E:\Projects\hl-materials\models\agent\worker\`:
+All under `D:\Projects\halflife\hl-materials\models\agent\worker\`:
 - `live\steps\` — the passes, run in order against the live scene: `06v3_body` → `07b_head_slick` →
   `08_helmet` → `09_gear` → `09b_braces` → `09c_gloves_boots` → `09d_edges`, then `tex.py bake` (runs `10_textures`, converts to BMP, runs
   `11_show_tex`). `_lib.py` holds the shared helpers. `04_torso`, `05_limbs`, `07_head` are superseded.

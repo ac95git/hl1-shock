@@ -16,7 +16,7 @@ separate kind: full-colour renders of each thing's world model. The Health Syrin
 - The art is code or a hand-drawn PNG. An icon is changed by editing its script or its drawing and
   re-running, never by editing the `.spr`.
 - A hand-drawn icon is one PNG, **greyscale on black**, about sixteen times its largest shipped size,
-  at `E:\Projects\hl-materials\sprites\src\<name>.png`, named as its `hud.txt` name (or the weapon's
+  at `D:\Projects\halflife\hl-materials\sprites\src\<name>.png`, named as its `hud.txt` name (or the weapon's
   classname). That folder is Andrei's: no script or agent writes there.
 - The drawing's rules are the engine's: draw the highlights, not the outlines (black is transparent);
   no alpha; judge the 20-pixel version first, and make the part that names the thing heavier than in life.

@@ -69,7 +69,7 @@ trim and timber, shapes that are not boxes (done), lighting, detail from brushes
 editor, then map two greyboxed by him. **Modelling**: the pickaxe's second cut, the alien grunt's
 melee weapon from nothing, the energy rifle, then improving existing models, textures first and a mesh
 edit on a decompile after. No monster from scratch; the hand-made tier's rule in CLAUDE.md
-(sources under `E:\Projects\hl-materials`, a script turns them into what ships) stands unchanged.
+(sources under `D:\Projects\halflife\hl-materials`, a script turns them into what ships) stands unchanged.
 
 ## Considered
 

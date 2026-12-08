@@ -53,7 +53,7 @@ starts earlier, as a grill, a spec and 2D plans in the Map Planner. What a map m
 - One rock texture for walls and roofs: `-0TNNL_RCK1`.
 
 **The mod's WAD**
-- Source PNGs at final size in `E:\Projects\hl-materials\textures\wad\`. No script writes there, except the agent's recolours in `generated\`.
+- Source PNGs at final size in `D:\Projects\halflife\hl-materials\textures\wad\`. No script writes there, except the agent's recolours in `generated\`.
 - `topmod.wad` ships as a copy in `wads/` and in `topmod/`, by hand, in the same sitting.
 - In J.A.C.K., add the installed WAD on `D:`, never the repo's copy.
 

@@ -228,7 +228,7 @@ The cable (`cable` line) runs transit to face 100 over the floor, 2 × 2 on brac
 between them; a **junction box** (10 × 10 × 12) at every turn, drop and split, with an arm to the rock;
 branches cross the roof to the south roads; every lit lamp has a tee box and a lead. The lens is a
 placeholder (ART_DEBT.md, "The mine's lamps"). The gauge-36 sketch before the lamps is backed up in
-`E:\Projects\hl-materials\maps\backup\mines2-2026-12-02\`.
+`D:\Projects\halflife\hl-materials\maps\backup\mines2-2026-12-02\`.
 
 **The hum** is `alien_powernode.wav` (see *The node*).
 

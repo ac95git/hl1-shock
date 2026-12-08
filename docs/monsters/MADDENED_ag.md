@@ -69,7 +69,7 @@ script, because a scripted monster's Suspicion is frozen), no schedule of his ow
 
 `models/maddened.mdl`, 23 bones, two bodyparts, thirteen sequences; 114 KB and 11 textures as first built,
 before the hair skin families were added. Built by `maddened_build.py` from Andrei's Crowbar decompile of **Ivan** at
-`E:\Projects\hl-materials\models\decompiled\npcs\ivan\`, plus two files from the SDK's
+`D:\Projects\halflife\hl-materials\models\decompiled\npcs\ivan\`, plus two files from the SDK's
 `Player Models/player/` ([HL_SDK.md](../workflow/HL_SDK.md)). Ivan is the protagonist of Half-Life's early
 builds, a bearded man with a madman's stare in a bulkier suit that is not the mod's, shipped by the 25th
 anniversary update as a multiplayer model. The SDK's deathmatch roster (Gordon, the helmet, Barney, the
@@ -94,7 +94,7 @@ roadmap reaches him.
   suit colours, if the maddened ever wear the mod's suit, are not on him.
 - **Hair colours.** Five skin families (brown, black, grey, ginger, blond), picked at random in Spawn,
   made by `maddened_build.py` from the hair masks Andrei painted in Paint.NET over drafts from
-  `hl-tools/model/hair_mask_draft.py`; the masks live in `E:\Projects\hl-materials\textures\skins\ivan\`.
+  `hl-tools/model/hair_mask_draft.py`; the masks live in `D:\Projects\halflife\hl-materials\textures\skins\ivan\`.
   The masks' soft edges leave a thin brown line on the light colours, accepted.
 - **Sequences and activities.** `idle` and `look_idle` (ACT_IDLE), `walk` (`walk2handed`, ACT_WALK, 26
   fps, linear movement extracted), `run` (`run2`, ACT_RUN, 40 fps), `swing` (ACT_MELEE_ATTACK1: the

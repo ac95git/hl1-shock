@@ -493,7 +493,7 @@ Phantom at the Medical door, Silent Kill in the far corner at (14,0).
 
 **Built, untested in game**: the fifth Module, and the Stealth region's reveal gate. Night vision
 **adapted from Opposing Force's**, whose updated source is on this machine at
-`E:\Projects\halflife-op4-updated`. `item_nightvision` (`dlls/items.cpp`) opens `EGate::NightVision`; it
+`D:\Projects\halflife\reference\halflife-op4-updated`. `item_nightvision` (`dlls/items.cpp`) opens `EGate::NightVision`; it
 needs the suit, turns off a lit flashlight first, and stands in on `models/w_silencer.mdl` with the
 placeholder sentence `!HEV_A1`. **The flashlight stays until the Module is found**; with the gate open,
 `impulse 100` (`FlashlightTurnOn` / `FlashlightTurnOff`) sets `EF_NIGHTVISION` instead of `EF_DIMLIGHT` —

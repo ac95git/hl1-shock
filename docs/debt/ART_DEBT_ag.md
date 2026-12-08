@@ -46,7 +46,7 @@ The rest of this entry is the steel and fault rock, the first three:
 
 ### Current stand-in
 
-Derived by the agent on 2026-11-22 into `E:\Projects\hl-materials\textures\wad\generated\`, all from valve's own
+Derived by the agent on 2026-11-22 into `D:\Projects\halflife\hl-materials\textures\wad\generated\`, all from valve's own
 textures: `steelset` and `steelclamp` are `STEEL` (80 × 128) remapped to the dark range of Andrei's
 `{truss_dark` (beams middle tone 38, clamps a step lighter at 63 so the joints read), no rust;
 `faultrock` is `-0TNNL_RCK1` at about two-thirds brightness with more contrast and a cool, wet cast.
@@ -64,7 +64,7 @@ sets with lagging. Dark painted steel matching the mines1 trusses; bare worn met
 
 ### Done when
 
-Andrei's own PNGs of the three names sit in `E:\Projects\hl-materials\textures\wad\` (which then wins over
+Andrei's own PNGs of the three names sit in `D:\Projects\halflife\hl-materials\textures\wad\` (which then wins over
 `generated\`: delete the derived ones, since wadpack refuses a name in both) and the WAD is repacked.
 
 ## Water and seams
@@ -496,7 +496,7 @@ A pickaxe in hand, on the floor, in the bucket and in the Grid reads as a pick, 
 ### Scope
 `monster_maddened` in `dlls/maddened.cpp`; `models/maddened.mdl`, built by `hl-tools/model/blender/maddened_build.py`.
 See ROADMAP.md, "The cult and the maddened". The body is Ivan, Half-Life's original protagonist from the
-25th anniversary update, decompiled by Andrei into `E:\Projects\hl-materials\models\decompiled\npcs\ivan\`,
+25th anniversary update, decompiled by Andrei into `D:\Projects\halflife\hl-materials\models\decompiled\npcs\ivan\`,
 as the one and only body. Five hair-colour face variants exist (picked at random in Spawn).
 
 ### Current stand-ins
@@ -668,7 +668,7 @@ A Shard on the floor is a crystal at a glance, and its Grid Icon is rendered fro
 
 ### Scope
 `models/w_suit.mdl` and `models/w_suitT.mdl`, compiled from
-`E:\Projects\hl-materials\models\smd\w_suit` by `hl-tools/model/blender/suit_world.py`. Placed by `item_suit`
+`D:\Projects\halflife\hl-materials\models\smd\w_suit` by `hl-tools/model/blender/suit_world.py`. Placed by `item_suit`
 (`dlls/items.cpp`), whose `variant` keyvalue sets the entity's skin on spawn.
 
 ### Current stand-in
@@ -748,7 +748,7 @@ the bar.
 ## The crossbow viewmodel — hand clips through the stock
 
 ### Scope
-`models/v_crossbow.mdl`, compiled from `E:\Projects\hl-materials\models\smd\v_crossbow` by `gloves_rollout.py`.
+`models/v_crossbow.mdl`, compiled from `D:\Projects\halflife\hl-materials\models\smd\v_crossbow` by `gloves_rollout.py`.
 
 ### What's wrong
 Seen in game on 2026-09-12 after the glove skins went in: the right hand intersects the crossbow's stock
@@ -880,7 +880,7 @@ tell it is ready without looking at the screen edge, and sees a Follow-Up coming
 ## The Cleave swing — imported from Half-Life: Extended
 
 ### Scope
-`cleave.smd` in `E:\Projects\hl-materials\models\smd\v_crowbar\v_crowbar_anims\` and
+`cleave.smd` in `D:\Projects\halflife\hl-materials\models\smd\v_crowbar\v_crowbar_anims\` and
 `...\v_katana\v_crowbar_anims\` (one file, copied), compiled as sequence 11 (`CROWBAR_CLEAVE`) into
 `models/v_crowbar.mdl` and `models/v_katana.mdl`; `cleave_swing_time` in `dlls/game.cpp` is set to its
 length.
@@ -888,7 +888,7 @@ length.
 ### What it is
 `attack_swing_miss3` from **Half-Life: Extended**'s crowbar viewmodel (the mod installed on this
 machine as `Half-Life/hl_extended`; the decompile is at
-`E:\Projects\hl-materials\models\decompiled\crowbar_hl_exetended\v_crowbar\`), one of the three extra swing
+`D:\Projects\halflife\hl-materials\models\decompiled\crowbar_hl_exetended\v_crowbar\`), one of the three extra swing
 animations that mod adds after Valve's eleven. Its 45-bone rig carries Valve's eleven bones first,
 under other names and with identical rest values, so `hl-tools/model/smd_retarget.py` moved it onto
 our hands as a rename and a prune of the fingers and the left arm — the numbers are the original
@@ -923,9 +923,9 @@ Either README.md credits Half-Life: Extended for the animation under a licence t
 ## The longsword moveset — imported from Age of Chivalry
 
 ### Scope
-`E:\Projects\hl-materials\models\smd\v_katana_aoc\` — the probe compiled by `hl-tools/model/blender/katana_aoc.py`
+`D:\Projects\halflife\hl-materials\models\smd\v_katana_aoc\` — the probe compiled by `hl-tools/model/blender/katana_aoc.py`
 on 2026-09-16 from Andrei's Crowbar decompile of Age of Chivalry's `v_longsword.mdl` at
-`E:\Projects\hl-materials\models\decompiled\aoc\v_longsword\`. Nothing in the repo's `models/`; in the install
+`D:\Projects\halflife\hl-materials\models\decompiled\aoc\v_longsword\`. Nothing in the repo's `models/`; in the install
 only as a session's drop-in over `v_katana.mdl` (`--install`), for judging in HLMV and in game
 (ROADMAP.md, *The longsword moveset*).
 
@@ -1039,7 +1039,7 @@ the Skill Tree each filled Slot's Module opens from its glyph alone.
 ### What it is
 The noise overlay Opposing Force's night vision tiles over the screen, copied from the gearbox install
 into this repo's `sprites/` and the mod dir's `topmod/sprites/` and adapted 2026-09-16
-([SKILL_TREE.md](../systems/SKILL_TREE_ag.md#the-night-vision-module)) alongside `E:\Projects\halflife-op4-updated`,
+([SKILL_TREE.md](../systems/SKILL_TREE_ag.md#the-night-vision-module)) alongside `D:\Projects\halflife\reference\halflife-op4-updated`,
 where the updated source lives. It is Gearbox's asset, not this mod's; the eye-level client dlight beside
 it is new code with no art of its own.
 
@@ -1146,7 +1146,7 @@ window says *green*. The SMD and QC are the SDK's, the textures the shipped T fi
 `batside.BMP` is 100 wide against the shipped 116). `$externaltextures` dropped, so one file ships.
 `item_core` uses it and is precached in `W_Precache`; the light rows are the Core in the beam's
 yellow-green and the battery in its window's teal (50, 220, 185), both 8 units up. The sheet in
-`E:\Projects\hl-materials\renders\w_core\` shows a variant with the body washed 0.15 toward the green, not shipped.
+`D:\Projects\halflife\hl-materials\renders\w_core\` shows a variant with the body washed 0.15 toward the green, not shipped.
 The HUD icon is still the gauss's.
 
 ### Done when
@@ -1264,7 +1264,7 @@ A stock texture reads as the thing it was painted for — glass, water, a telepo
 field the player's Shield is made of, which is the whole point of the teaching scene.
 
 ### What to look for
-A texture of Andrei's in `E:\Projects\hl-materials\textures\wad\`, packed into `topmod.wad` by `wadpack.py`, that
+A texture of Andrei's in `D:\Projects\halflife\hl-materials\textures\wad\`, packed into `topmod.wad` by `wadpack.py`, that
 reads as kin to the first-person Shield: an energy surface with some structure, luminous when drawn additive,
 and tiling on a wall of any size.
 
@@ -1288,7 +1288,7 @@ All four are someone else's: the volley's is the Nihilanth's own voice, which a 
 recognise and misread backwards, the Overcharge's is the tripmine's, and the Binding is a spark from a button, not metal giving way.
 
 ### What to look for
-From FL Studio into `E:\Projects\hl-materials\sounds\src\`: a long rising charge that tells the player *when* over
+From FL Studio into `D:\Projects\halflife\hl-materials\sounds\src\`: a long rising charge that tells the player *when* over
 2.5 s (and still reads at 1.75 s); a short, clearly different rise for the volley; a crack with a ring of
 metal for a Binding; and a Ward that sounds like a field failing. None may share a timbre with the Pulse's
 deflect (`weapons/cbar_hit1/2.wav`), per *The Pulse — sounds* above.
@@ -1316,7 +1316,7 @@ line above, now the Sample's). A borrowed Xen hollow is not a hum a miner would 
 
 ### What to look for
 A Sample that reads as one pure crystal, cut and whole, in the amber of the deposits, the Shard and the
-beams; its Grid Icon rendered from it. From FL Studio into `E:\Projects\hl-materials\sounds\src\`: a low hum
+beams; its Grid Icon rendered from it. From FL Studio into `D:\Projects\halflife\hl-materials\sounds\src\`: a low hum
 that can be laid one per level and overlap, and a hard stop for the beams breaking.
 
 ### Done when
@@ -1339,7 +1339,7 @@ line: a lit lens and a dead one.
 ### What to look for
 `mn_lamp`: a small warm lens behind a wire guard's shadow, painted at its final size (8 × 6 is the face;
 16 × 16 is enough), and `mn_lamp_dead`, the same glass unlit and grimed. Both in
-`E:\Projects\hl-materials\textures\wad\`, named by TEXTURE_THEME.md's prefix rule.
+`D:\Projects\halflife\hl-materials\textures\wad\`, named by TEXTURE_THEME.md's prefix rule.
 
 ### Done when
 `LENS` and `DEADLENS` in `greybox.py` name the two textures and the map's `light_surface` points at

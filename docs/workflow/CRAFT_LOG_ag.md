@@ -141,7 +141,7 @@ column in the QC's `$texturegroup`. Andrei: "now it is up to taste."
 **The result:** head 19.45 → 11.9 units long, 5.89 → 2.87 tall, a profile from 0.99 at the eye to 0.09
 along the blade; an upturned back spike (Andrei's design) in place of the square poll; the shaft ovalled
 to 1.0 × 0.81 in nine rings; 403 → 503 triangles; smooth-shaded and on chrome. The full record and the
-recovery procedures are in `E:\Projects\hl-materials\models\blender\v_pickaxe\BRIEF.md`. The head's
+recovery procedures are in `D:\Projects\halflife\hl-materials\models\blender\v_pickaxe\BRIEF.md`. The head's
 geometry is symmetric to within 0.005 (centred on y = −0.005): an apparent asymmetry in game is the
 surface — UV islands or 22-gons triangulating differently — not the shape.
 

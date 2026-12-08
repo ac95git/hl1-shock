@@ -76,7 +76,7 @@ in-memory copy and the edit vanishes without a word. Check `Get-Process jack` fi
 
 ## Tools
 
-Under `hl-tools/map/`, in the tools repo `E:\Projects\hl-tools` (its README is the catalogue; machine
+Under `hl-tools/map/`, in the tools repo `D:\Projects\halflife\hl-tools` (its README is the catalogue; machine
 paths in its `config.toml`). Run from this repo's root as `python ../hl-tools/map/<tool>.py`. Python 3,
 Pillow for the plan. The one-shot generators are in `hl-tools/archive/`. **The Map Planner** in the
 tools app (`..\hl-tools\hl-tools.bat`) shows a spec's plan, its rooms and the notes on it — see
@@ -177,7 +177,7 @@ comes from.
 
 ### Planning in the app
 
-**The Map Planner** is a page of the tools app (`E:\Projects\hl-tools\hl-tools.bat`; what it shows is in
+**The Map Planner** is a page of the tools app (`D:\Projects\halflife\hl-tools\hl-tools.bat`; what it shows is in
 that repo's README). It lists every `maps/*.rooms.txt`, builds the chosen one with `greybox.py` in
 memory, and draws it: zones coloured by floor level, walls sectioned at each zone's own floor + 40,
 steel, rails, the track, entities and notes. Clicking a zone opens its inspector — what it is, how big,
@@ -267,7 +267,7 @@ with).
 
 ## Decompiled Half-Life maps
 
-Andrei keeps decompiles of the stock campaign under `E:\Projects\hl-materials\maps\decompiled\`, made
+Andrei keeps decompiles of the stock campaign under `D:\Projects\halflife\hl-materials\maps\decompiled\`, made
 with the Half-Life Unified SDK's map decompiler ("Tree strategy", its brush-rebuilding mode). Each map
 comes as `<name>.map` in Valve 220, a `<name>_generated.wad` holding the textures the tool pulled out of
 the BSP, and a `<name>.log`. Present so far: the tram ride, `c0a0` to `c0a0e`, and Anomalous Materials,
@@ -286,7 +286,7 @@ tiny volumes and unsplit brushes in the log.
 The first texture the mod needed of its own was the crystal, which no stock WAD carries and which
 ART_DEBT.md wants to agree in hue with the Shard, the arcs and the Heart.
 
-- **The source tier is `E:\Projects\hl-materials\textures\wad\<name>.png`**, painted by Andrei at final
+- **The source tier is `D:\Projects\halflife\hl-materials\textures\wad\<name>.png`**, painted by Andrei at final
   size: sides multiples of 16, 256 or under to sit beside valve's, the file name the texture name (15
   characters or fewer), and valve's name conventions for the special ones (`{` masked, with alpha 0 as
   the clear colour; `!` water; `sky`, `aaatrigger`, `null`, `clip`). **No script writes into that

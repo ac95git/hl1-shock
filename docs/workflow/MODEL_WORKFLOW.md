@@ -43,7 +43,7 @@ nothing. Companion to [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) for 2D.
 - A model is made by a script from sources: a change is a change to the script and a re-run, never a hand
   edit of an exported file.
 - Shipped `.mdl` files live in the repo's `models/` and are copied to `topmod/models/` by hand. Sources stay
-  in `E:\Projects\hl-materials`.
+  in `D:\Projects\halflife\hl-materials`.
 - `models\blender\<name>\` is Andrei's: no agent or script writes into it, except the project's
   `BRIEF.md`. Where a model has both a decompile and a `blender/` folder, `blender/` wins.
 - Every hand-made project opens with a `BRIEF.md` written by the CLI agent; the outcome goes at its foot.

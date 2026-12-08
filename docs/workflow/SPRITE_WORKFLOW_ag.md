@@ -116,7 +116,7 @@ are for the ones that do not (the RPG, the egon face-on, the battery, the grenad
 the satchel). `--roll` turns the image; a label reading upside down is the usual reason. The tripmine has
 no world model — its pickup is the viewmodel's `tripmine_boned_world` submodel, and that SMD is the input.
 
-Review by contact sheet (`E:\Projects\hl-materials\renders\icons\sheet.png`, a few lines of Pillow) and then in
+Review by contact sheet (`D:\Projects\halflife\hl-materials\renders\icons\sheet.png`, a few lines of Pillow) and then in
 the Grid. The only judgement that matters is whether the thing is recognisable at Footprint size over the
 bare lattice, since there is no box behind it.
 
@@ -163,7 +163,7 @@ be drawn instead of scripted, and the pipeline takes it from the PNG on.
 
 **The source.** One PNG per icon, drawn in paint.net, **greyscale on black**, at about sixteen times the
 largest size it ships at — 512 pixels across for an item icon whose largest bucket is 132, wider than tall
-for a weapon selection sprite (its frame is 510×135). It lives at `E:\Projects\hl-materials\sprites\src\<name>.png`,
+for a weapon selection sprite (its frame is 510×135). It lives at `D:\Projects\halflife\hl-materials\sprites\src\<name>.png`,
 named as its `hud.txt` name (`item_shard.png`) or, for a weapon selection sprite, the weapon's classname
 (`weapon_katana.png`). **That folder is never written by a script or an agent**: it is Andrei's, the way a
 decompile folder is Crowbar's, and a re-run of anything cannot eat a drawing.
@@ -210,8 +210,8 @@ free with the modelling work.
 1. Pick the family and therefore the sizes. Add the name to the `spriteName` column of the shared
    table (`inventory_defs.h`, `skill_defs.h`) or the constant that names it, in the same change.
 2. Either write `hl-tools/sprite/icons/<name>.py`, modelled on `syringe.py`, and iterate on the preview
-   sheet — or draw `E:\Projects\hl-materials\sprites\src\<name>.png` (above) and run
-   `python ../hl-tools/sprite/from_png.py E:\Projects\hl-materials\sprites\src\<name>.png <name> --family <family> --preview <sheet>.png`,
+   sheet — or draw `D:\Projects\halflife\hl-materials\sprites\src\<name>.png` (above) and run
+   `python ../hl-tools/sprite/from_png.py D:\Projects\halflife\hl-materials\sprites\src\<name>.png <name> --family <family> --preview <sheet>.png`,
    which does steps 3 and 4 itself (`--hud <valve>/sprites/hud.txt` for the regeneration; `--selected`
    for a weapon).
 3. Scripted path: run the icon script with `OUT_DIR = sprites/top`, delete the PNGs it leaves there

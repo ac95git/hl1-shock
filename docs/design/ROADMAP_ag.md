@@ -616,7 +616,7 @@ only recorded here, and what is still open.
 - **Viewmodel and world model are the mod's own.** The Dystopia blade on Half-Life's crowbar hands
   and the crowbar's eleven animations in their original order, so the crowbar's `CROWBAR_*` sequence
   indices drive it unchanged, and the Dystopia prop lying flat for the floor. Sources in
-  `E:\Projects\hl-materials\models\smd\{v,w}_katana`, made by the loop in [MODEL_WORKFLOW.md](../workflow/MODEL_WORKFLOW.md).
+  `D:\Projects\halflife\hl-materials\models\smd\{v,w}_katana`, made by the loop in [MODEL_WORKFLOW.md](../workflow/MODEL_WORKFLOW.md).
   The `p_` model, the sounds and the HUD icon are the crowbar's; [ART_DEBT.md](../debt/ART_DEBT.md) has them.
 
 **The two clicks — settled 2026-09-13 while shaping the [Energy Route](#energy), built 2026-09-14 with
@@ -649,7 +649,7 @@ the longsword moveset below takes over, is the identity question v1 in game rais
 Still a candidate for [Evolutions](#weapon-evolutions).
 
 **The longsword moveset — probe built 2026-09-16, not yet judged.** Age of Chivalry's `v_longsword`
-viewmodel (decompiled by Andrei to `E:\Projects\hl-materials\models\decompiled\aoc\v_longsword`) carries a
+viewmodel (decompiled by Andrei to `D:\Projects\halflife\hl-materials\models\decompiled\aoc\v_longsword`) carries a
 two-handed moveset that may suit the katana better than the crowbar's one-armed swings: idle, draw,
 holster, two swings, a stab, a block and a deflect, on a 44-bone ValveBiped rig with both arms and
 fingers. Shaped in a grilling session the same day:
@@ -662,7 +662,7 @@ fingers. Shaped in a grilling session the same day:
   (the only AoC hand mesh under GoldSrc's 2048-vertex submodel limit; the knight's is 4,200) in flat
   stand-in colours and a `blade` bodygroup holding the decompiled longsword and the katana blade, so the
   same swing is seen with the sword it was made for and with ours. Output
-  `E:\Projects\hl-materials\models\smd\v_katana_aoc\v_katana_aoc.mdl`; ships nowhere. **Seen in HLMV the same
+  `D:\Projects\halflife\hl-materials\models\smd\v_katana_aoc\v_katana_aoc.mdl`; ships nowhere. **Seen in HLMV the same
   day — "has potential" — and rebuilt as a game drop-in** (`--install` copies it over the install's
   `v_katana.mdl`; the repo's `models/v_katana.mdl` restores it): the katana first in its bodygroup so
   body 0 shows it, the trail's three attachments bone-local on the sword bone, the blade's cold and hot
@@ -2286,7 +2286,7 @@ missing is a **partial** destruction path: today a monster is either intact or e
 
 ### Where the design comes from
 
-**Delta Particles** — sources at `E:\Projects\dp_allSources(maps+code)_v13\_codeSRC`, which ships this
+**Delta Particles** — sources at `D:\Projects\halflife\reference\delta-particles\dp_allSources_v13\_codeSRC`, which ships this
 across twelve monsters. References below are marked **`dp:`** to keep them apart from ours.
 
 Port the *design*, not the code. The design is sound; the implementation is the same forty-line block
@@ -2502,7 +2502,7 @@ can never assume, and because the same comfort goal is met better inside the Pul
 | **Hook** | A grappling hook, in the manner of Opposing Force's barnacle grapple. **Low priority since 2026-09-17**: kept as an alternative for navigation and combat, and nothing in the game is designed to need it | — |
 | **Double jump** | A second jump in the air. **New 2026-09-17, the sixth Module**, found later in Xen, filling the **legs Slot** the Status page left open. It also unlocks the Air Dash node. Where exactly it is found is open (the vortigaunt's first hand-over after the teleport was proposed) | — |
 | **The alien Module** (unnamed) | A platform for alien weapons that run on **Cores**; the summon weapon is its first. **Built 2026-09-16, untested in game, via a stand-in pickup** — the freed alien slave's actual hand-over is not built. | — |
-| **Night Vision** | Opposing Force's night vision, adapted from `E:\Projects\halflife-op4-updated`. Gates the Stealth region of the Skill Tree. **Built 2026-09-16, untested in game.** | **The flashlight**, which stays until the Module is found |
+| **Night Vision** | Opposing Force's night vision, adapted from `D:\Projects\halflife\reference\halflife-op4-updated`. Gates the Stealth region of the Skill Tree. **Built 2026-09-16, untested in game.** | **The flashlight**, which stays until the Module is found |
 
 The Opposing Force grapple code will be added to the project for reference; nothing about the Hook should
 be designed against guesses until it is. With the air Dash, the long jump, the double jump and the Air
@@ -2959,7 +2959,7 @@ in [ADR-0012](../adr/0012-the-skill-tree-has-one-start-and-open-roads.md).
   checked: Stealth alone reaches 540 of 800 and needs Melee and Energy for the rest. See
   [SKILL_TREE.md](../systems/SKILL_TREE_ag.md#stealth).
 - **A fifth Module, Night Vision**, gates the Stealth region and replaces the flashlight when found; the
-  flashlight stays until then. Adapted from Opposing Force's, source at `E:\Projects\halflife-op4-updated`.
+  flashlight stays until then. Adapted from Opposing Force's, source at `D:\Projects\halflife\reference\halflife-op4-updated`.
 - **Energy's two loose ends closed**: Egon Focus is the SDK's narrow beam on right click, as it is; Quick
   Charge (57) is cut, the wave having no charge. Glass Cannon's 50 is the ceiling after every health bonus;
   the hub's rim Minors are Fortitude, Battery Capacity, Marksman and Melee Force.
@@ -4165,7 +4165,7 @@ Ranked by how much else is waiting on the answer.
 2. **Where are the Dash and the double jump found?** Proposed: the assassin boss, and the vortigaunt's
    first hand-over after the teleport.
 3. **The names**: the player, the facility, the company, the Heart, and whether *miner* is the final word.
-4. **The decompiled stock maps** (2026-09-19, `E:\Projects\hl-materials\maps\decompiled\`, the tram ride and
+4. **The decompiled stock maps** (2026-09-19, `D:\Projects\halflife\hl-materials\maps\decompiled\`, the tram ride and
    Anomalous Materials): a reference for proportions and construction to learn from, or brushwork to
    lift, which is a licensing question first. See [MAP_WORKFLOW.md](../workflow/MAP_WORKFLOW_ag.md#decompiled-half-life-maps).
    Not used until grilled.

@@ -14,7 +14,7 @@ synthetic burst only.
 
 ## Agreed
 
-- The hand-made tier is `E:\Projects\hl-materials\sounds\src\<engine path>`; nothing writes there but
+- The hand-made tier is `D:\Projects\halflife\hl-materials\sounds\src\<engine path>`; nothing writes there but
   Andrei, and the converter refuses to.
 - The path under the tier is the engine path; the export may be any format FL Studio writes, and what
   ships is always `sound/<path>.wav`.

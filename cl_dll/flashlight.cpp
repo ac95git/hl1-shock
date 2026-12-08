@@ -172,7 +172,7 @@ bool CHudFlashlight::Draw(float flTime)
 }
 
 // Night Vision (docs/systems/SKILL_TREE_ag.md, "The Night Vision Module"): the overlay
-// technique is Opposing Force's own (E:\Projects\halflife-op4-updated\cl_dll\
+// technique is Opposing Force's own (D:\Projects\halflife\reference\halflife-op4-updated\cl_dll\
 // flashlight.cpp, drawNightVision) -- a noise sprite re-picked at random each
 // frame and tiled across the screen with an additive draw, plus an eye-level
 // dlight so the dark is actually visible. Both are purely client-side: the

@@ -13,23 +13,23 @@ piece through it; its scripts are the worked example.
 
 | | Path |
 | --- | --- |
-| Working directory (sources, not in this repo) | `E:\Projects\hl-materials` |
-| Crowbar-decompiled stock and imported models | `E:\Projects\hl-materials\models\decompiled\<name>\` |
-| Hand-made models: Andrei's `.blend`, his exports, his textures, the brief | `E:\Projects\hl-materials\models\blender\<name>\` — agents and scripts only read it (the brief excepted), see below |
-| Models the agent makes: generated `.blend`, SMD, QC, BMPs, renders | `E:\Projects\hl-materials\models\agent\<name>\` — written only by its script in `hl-tools/model/agent/`, see below |
-| Sources we compile from (QC, SMDs, BMPs) | `E:\Projects\hl-materials\models\smd\<name>\` |
+| Working directory (sources, not in this repo) | `D:\Projects\halflife\hl-materials` |
+| Crowbar-decompiled stock and imported models | `D:\Projects\halflife\hl-materials\models\decompiled\<name>\` |
+| Hand-made models: Andrei's `.blend`, his exports, his textures, the brief | `D:\Projects\halflife\hl-materials\models\blender\<name>\` — agents and scripts only read it (the brief excepted), see below |
+| Models the agent makes: generated `.blend`, SMD, QC, BMPs, renders | `D:\Projects\halflife\hl-materials\models\agent\<name>\` — written only by its script in `hl-tools/model/agent/`, see below |
+| Sources we compile from (QC, SMDs, BMPs) | `D:\Projects\halflife\hl-materials\models\smd\<name>\` |
 | Blender scripts | `hl-tools/model/blender/` |
-| Renders | `E:\Projects\hl-materials\renders\<name>\` |
+| Renders | `D:\Projects\halflife\hl-materials\renders\<name>\` |
 | Repo tools | `hl-tools/model/` |
 | Blender (use **5.2**, with Blender Source Tools) | `D:\CreativeTools\Visual\Blender\blender.exe` |
 | studiomdl (the SDK's; Crowbar uses the same one) | `D:\GameLibrary\steam\steamapps\common\Half-Life SDK\Model Tools\studiomdl.exe` |
 | Crowbar, HLMV | `D:\CreativeTools\GameAssets\` |
 
 Compiled `.mdl` files that ship go in the repo under `models/` and are copied to `topmod/models/` by
-hand, the same arrangement as `sprites/`. Sources stay in `E:\Projects\hl-materials`; they run to megabytes.
+hand, the same arrangement as `sprites/`. Sources stay in `D:\Projects\halflife\hl-materials`; they run to megabytes.
 
 Older text and some tool descriptions below still say `models/src/<name>/` or `src/<name>/` for the
-compile sources; that is the folder now at `E:\Projects\hl-materials\models\smd\<name>\`.
+compile sources; that is the folder now at `D:\Projects\halflife\hl-materials\models\smd\<name>\`.
 
 ## The one rule
 
@@ -41,7 +41,7 @@ leaves out and `mdlinfo.py --extract-bmp` can supply.
 
 **Check the SDK before asking.** Valve's own sources for the cut monsters, the grunts, the player model,
 every stock viewmodel and every `w_` pickup are in the Half-Life SDK folder, listed in
-[HL_SDK.md](HL_SDK.md). Where a model is there, copy its folder into `E:\Projects\hl-materials\models\smd\<name>\`
+[HL_SDK.md](HL_SDK.md). Where a model is there, copy its folder into `D:\Projects\halflife\hl-materials\models\smd\<name>\`
 and work from it; no decompile is needed. Its QC may not be the exact file that built the shipped model,
 so compare it with `mdlinfo.py` on the `.mdl` first.
 
@@ -50,7 +50,7 @@ so compare it with `mdlinfo.py` on the `.mdl` first.
 [CLAUDE.md](../../CLAUDE.md#hand-made-art-the-rule) has the rule for every kind of art. Some models are
 made by Andrei, by hand, in Blender; this is where they live and how they reach the game.
 
-- **`E:\Projects\hl-materials\models\blender\<name>\` is his.** It holds the `.blend`, his own Source Tools
+- **`D:\Projects\halflife\hl-materials\models\blender\<name>\` is his.** It holds the `.blend`, his own Source Tools
   exports — `<name>_reference.smd`, and `anims/*.smd` for any animation of his — and `textures/*.png`
   as he paints them. **No agent and no script ever writes into it**, with one exception: the project's
   `BRIEF.md`, which the CLI agent writes and everyone appends the outcome to. Scripts read it and write into
@@ -114,7 +114,7 @@ models itself, only the ones Andrei asks for in his words.
   the scene from nothing with `bpy` and Blender's modifiers, on the shared `hl-tools/model/agent/kit.py`
   (scene reset, materials, bevelled plates, cables on curves, triangulate-and-export, the concept sheet
   renders). A change to the model is a change to the script and a re-run.
-- **Everything it writes goes to `E:\Projects\hl-materials\models\agent\<name>\`**, a generated tier:
+- **Everything it writes goes to `D:\Projects\halflife\hl-materials\models\agent\<name>\`**, a generated tier:
   the `.blend` (to open and look at, never to edit), SMD, QC, BMPs, renders. Nothing there is edited by
   hand; the next run replaces it. It never touches `blender\`.
 - **Stages, each judged by Andrei on one thing:** (1) silhouette — three grey concepts on one sheet,
@@ -346,7 +346,7 @@ animations:
 5. `smd_pose.py` with `idle1` frame 0 and `attack1` frame 5, rendered by `render_smd.py`, next to the
    vanilla crowbar through the same two steps as the calibration.
 
-Result: `E:\Projects\hl-materials\models\smd\v_katana\v_katana.mdl`, 11 bones, 689 triangles (577 before the
+Result: `D:\Projects\halflife\hl-materials\models\smd\v_katana\v_katana.mdl`, 11 bones, 689 triangles (577 before the
 sori's slicing), 5 textures before the glove skins, the crowbar's 11 sequences in order.
 
 ## Review

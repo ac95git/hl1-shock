@@ -21,35 +21,35 @@ The desktop agent reaches this folder through a bridge: a shell on this machine 
 
 ## Hand-made art: the rule
 
-Settled 2026-09-18, in a grill on the art workflow. **What Andrei makes by hand is a source file under `E:\Projects\hl-materials`, in a tier of its own that no agent or script ever writes into.** A script turns it into what ships; the repo holds the shipped file and the spec. [docs/debt/ART_DEBT.md](docs/debt/ART_DEBT.md) is the request queue for all of it.
+Settled 2026-09-18, in a grill on the art workflow. **What Andrei makes by hand is a source file under `D:\Projects\halflife\hl-materials`, in a tier of its own that no agent or script ever writes into.** A script turns it into what ships; the repo holds the shipped file and the spec. [docs/debt/ART_DEBT.md](docs/debt/ART_DEBT.md) is the request queue for all of it.
 
 | He makes | Where it lives | The script | Ships as |
 | --- | --- | --- | --- |
-| A model: `.blend`, his own SMD exports, `textures/*.png` | `E:\Projects\hl-materials\models\blender\<name>\`, opened by its `BRIEF.md` | `hl-tools/model/blender/blender_build.py` | `models/*.mdl` |
+| A model: `.blend`, his own SMD exports, `textures/*.png` | `D:\Projects\halflife\hl-materials\models\blender\<name>\`, opened by its `BRIEF.md` | `hl-tools/model/blender/blender_build.py` | `models/*.mdl` |
 | A map's layout, iterated as a plan before any `.map` | `maps/<name>.rooms.txt` (in the repo: it is the intent) | `hl-tools/map/greybox.py` | `maps/*.map`, then J.A.C.K. once |
-| An icon, greyscale on black | `E:\Projects\hl-materials\sprites\src\<name>.png` | `hl-tools/sprite/from_png.py` | `sprites/top/*.spr` and its `hud_additions.txt` lines; a weapon's selection pair goes to `sprites/weapon_<name>.txt` |
-| A sound, anything FL Studio exports | `E:\Projects\hl-materials\sounds\src\<engine path>.wav` | `hl-tools/sound/convert.py` | `sound/<path>.wav` |
-| A map texture, at final size | `E:\Projects\hl-materials\textures\wad\<name>.png` | `hl-tools/map/wadpack.py` | `wads/topmod.wad` |
+| An icon, greyscale on black | `D:\Projects\halflife\hl-materials\sprites\src\<name>.png` | `hl-tools/sprite/from_png.py` | `sprites/top/*.spr` and its `hud_additions.txt` lines; a weapon's selection pair goes to `sprites/weapon_<name>.txt` |
+| A sound, anything FL Studio exports | `D:\Projects\halflife\hl-materials\sounds\src\<engine path>.wav` | `hl-tools/sound/convert.py` | `sound/<path>.wav` |
+| A map texture, at final size | `D:\Projects\halflife\hl-materials\textures\wad\<name>.png` | `hl-tools/map/wadpack.py` | `wads/topmod.wad` |
 
 Each workflow doc below has the rules for its tier.
 
 **The agent's own models** (since 2026-12-02, [ADR-0017](docs/adr/0017-the-agent-has-a-modelling-lane-of-its-own.md)):
 a headless `bpy` script in `hl-tools/model/agent/<name>.py` is the source, its output is the generated
-tier `E:\Projects\hl-materials\models\agent\<name>\`, and only what Andrei asks for gets made. His tier
+tier `D:\Projects\halflife\hl-materials\models\agent\<name>\`, and only what Andrei asks for gets made. His tier
 is untouched. See [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW_ag.md#the-agents-lane-modelsagentname).
 
 ## Tools and materials: two repos beside this one
 
 Split out on 2026-12-02, in a grill (both local git, never pushed):
 
-- **`E:\Projects\hl-tools`** — every tool and script: `map\`, `model\` (with `blender\`), `sprite\`,
+- **`D:\Projects\halflife\hl-tools`** — every tool and script: `map\`, `model\` (with `blender\`), `sprite\`,
   `sound\`, `archive\` for spent one-shots, and `app\`, the Windows app (Python + pywebview) that hosts
   them as pages — the Map Planner, the WAD Explorer, the Tools catalogue. **Its `README.md` is the
   catalogue**: what each tool does and its usage line. Every machine path is in its `config.toml`;
   no tool hard-codes one. A new tool goes there, under its area, with a row in the README. The history of
   the old `utils/maptool`, `mdltool`, `sprtool` and `sndtool` came with it. Run a tool from this repo's
   root as `python ../hl-tools/<area>/<tool>.py`.
-- **`E:\Projects\hl-materials`** — the art, moved from `E:\CustomAssets`: `models\{blender, smd,
+- **`D:\Projects\halflife\hl-materials`** — the art, moved from `E:\CustomAssets`: `models\{blender, smd,
   compiled, decompiled}`, `textures\{wad, skins}`, `sprites\src`, `sounds\{src, library\tf2}`,
   `maps\decompiled`, `renders\` (ignored). LFS for the binaries. Its `README.md` marks the hand-made tier.
 
@@ -130,11 +130,11 @@ Out of scope: engine-level changes — graphics upgrades, physics, and anything 
 - `cl_dll/` — client: HUD, view, input, prediction, `vgui_*` interfaces. Presentation only.
 - `common/`, `engine/`, `public/` — SDK and engine headers. Treat as read-only.
 - `game_shared/`, `pm_shared/` — code compiled into both DLLs; a change here hits client and server.
-- `utils/` — Valve's map/model compilers (upstream C++). The mod's own tools are in `E:\Projects\hl-tools`, see above. `projects/vs2019/projects.sln` — main solution.
+- `utils/` — Valve's map/model compilers (upstream C++). The mod's own tools are in `D:\Projects\halflife\hl-tools`, see above. `projects/vs2019/projects.sln` — main solution.
 - `maps/` — the mod's map sources (`.map`, Valve 220), source of truth for `topmod/maps/`; the `.bsp` is built from them with the VHLT tools in J.A.C.K.'s folder, see [docs/maps/PROVING_MAP.md](docs/maps/PROVING_MAP.md). A new map starts as `maps/<name>.rooms.txt`, the spec `hl-tools/map/greybox.py` builds from and the plan is drawn from; the spec stays beside the `.map` as the intent. `hl-tools/archive/` holds the two one-shot generators that started `proving.map` and `minemap.map`; no generator is re-run once a map is hand-edited.
-- `wads/` — the mod's own WAD, `topmod.wad`, packed by `hl-tools/map/wadpack.py` from painted PNGs in `E:\Projects\hl-materials\textures\wad\`; source of truth for `topmod/topmod.wad`, copied by hand like `models/`. See [docs/workflow/MAP_WORKFLOW.md](docs/workflow/MAP_WORKFLOW.md).
-- `models/` — the mod's compiled `.mdl` files, source of truth for `topmod/models/`; copied by hand like `sprites/`. Their sources are in `E:\Projects\hl-materials`, see [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW.md).
-- `sound/` — the mod's sounds, source of truth for `topmod/sound/`; copied by hand like `sprites/`. Loose `.wav`, mono 16-bit PCM, 22050 Hz, made by `hl-tools/sound/convert.py` from `E:\Projects\hl-materials\sounds\src\`, see [docs/workflow/SOUND_WORKFLOW.md](docs/workflow/SOUND_WORKFLOW.md). Imported sounds say where they came from in [docs/debt/ART_DEBT.md](docs/debt/ART_DEBT.md) — `player/recharged.wav` is from Team Fortress 2.
+- `wads/` — the mod's own WAD, `topmod.wad`, packed by `hl-tools/map/wadpack.py` from painted PNGs in `D:\Projects\halflife\hl-materials\textures\wad\`; source of truth for `topmod/topmod.wad`, copied by hand like `models/`. See [docs/workflow/MAP_WORKFLOW.md](docs/workflow/MAP_WORKFLOW.md).
+- `models/` — the mod's compiled `.mdl` files, source of truth for `topmod/models/`; copied by hand like `sprites/`. Their sources are in `D:\Projects\halflife\hl-materials`, see [docs/workflow/MODEL_WORKFLOW.md](docs/workflow/MODEL_WORKFLOW.md).
+- `sound/` — the mod's sounds, source of truth for `topmod/sound/`; copied by hand like `sprites/`. Loose `.wav`, mono 16-bit PCM, 22050 Hz, made by `hl-tools/sound/convert.py` from `D:\Projects\halflife\hl-materials\sounds\src\`, see [docs/workflow/SOUND_WORKFLOW.md](docs/workflow/SOUND_WORKFLOW.md). Imported sounds say where they came from in [docs/debt/ART_DEBT.md](docs/debt/ART_DEBT.md) — `player/recharged.wav` is from Team Fortress 2.
 - `events/` — the mod's own event scripts (empty by design; the engine only needs the file to exist), source of truth for `topmod/events/`.
 - `sprites/` — the mod's HUD sprites and its `hud.txt`, source of truth for `topmod/sprites/`. `hud.txt` is generated from `hud_additions.txt` by `hl-tools/sprite/make_hud_txt.py`; copy both to the install after every change, like the FGD.
 

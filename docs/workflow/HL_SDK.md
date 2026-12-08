@@ -16,7 +16,7 @@ compiled models only.
 
 ## Agreed
 
-- The SDK folder is read-only. What the mod takes from it is copied to `E:\Projects\hl-materials` or into
+- The SDK folder is read-only. What the mod takes from it is copied to `D:\Projects\halflife\hl-materials` or into
   the repo first.
 - **Look here before asking for a decompile.** An SDK source is Valve's original, with the original
   sequence names, events and controllers.
