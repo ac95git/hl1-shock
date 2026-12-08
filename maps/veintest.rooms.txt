@@ -1,0 +1,25 @@
+# veintest -- the veins (2026-12-08, MINES2.md 32): vein decals laid by greybox (veins=N) on the veins'
+# rock, -0mn_veinlit, which glows weakly. West a flat-walled box, east a skinned arch, to judge both.
+
+map veintest
+message veintest -- veins
+maxrange 8192
+wad /apps/steam/steamapps/common/Half-Life/valve/halflife.wad;/apps/steam/steamapps/common/Half-Life/valve/liquids.wad;/apps/steam/steamapps/common/Half-Life/valve/xeno.wad;/apps/steam/steamapps/common/Half-Life/valve/decals.wad;/Apps/steam/steamapps/common/Half-Life/topmod/topmod.wad;/Apps/J.A.C.K/halflife/zhlt.wad
+wall -0TNNL_RCK1
+floor -0TNNL_RCK1
+ceil -0TNNL_RCK1
+
+brief Judge the veins: decals on the glowing rock, flat wall and arch.
+entrance info_player_start at the west end.
+exit None.
+
+# West half of each 2 veins per 100, east half 1.5, to compare.
+room FLAT  -1536 -128 0  -768 128 192 tex=-0mn_veinlit veins=2
+room FLAT2  -768 -128 0     0 128 192 tex=-0mn_veinlit veins=1.5
+room ARCH      0 -112 0  768 112 176 profile=arch skin=24 jitter=8 toe=both rock=-0mn_veinlit veins=2
+room ARCH2   768 -112 0 1536 112 176 profile=arch skin=24 jitter=8 toe=both rock=-0mn_veinlit veins=1.5
+
+point info_player_start -1472 0 36 angles="0 0 0"
+point light_surface -1400 0 100 convertto=light _light="255 160 60 20" _tex=-0mn_veinlit
+light -1024 0 170 255 220 170 60
+light 768 0 150 255 220 170 60

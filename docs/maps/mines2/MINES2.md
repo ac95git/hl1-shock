@@ -73,8 +73,11 @@ order, the pillars last.
     up a borehole to D, the main station; A drains through a drowned crack into FLOODED (a secret way,
     "a good proof of concept, refine later"); the mouth a shore, three beams over the lake, a fall a
     swim back. "Not final, but I like it": OK for now. A, done
-31. The net looks good but doesn't tell its story: that it holds the rock up. A, G
-32. The vein cracks have potential, but the brush they were painted with shows its pixels. A, M
+31. The net looks good but doesn't tell its story: that it holds the rock up. Closed 2026-12-08:
+    "the net is OK". A, done
+32. The vein cracks have potential, but the brush they were painted with shows its pixels. Closed
+    2026-12-09: veins as decals were tried (veintest, then mines2) and "looked better before"; the
+    painted veins (`-0mn_vein1/2`) stay, final. A, done
 33. WF's wander can't be seen in the dark. S, S
 34. B's gate reads as a store door. S, S
 35. Grill the steel pillars alone: they are pass-through. A, G

@@ -1737,6 +1737,11 @@
 	texture(decal)
 ]
 
+@PointClass size(-8 -8 -8, 8 8 8) = info_decal_list : "Static decals from a list (greybox veins=)"
+[
+	file(string) : "List file (mod-relative)" : "maps/<map>_decals.txt"
+]
+
 @PointClass base(Targetname) size(-24 -24 0, 24 24 16) color(20 190 60) = info_bigmomma : "Big Mamma Node" 
 [
 	spawnflags(Flags) =

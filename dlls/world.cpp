@@ -34,6 +34,9 @@
 #include "gamerules.h"
 #include "teamplay_gamerules.h"
 
+#include <cstdio>
+#include <string>
+
 CGlobalState gGlobalState;
 
 extern void W_Precache();
@@ -190,6 +193,84 @@ bool CDecal::KeyValue(KeyValueData* pkvd)
 	}
 
 	return CBaseEntity::KeyValue(pkvd);
+}
+
+
+// info_decal_list: many static decals for the cost of one entity (the vein test, 2026-12-08). An
+// infodecal is an entity until it sprays, and all of a map's exist at once while it loads; hundreds of
+// veins would pass the edict limit. This one reads `file` (relative to the mod directory), a line per
+// decal: "x y z NAME", '#' starts a comment, and sprays each as infodecal does, then goes.
+class CDecalList : public CBaseEntity
+{
+public:
+	void Spawn() override;
+	bool KeyValue(KeyValueData* pkvd) override;
+	void EXPORT SprayAll();
+};
+
+LINK_ENTITY_TO_CLASS(info_decal_list, CDecalList);
+
+bool CDecalList::KeyValue(KeyValueData* pkvd)
+{
+	if (FStrEq(pkvd->szKeyName, "file"))
+	{
+		pev->message = ALLOC_STRING(pkvd->szValue);
+		return true;
+	}
+	return CBaseEntity::KeyValue(pkvd);
+}
+
+void CDecalList::Spawn()
+{
+	SetThink(&CDecalList::SprayAll);
+	pev->nextthink = gpGlobals->time; // once the world is done spawning, as infodecal
+}
+
+void CDecalList::SprayAll()
+{
+	int length = 0;
+	byte* data = FStringNull(pev->message) ? nullptr : LOAD_FILE_FOR_ME(STRING(pev->message), &length);
+	if (!data)
+	{
+		ALERT(at_console, "info_decal_list: can't read %s\n", STRING(pev->message));
+		SUB_Remove();
+		return;
+	}
+
+	int sprayed = 0, missing = 0;
+	std::string text(reinterpret_cast<char*>(data), length);
+	FREE_FILE(data);
+	size_t pos = 0;
+	while (pos < text.size())
+	{
+		size_t end = text.find('\n', pos);
+		if (end == std::string::npos)
+			end = text.size();
+		std::string line = text.substr(pos, end - pos);
+		pos = end + 1;
+
+		float x, y, z;
+		char name[64];
+		if (line.empty() || line[0] == '#' || sscanf(line.c_str(), "%f %f %f %63s", &x, &y, &z, name) != 4)
+			continue;
+		const int index = DECAL_INDEX(name);
+		if (index < 0)
+		{
+			++missing;
+			continue;
+		}
+
+		const Vector origin(x, y, z);
+		TraceResult trace;
+		UTIL_TraceLine(origin - Vector(5, 5, 5), origin + Vector(5, 5, 5), ignore_monsters, ENT(pev), &trace);
+		const int entityIndex = (short)ENTINDEX(trace.pHit);
+		const int modelIndex = 0 != entityIndex ? (int)VARS(trace.pHit)->modelindex : 0;
+		g_engfuncs.pfnStaticDecal(origin, index, entityIndex, modelIndex);
+		++sprayed;
+	}
+
+	ALERT(at_console, "info_decal_list: %d decals from %s (%d names not found)\n", sprayed, STRING(pev->message), missing);
+	SUB_Remove();
 }
 
 
