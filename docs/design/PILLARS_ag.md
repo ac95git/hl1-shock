@@ -364,10 +364,11 @@ at 1.5× its time, better burst and better sustained damage than the free crowba
 Every melee Skill, the Backstab, Cleave and the Follow-Up come with the subclass. **It alone mines**:
 `IsMiningTool()` on `CBasePlayerItem` is false everywhere else, and a crystal deposit asks the striking
 player's active item rather than reading a damage bit. Melee bucket, position 2; `impulse 101` gives it;
-the FGD places it. It is **the crowbar in black metal** (`models/{v,w}_pickaxe.mdl`, a palette remap
-compiled by `hl-tools/model/blender/pickaxe_black.py`, with its Grid Icon rendered from the new world
-model); its sounds, third-person model and HUD icon are still the crowbar's — see
-[ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--a-black-crowbar-and-the-crowbars-sounds-and-hud-icon). Not
+the FGD places it. Its models are its own since 2026-12-09: a pick and adze in black steel, carbon and
+a rubber grip on the crowbar's rig (`models/v_pickaxe.mdl`, Andrei's fourth cut, textured), and the
+same pick on the floor (`models/w_pickaxe.mdl`, `hl-tools/model/blender/pickaxe_world.py`, which also
+renders its Grid Icon); its sounds, third-person model and HUD icon are still the crowbar's — see
+[ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--the-crowbars-sounds-and-hud-icon). Not
 yet the starting tool; that is a campaign decision.
 
 **Custom HEV gloves on every viewmodel.** Fourteen stock viewmodels plus the katana compile with three

@@ -16,7 +16,7 @@ ranks first, modelling second. Done so far: mapping rung 3 (shapes that are not 
 - 7 — Autonomy milestone: a map his in the editor from the first walk.
 
 **Modelling**
-- 1 — The pickaxe: Andrei's own taste pass, then `w_pickaxe` (still a blackened crowbar) and the Icon, which close its ART_DEBT entry.
+- ~~1 — The pickaxe~~: done 2026-12-09, the fourth cut, its textures, `w_pickaxe` and the Icon (the Icon revisited in the icons pass).
 - 2 — The alien grunt's melee weapon from nothing (mirror modifier, loop cuts, seams, a 256-colour texture).
 - 3 — The energy rifle (several parts, weights to the hand bone, world and player versions).
 - 4 — Improving existing models: textures first, then a mesh edit on a decompile; first customer, the freed slave without collar and bracelets.

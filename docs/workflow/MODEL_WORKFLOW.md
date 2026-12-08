@@ -17,8 +17,8 @@ nothing. Companion to [SPRITE_WORKFLOW.md](SPRITE_WORKFLOW.md) for 2D.
 **Agent's lane**
 - `v_pickaxe.py`'s miner's pick: set aside 2026-12-07. Andrei adapted his own third cut instead.
   The fourth cut's shape (2026-12-08) and its textures (2026-12-09: rubber grip, carbon, black
-  steel, polished edge, cyan bolt) are done and seen in game; polish only if ideas come. Next is
-  `w_pickaxe` (BRIEF.md, *Next session*).
+  steel, polished edge, cyan bolt) are done and seen in game; polish only if ideas come.
+  `w_pickaxe` and the Icon followed the same day (`pickaxe_world.py`); the Icon waits for the icons pass.
 - The HEV suit, built live in `models\agent\suit\live\` (2026-12-07): stage 1 blocked out on Barney's rig
   after the Blue Shift picture, compiled to `build\suit.mdl` with the worker's and Barney's sequences
   ("the animations mapped well"); untextured, not installed. Next: a polishing session (5,878 tris against

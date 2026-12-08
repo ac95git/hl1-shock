@@ -455,37 +455,31 @@ The viewmodel and world model are the mod's own (`models/v_katana.mdl`, `models/
 ### Done when
 The selection bucket shows a katana, and a swing sounds like a blade.
 
-## The Carbon Pickaxe — a black crowbar, and the crowbar's sounds and HUD icon
+## The Carbon Pickaxe — the crowbar's sounds and HUD icon
 
 ### Scope
-`dlls/pickaxe.cpp`, `models/{v,w}_pickaxe.mdl`, `sprites/weapon_pickaxe.txt`,
-`sprites/inv/weapon_pickaxe.spr`. Built 2026-09-18.
+`dlls/pickaxe.cpp`, `sprites/weapon_pickaxe.txt`, `sprites/inv/weapon_pickaxe.spr`. Built 2026-09-18.
+The models are no longer debt: `v_pickaxe` (cut 4 and its textures) and `w_pickaxe` are the mod's
+own since 2026-12-09, recorded in `hl-materials\models\blender\v_pickaxe\BRIEF.md`.
 
 ### Current stand-ins
 
 | Use | Asset | Borrowed from |
 | --- | --- | --- |
-| Viewmodel | `models/v_pickaxe.mdl` — the mod's crowbar in black metal, gloves and Cleave swing kept | the crowbar, recoloured by `hl-tools/model/blender/pickaxe_black.py` |
-| World model | `models/w_pickaxe.mdl` — the vanilla crowbar in black metal | the same script |
-| Inventory Icon | `sprites/inv/weapon_pickaxe.spr`, rendered from `w_pickaxe` (`render_icon.py --view top --roll 180`) | — |
+| Inventory Icon | `sprites/inv/weapon_pickaxe.spr`, rendered from the new `w_pickaxe` by `hl-tools/model/blender/pickaxe_world.py` (2026-12-09); small and dark, to be revisited in the icons pass | — |
 | Third-person (`p_`) model | `models/p_crowbar.mdl` | the crowbar; no decompile |
 | Swing, hit, body-hit sounds | `weapons/cbar_*.wav` | the crowbar |
 | HUD selection icon | `weapon_crowbar`'s sprites, via a copied `.txt` | the crowbar |
 
-The black metal (grill, 2026-09-18) is a palette remap of the two metal textures, which are chrome
-environment maps: luminance onto a dark curve with a faint cold cast, so the shaft reads as blued steel
-with its highlight and the red paint becomes a near-black grip. Only palettes change, so the UVs and the
-chrome flags are the crowbar's.
-
 ### What's wrong with them
-- **It is still a crowbar**, only black. Told apart from the crowbar at a glance now, but nothing about the
-  silhouette says *pick*.
 - The HUD selection icon is the crowbar's, in the same bucket two places over.
 - The sounds are a crowbar's. A pick wants a heavier, duller strike, and a ring on crystal.
-- The black icon may be hard to read on the Grid's dark lattice; the Grid judges that, not the sheet.
+- The Inventory Icon is small (a T in a 3:1 frame fills ~55% of its width) and dark; the Grid judges
+  whether it reads on the dark lattice.
+- The third-person model is still the crowbar's.
 
 ### What to look for
-A real pick head on the crowbar's rig, so the animations carry over. A HUD icon of it. Sounds with weight.
+A HUD icon of the pick, and its Inventory Icon redone in the icons pass. Sounds with weight.
 
 ### Done when
 A pickaxe in hand, on the floor, in the bucket and in the Grid reads as a pick, not as a crowbar.

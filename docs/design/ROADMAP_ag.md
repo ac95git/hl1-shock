@@ -506,7 +506,7 @@ Heavier, slower, hits harder, beside the crowbar rather than instead of it.
 
 **v1 built and verified in game 2026-09-18** — `weapon_pickaxe`, 25 damage at 1.5× the crowbar's swing time,
 the only mining tool, the crowbar in black metal; recorded in [PILLARS pillar 2](PILLARS_ag.md#2-enhanced-combat).
-What is left here: a real pick head ([ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--a-black-crowbar-and-the-crowbars-sounds-and-hud-icon),
+What is left here: a real pick head ([ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--the-crowbars-sounds-and-hud-icon),
 the first model on the hand-made ladder in [CRAFT_LOG.md](../workflow/CRAFT_LOG.md)), and becoming the starting tool,
 which is campaign work.
 
