@@ -367,8 +367,9 @@ player's active item rather than reading a damage bit. Melee bucket, position 2;
 the FGD places it. Its models are its own since 2026-12-09: a pick and adze in black steel, carbon and
 a rubber grip on the crowbar's rig (`models/v_pickaxe.mdl`, Andrei's fourth cut, textured), and the
 same pick on the floor (`models/w_pickaxe.mdl`, `hl-tools/model/blender/pickaxe_world.py`, which also
-renders its Grid Icon); its sounds, third-person model and HUD icon are still the crowbar's — see
-[ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--the-crowbars-sounds-and-hud-icon). Not
+renders its Grid Icon); its sounds, animations, third-person model and HUD icon are still the
+crowbar's — see [ROADMAP's look and feel](ROADMAP_ag.md#pickaxe--look-and-feel) and
+[ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--its-hud-and-inventory-icons). Not
 yet the starting tool; that is a campaign decision.
 
 **Custom HEV gloves on every viewmodel.** Fourteen stock viewmodels plus the katana compile with three

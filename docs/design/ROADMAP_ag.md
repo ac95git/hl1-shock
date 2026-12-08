@@ -506,9 +506,24 @@ Heavier, slower, hits harder, beside the crowbar rather than instead of it.
 
 **v1 built and verified in game 2026-09-18** — `weapon_pickaxe`, 25 damage at 1.5× the crowbar's swing time,
 the only mining tool, the crowbar in black metal; recorded in [PILLARS pillar 2](PILLARS_ag.md#2-enhanced-combat).
-What is left here: its own sounds and HUD icon
-([ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--the-crowbars-sounds-and-hud-icon); the models are done,
-2026-12-09), and becoming the starting tool, which is campaign work.
+What is left here: becoming the starting tool, which is campaign work. The models are done (2026-12-09);
+its sounds, animations and the feel of the swing are the section below; its HUD and Inventory icons wait
+for the icons pass ([ART_DEBT.md](../debt/ART_DEBT_ag.md#the-carbon-pickaxe--its-hud-and-inventory-icons));
+the third-person model goes with the worker ([WORKER.md](../monsters/WORKER.md)).
+
+#### Pickaxe — look and feel
+
+Opened 2026-12-09 by Andrei, once the models were done: the sounds, the animations and the mechanic
+together, so the pick is judged as one thing in the hand. Not grilled yet. What stands in today:
+
+| | Today | Where |
+| --- | --- | --- |
+| Sounds | the crowbar's `weapons/cbar_*.wav` (swing, hit wall, hit body); the miss pitched down | `dlls/pickaxe.cpp`, `cl_dll/ev_hldm.cpp` |
+| Animations | the crowbar's twelve sequences (`v_crowbar_anims`), the Cleave swing included | `hl-materials\models\smd\v_pickaxe\v_pickaxe.qc` |
+| Mechanic | 25 damage (`sk_plr_pickaxe1-3`), `pickaxe_swing_time_scale` 1.5, the only mining tool, double damage to deposits | [PILLARS pillar 2](PILLARS_ag.md#2-enhanced-combat) |
+
+Andrei makes the sounds (ART_DEBT's rule), and a sound is judged in the sequence it plays in, so the
+animations and the sounds want to be tried together.
 
 **The starting tool, and the mining tool — settled 2026-09-17.** The player is a miner: the pickaxe is
 what they hold in the cold open, check in at the end of the shift, and get back within the first 5–10

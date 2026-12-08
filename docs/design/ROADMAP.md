@@ -28,7 +28,12 @@ are designed last.
 - Deferred: a second Backstab tier for victims that never saw the player, only if play shows it is needed.
 
 **Weapons**
-- Carbon Pickaxe: a real pick head, and making it the starting tool (campaign work).
+- Carbon Pickaxe: making it the starting tool (campaign work). Its models are done (2026-12-09).
+
+**Pickaxe — look and feel**
+- Sounds of its own: a heavier, duller strike than the crowbar's, a ring on crystal; swing, hit and body hit.
+- Animations of its own: the draw, the idle and the swings are still the crowbar's.
+- The mechanic: how a swing and a strike should feel against its 25 damage and 1.5× swing time ([detail](ROADMAP_ag.md#pickaxe--look-and-feel)).
 - Gauss Katana: tune the wave's cost, the wave's damage and the blade's share against the slash. Judge the AoC longsword probe, then decide the hands and the timing ([detail](ROADMAP_ag.md#the-gauss-katana)).
 - Energy rifle (Idea, not grilled): a gift from the vortigaunt or crafted; the scope is new code.
 - Evolutions, before the next one after the silencer: where they live (a dropped weapon must keep them), and found or bought.

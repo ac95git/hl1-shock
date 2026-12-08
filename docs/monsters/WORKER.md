@@ -18,6 +18,8 @@ rubber boots; the scientist Slick's head, weathered. Barney's skeleton and jaw. 
 - The lamp: its own small texture, fullbright, so it glows in the dark.
 - The hoodie: drawstrings and a darker hood lining.
 - The helmet's look: Andrei decides (the blue stripe was "not it").
+- The pickaxe in hand: a `p_pickaxe` third-person model, from `w_pickaxe`, for him and the player (the
+  player still shows `p_crowbar`). Moved here from the pickaxe's ART_DEBT entry (2026-12-09).
 - His own run (carrying the pickaxe) and dig; the dig needs the zombie's `attack1`/`attack2` decompiled (Andrei's job).
 - The shelved kit: hammer, self-rescuer, respirator.
 - Move the build scripts from `hl-materials\models\agent\worker\live\` into `hl-tools/model/agent/` with README rows.

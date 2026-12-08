@@ -31,7 +31,7 @@ One line per open entry; the entry of the same name in the detail file has the b
 
 **Models**
 - HEV suit pickup: the mod's own suit in three variants that differ in shape (the agent's mining suit is in progress); the same suit on chargers and the player.
-- Carbon Pickaxe: its own HUD selection icon and sounds; the Inventory Icon revisited in the icons pass.
+- Carbon Pickaxe: its HUD selection icon and its Inventory Icon, in the icons pass. Its sounds are in ROADMAP's *Pickaxe — look and feel*; its `p_` model is with the worker.
 - Gauss Katana: its own HUD icon, blade sounds, a `p_` model.
 - Maddened miner: a real pick, a flinch, a swing with a step, a human mutter, more bodies.
 - Crew: security, construction and technician on the Barney-rig bodies; marked maddened skins; Andrei's lines; recordings.

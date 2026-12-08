@@ -455,7 +455,7 @@ The viewmodel and world model are the mod's own (`models/v_katana.mdl`, `models/
 ### Done when
 The selection bucket shows a katana, and a swing sounds like a blade.
 
-## The Carbon Pickaxe — the crowbar's sounds and HUD icon
+## The Carbon Pickaxe — its HUD and Inventory icons
 
 ### Scope
 `dlls/pickaxe.cpp`, `sprites/weapon_pickaxe.txt`, `sprites/inv/weapon_pickaxe.spr`. Built 2026-09-18.
@@ -467,22 +467,22 @@ own since 2026-12-09, recorded in `hl-materials\models\blender\v_pickaxe\BRIEF.m
 | Use | Asset | Borrowed from |
 | --- | --- | --- |
 | Inventory Icon | `sprites/inv/weapon_pickaxe.spr`, rendered from the new `w_pickaxe` by `hl-tools/model/blender/pickaxe_world.py` (2026-12-09); small and dark, to be revisited in the icons pass | — |
-| Third-person (`p_`) model | `models/p_crowbar.mdl` | the crowbar; no decompile |
-| Swing, hit, body-hit sounds | `weapons/cbar_*.wav` | the crowbar |
 | HUD selection icon | `weapon_crowbar`'s sprites, via a copied `.txt` | the crowbar |
+
+Moved out on 2026-12-09: the sounds (with the animations and the feel of the swing) to
+[ROADMAP's *Pickaxe — look and feel*](../design/ROADMAP_ag.md#pickaxe--look-and-feel); the third-person
+model, still `p_crowbar.mdl`, to [WORKER.md](../monsters/WORKER.md).
 
 ### What's wrong with them
 - The HUD selection icon is the crowbar's, in the same bucket two places over.
-- The sounds are a crowbar's. A pick wants a heavier, duller strike, and a ring on crystal.
 - The Inventory Icon is small (a T in a 3:1 frame fills ~55% of its width) and dark; the Grid judges
   whether it reads on the dark lattice.
-- The third-person model is still the crowbar's.
 
 ### What to look for
-A HUD icon of the pick, and its Inventory Icon redone in the icons pass. Sounds with weight.
+A HUD icon of the pick, and its Inventory Icon redone, both in the icons pass.
 
 ### Done when
-A pickaxe in hand, on the floor, in the bucket and in the Grid reads as a pick, not as a crowbar.
+In the bucket and in the Grid the pickaxe reads as a pick, not as a crowbar.
 
 
 ## The maddened miner — Ivan in blue, a black crowbar, no flinch
