@@ -5,7 +5,7 @@ The human summary is [HL_SDK.md](HL_SDK.md). This file holds the detail agents a
 Valve's official Half-Life SDK 2.3 content, installed through Steam at:
 
 ```
-D:\GameLibrary\steam\steamapps\common\Half-Life SDK
+E:\SteamLibrary\steamapps\common\Half-Life SDK
 ```
 
 It is read-only. Nothing in it is changed; what the mod takes from it is copied to

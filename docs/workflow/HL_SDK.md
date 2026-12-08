@@ -1,7 +1,7 @@
 # The Half-Life SDK resources
 
 Valve's official Half-Life SDK 2.3, installed through Steam at
-`D:\GameLibrary\steam\steamapps\common\Half-Life SDK`, is the mod's reference library for tools and cut
+`E:\SteamLibrary\steamapps\common\Half-Life SDK`, is the mod's reference library for tools and cut
 content: Valve's own model sources (QC, SMDs, textures) for the cut monsters and for many that shipped,
 plus the compilers, Hammer and Valve's design docs. Half-Life: Decay's folder is a second source, with
 compiled models only.

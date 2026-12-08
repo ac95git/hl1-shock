@@ -22,7 +22,7 @@ piece through it; its scripts are the worked example.
 | Renders | `D:\Projects\halflife\hl-materials\renders\<name>\` |
 | Repo tools | `hl-tools/model/` |
 | Blender (use **5.2**, with Blender Source Tools) | `D:\CreativeTools\Visual\Blender\blender.exe` |
-| studiomdl (the SDK's; Crowbar uses the same one) | `D:\GameLibrary\steam\steamapps\common\Half-Life SDK\Model Tools\studiomdl.exe` |
+| studiomdl (the SDK's; Crowbar uses the same one) | `E:\SteamLibrary\steamapps\common\Half-Life SDK\Model Tools\studiomdl.exe` |
 | Crowbar, HLMV | `D:\CreativeTools\GameAssets\` |
 
 Compiled `.mdl` files that ship go in the repo under `models/` and are copied to `topmod/models/` by
